@@ -1,0 +1,33 @@
+=== STAGE G (P2): MULTI-TENANT POSTGRESQL 16 + 16-DB ROCKSDB CO-LOCATION ===
+Using PostgreSQL bin: /usr/lib/postgresql/16/bin
+=== G_PG_COLOC fs=ext4_fc wal=uring_dsync ac=0 trial=1 ===
+number of transactions actually processed: 163849
+latency average = 1.172 ms
+tps = 13653.657794 (without initial connection time)
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 comp_thr=0 elapsed_s=14.001 sync_puts=1768674 put_ops=126321.3 get_ops=0.0 total_ops=126321.3 p50_us=187.2 p99_us=839.0 p999_us=8182.5 p9999_us=30070.2 get_p50_us=0.0 get_p99_us=0.0 get_p999_us=0.0 cpu_us_op=45.37 sys_cpu_pct=73.0 ctxt_s=779184 comp_mib_s=0.0 errs=0
+=== G_PG_COLOC fs=ext4_fc wal=uring_dsync ac=0 trial=2 ===
+number of transactions actually processed: 163787
+latency average = 1.172 ms
+tps = 13648.567491 (without initial connection time)
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 comp_thr=0 elapsed_s=14.001 sync_puts=1674847 put_ops=119620.3 get_ops=0.0 total_ops=119620.3 p50_us=193.4 p99_us=1052.3 p999_us=8417.2 p9999_us=35980.0 get_p50_us=0.0 get_p99_us=0.0 get_p999_us=0.0 cpu_us_op=46.11 sys_cpu_pct=71.2 ctxt_s=748831 comp_mib_s=0.0 errs=0
+=== G_PG_COLOC fs=ext4_fc wal=uring_dsync ac=0 trial=3 ===
+number of transactions actually processed: 161759
+latency average = 1.187 ms
+tps = 13484.356391 (without initial connection time)
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 comp_thr=0 elapsed_s=14.001 sync_puts=1677549 put_ops=119812.8 get_ops=0.0 total_ops=119812.8 p50_us=192.2 p99_us=985.5 p999_us=9940.0 p9999_us=30847.4 get_p50_us=0.0 get_p99_us=0.0 get_p999_us=0.0 cpu_us_op=46.16 sys_cpu_pct=72.0 ctxt_s=749545 comp_mib_s=0.0 errs=0
+=== G_PG_COLOC fs=ext4_fc wal=uring_dsync ac=15 trial=1 ===
+number of transactions actually processed: 176450
+latency average = 1.088 ms
+tps = 14710.676141 (without initial connection time)
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 comp_thr=0 elapsed_s=14.006 sync_puts=1639189 put_ops=117032.5 get_ops=0.0 total_ops=117032.5 p50_us=202.2 p99_us=1038.7 p999_us=9930.3 p9999_us=37007.2 get_p50_us=0.0 get_p99_us=0.0 get_p999_us=0.0 cpu_us_op=36.73 sys_cpu_pct=68.0 ctxt_s=605495 comp_mib_s=0.0 errs=0
+=== G_PG_COLOC fs=ext4_fc wal=uring_dsync ac=15 trial=2 ===
+number of transactions actually processed: 173344
+latency average = 1.108 ms
+tps = 14441.284960 (without initial connection time)
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 comp_thr=0 elapsed_s=14.001 sync_puts=1568059 put_ops=111993.5 get_ops=0.0 total_ops=111993.5 p50_us=203.2 p99_us=1480.1 p999_us=10831.4 p9999_us=38441.5 get_p50_us=0.0 get_p99_us=0.0 get_p999_us=0.0 cpu_us_op=37.00 sys_cpu_pct=66.7 ctxt_s=585951 comp_mib_s=0.0 errs=0
+=== G_PG_COLOC fs=ext4_fc wal=uring_dsync ac=15 trial=3 ===
+number of transactions actually processed: 174888
+latency average = 1.098 ms
+tps = 14573.910128 (without initial connection time)
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 comp_thr=0 elapsed_s=14.003 sync_puts=1613239 put_ops=115207.6 get_ops=0.0 total_ops=115207.6 p50_us=203.2 p99_us=1041.6 p999_us=9735.2 p9999_us=38731.4 get_p50_us=0.0 get_p99_us=0.0 get_p999_us=0.0 cpu_us_op=36.75 sys_cpu_pct=68.3 ctxt_s=598760 comp_mib_s=0.0 errs=0
+=== STAGE G COMPLETE ===

@@ -1,0 +1,182 @@
+=== STAGE C: REAL UPSTREAM ROCKSDB 8.9.1 ON LOCAL NVME ===
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_link ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=423728 put_ops=84731.0 total_ops=84731.0 p50_us=151.6 p99_us=723.4 p999_us=2021.8 p9999_us=40086.9 cpu_us_op=28.85 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_link ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=413781 put_ops=82742.0 total_ops=82742.0 p50_us=151.7 p99_us=757.6 p999_us=947.1 p9999_us=45066.7 cpu_us_op=28.90 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_link ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=412623 put_ops=82512.2 total_ops=82512.2 p50_us=152.3 p99_us=587.6 p999_us=2992.4 p9999_us=18710.0 cpu_us_op=28.67 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_link ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=399732 put_ops=79934.8 total_ops=79934.8 p50_us=144.0 p99_us=717.4 p999_us=2668.8 p9999_us=38049.8 cpu_us_op=27.80 errs=0
+AC_STATS fast_done=6 async_flush=0 flush_coalesced=0 fc_leader=28329 fc_coalesced=0 fc_epochs=28329 fallbacks=4 dsync_async=0 prealloc_trim=7 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_link ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=467241 put_ops=93434.2 total_ops=93434.2 p50_us=141.9 p99_us=301.8 p999_us=2728.4 p9999_us=27644.4 cpu_us_op=27.26 errs=0
+AC_STATS fast_done=8 async_flush=0 flush_coalesced=0 fc_leader=32864 fc_coalesced=0 fc_epochs=32864 fallbacks=3 dsync_async=0 prealloc_trim=8 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_link ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=357876 put_ops=71562.3 total_ops=71562.3 p50_us=147.6 p99_us=792.0 p999_us=1292.6 p9999_us=42525.5 cpu_us_op=28.12 errs=0
+AC_STATS fast_done=5 async_flush=0 flush_coalesced=0 fc_leader=25090 fc_coalesced=0 fc_epochs=25090 fallbacks=4 dsync_async=0 prealloc_trim=6 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_dsync ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=432784 put_ops=86540.7 total_ops=86540.7 p50_us=149.4 p99_us=694.6 p999_us=940.9 p9999_us=41045.7 cpu_us_op=28.59 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_dsync ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=408680 put_ops=81723.5 total_ops=81723.5 p50_us=151.7 p99_us=602.3 p999_us=2027.8 p9999_us=39858.9 cpu_us_op=28.82 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_dsync ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=427139 put_ops=85414.4 total_ops=85414.4 p50_us=151.1 p99_us=720.2 p999_us=2511.2 p9999_us=39328.4 cpu_us_op=28.81 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_dsync ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=481914 put_ops=96368.0 total_ops=96368.0 p50_us=136.8 p99_us=289.2 p999_us=2992.2 p9999_us=18705.0 cpu_us_op=26.52 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=34276 fc_coalesced=0 fc_epochs=34276 fallbacks=0 dsync_async=34276 prealloc_trim=8 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_dsync ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=407930 put_ops=81569.2 total_ops=81569.2 p50_us=138.8 p99_us=737.9 p999_us=1023.1 p9999_us=39841.7 cpu_us_op=26.96 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=29258 fc_coalesced=0 fc_epochs=29258 fallbacks=0 dsync_async=29259 prealloc_trim=7 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=uring_dsync ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=467874 put_ops=93561.1 total_ops=93561.1 p50_us=137.3 p99_us=484.1 p999_us=2779.5 p9999_us=36835.8 cpu_us_op=26.72 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=33442 fc_coalesced=0 fc_epochs=33442 fallbacks=0 dsync_async=33443 prealloc_trim=8 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=posix ac=0 trial=1 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.000 sync_puts=478642 put_ops=95722.4 total_ops=95722.4 p50_us=129.0 p99_us=413.1 p999_us=2824.6 p9999_us=19686.9 cpu_us_op=28.09 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=posix ac=0 trial=2 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.005 sync_puts=498839 put_ops=99677.2 total_ops=99677.2 p50_us=127.6 p99_us=298.6 p999_us=3169.7 p9999_us=35069.3 cpu_us_op=28.23 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=1 tpd=16 wal=posix ac=0 trial=3 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.000 sync_puts=498979 put_ops=99787.6 total_ops=99787.6 p50_us=127.3 p99_us=332.5 p999_us=2841.9 p9999_us=23603.7 cpu_us_op=28.04 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_link ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=909025 put_ops=181754.4 total_ops=181754.4 p50_us=146.9 p99_us=771.5 p999_us=1620.0 p9999_us=1808.3 cpu_us_op=44.91 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_link ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.008 sync_puts=991549 put_ops=197985.8 total_ops=197985.8 p50_us=138.5 p99_us=683.8 p999_us=1153.1 p9999_us=2019.5 cpu_us_op=44.96 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_link ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=969130 put_ops=193768.5 total_ops=193768.5 p50_us=139.9 p99_us=775.0 p999_us=1256.2 p9999_us=1536.2 cpu_us_op=45.13 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_link ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=998127 put_ops=199566.3 total_ops=199566.3 p50_us=140.0 p99_us=513.5 p999_us=2017.7 p9999_us=5162.6 cpu_us_op=27.03 errs=0
+AC_STATS fast_done=508 async_flush=0 flush_coalesced=0 fc_leader=4628 fc_coalesced=546183 fc_epochs=145068 fallbacks=6138 dsync_async=0 prealloc_trim=29 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_link ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=935003 put_ops=186950.4 total_ops=186950.4 p50_us=143.8 p99_us=695.1 p999_us=2070.4 p9999_us=10069.9 cpu_us_op=26.99 errs=0
+AC_STATS fast_done=460 async_flush=0 flush_coalesced=0 fc_leader=4284 fc_coalesced=517059 fc_epochs=136999 fallbacks=5598 dsync_async=0 prealloc_trim=16 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_link ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.002 sync_puts=848410 put_ops=169617.3 total_ops=169617.3 p50_us=147.1 p99_us=887.1 p999_us=2388.4 p9999_us=9764.6 cpu_us_op=27.19 errs=0
+AC_STATS fast_done=381 async_flush=0 flush_coalesced=0 fc_leader=3686 fc_coalesced=470930 fc_epochs=124397 fallbacks=4726 dsync_async=0 prealloc_trim=16 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_dsync ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.025 sync_puts=1038555 put_ops=206674.6 total_ops=206674.6 p50_us=135.6 p99_us=750.6 p999_us=2009.5 p9999_us=20028.4 cpu_us_op=35.10 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_dsync ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.002 sync_puts=1056192 put_ops=211169.1 total_ops=211169.1 p50_us=135.8 p99_us=530.9 p999_us=2033.1 p9999_us=20024.5 cpu_us_op=35.15 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_dsync ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.002 sync_puts=1058252 put_ops=211564.6 total_ops=211564.6 p50_us=135.9 p99_us=432.2 p999_us=1532.8 p9999_us=21377.3 cpu_us_op=35.09 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_dsync ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=1054000 put_ops=210738.6 total_ops=210738.6 p50_us=143.9 p99_us=467.7 p999_us=1656.2 p9999_us=29844.9 cpu_us_op=25.84 errs=0
+AC_STATS fast_done=1 async_flush=0 flush_coalesced=0 fc_leader=18899 fc_coalesced=297486 fc_epochs=96444 fallbacks=12 dsync_async=316245 prealloc_trim=32 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_dsync ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.047 sync_puts=1102726 put_ops=218478.9 total_ops=218478.9 p50_us=142.7 p99_us=386.1 p999_us=797.1 p9999_us=27781.5 cpu_us_op=26.01 errs=0
+AC_STATS fast_done=3 async_flush=0 flush_coalesced=0 fc_leader=19527 fc_coalesced=309758 fc_epochs=100909 fallbacks=13 dsync_async=329158 prealloc_trim=32 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=uring_dsync ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.002 sync_puts=1065309 put_ops=212995.6 total_ops=212995.6 p50_us=142.8 p99_us=432.6 p999_us=1726.6 p9999_us=30000.2 cpu_us_op=25.91 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=18872 fc_coalesced=299824 fc_epochs=97828 fallbacks=16 dsync_async=318564 prealloc_trim=32 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=posix ac=0 trial=1 ===
+ROCKSDB_RESULT backend=posix dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.000 sync_puts=852020 put_ops=170387.7 total_ops=170387.7 p50_us=168.1 p99_us=434.0 p999_us=912.7 p9999_us=994.5 cpu_us_op=36.32 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=posix ac=0 trial=2 ===
+ROCKSDB_RESULT backend=posix dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=848529 put_ops=169688.6 total_ops=169688.6 p50_us=167.1 p99_us=731.5 p999_us=922.7 p9999_us=982.3 cpu_us_op=36.19 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=ext4_fc dbs=16 tpd=2 wal=posix ac=0 trial=3 ===
+ROCKSDB_RESULT backend=posix dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=873657 put_ops=174713.4 total_ops=174713.4 p50_us=167.2 p99_us=365.7 p999_us=754.8 p9999_us=974.2 cpu_us_op=36.13 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_link ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=356386 put_ops=71266.1 total_ops=71266.1 p50_us=189.0 p99_us=395.8 p999_us=2235.1 p9999_us=36948.9 cpu_us_op=30.06 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_link ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.039 sync_puts=308913 put_ops=61300.2 total_ops=61300.2 p50_us=198.0 p99_us=604.5 p999_us=632.4 p9999_us=40124.8 cpu_us_op=30.49 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_link ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=333324 put_ops=66653.1 total_ops=66653.1 p50_us=191.5 p99_us=595.8 p999_us=634.5 p9999_us=33118.1 cpu_us_op=30.10 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_link ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=367941 put_ops=73575.7 total_ops=73575.7 p50_us=185.3 p99_us=383.2 p999_us=439.5 p9999_us=35961.6 cpu_us_op=29.06 errs=0
+AC_STATS fast_done=42 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=26035 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_link ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=359757 put_ops=71938.3 total_ops=71938.3 p50_us=186.5 p99_us=388.0 p999_us=2174.5 p9999_us=35092.8 cpu_us_op=29.26 errs=0
+AC_STATS fast_done=44 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=25546 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_link ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=367210 put_ops=73429.6 total_ops=73429.6 p50_us=186.4 p99_us=384.8 p999_us=446.9 p9999_us=35981.3 cpu_us_op=29.01 errs=0
+AC_STATS fast_done=54 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=25837 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_dsync ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=377609 put_ops=75508.8 total_ops=75508.8 p50_us=177.5 p99_us=368.5 p999_us=455.4 p9999_us=36958.8 cpu_us_op=28.78 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_dsync ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=349999 put_ops=69986.2 total_ops=69986.2 p50_us=180.3 p99_us=591.2 p999_us=618.4 p9999_us=37426.8 cpu_us_op=28.78 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_dsync ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=377176 put_ops=75421.5 total_ops=75421.5 p50_us=177.7 p99_us=371.6 p999_us=513.9 p9999_us=33518.7 cpu_us_op=28.93 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_dsync ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.020 sync_puts=374037 put_ops=74504.1 total_ops=74504.1 p50_us=183.3 p99_us=378.0 p999_us=443.1 p9999_us=30240.9 cpu_us_op=29.23 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=26211 prealloc_trim=0 xfs_leader=26216 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_dsync ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=378864 put_ops=75760.7 total_ops=75760.7 p50_us=182.3 p99_us=376.2 p999_us=445.4 p9999_us=33345.3 cpu_us_op=29.09 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=26146 prealloc_trim=0 xfs_leader=26154 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=uring_dsync ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=346467 put_ops=69282.8 total_ops=69282.8 p50_us=184.8 p99_us=595.1 p999_us=621.6 p9999_us=35638.7 cpu_us_op=28.96 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=24197 prealloc_trim=0 xfs_leader=24201 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=posix ac=0 trial=1 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.000 sync_puts=472216 put_ops=94436.8 total_ops=94436.8 p50_us=139.1 p99_us=292.6 p999_us=1318.3 p9999_us=32335.7 cpu_us_op=27.52 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=posix ac=0 trial=2 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.000 sync_puts=475918 put_ops=95175.2 total_ops=95175.2 p50_us=138.4 p99_us=290.4 p999_us=411.4 p9999_us=30164.9 cpu_us_op=27.30 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=1 tpd=16 wal=posix ac=0 trial=3 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=5.000 sync_puts=459451 put_ops=91884.2 total_ops=91884.2 p50_us=139.0 p99_us=301.8 p999_us=6478.8 p9999_us=29982.3 cpu_us_op=27.63 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_link ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=647206 put_ops=129405.0 total_ops=129405.0 p50_us=291.1 p99_us=629.5 p999_us=882.8 p9999_us=1157.6 cpu_us_op=44.47 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_link ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=640010 put_ops=127966.4 total_ops=127966.4 p50_us=292.3 p99_us=643.7 p999_us=1272.4 p9999_us=2577.6 cpu_us_op=44.48 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_link ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=645505 put_ops=129064.8 total_ops=129064.8 p50_us=291.2 p99_us=631.9 p999_us=888.6 p9999_us=1297.6 cpu_us_op=44.52 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_link ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=625871 put_ops=125142.0 total_ops=125142.0 p50_us=291.7 p99_us=627.2 p999_us=761.2 p9999_us=918.5 cpu_us_op=36.67 errs=0
+AC_STATS fast_done=207025 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=5725 xfs_coalesced=154579 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_link ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=629976 put_ops=125962.0 total_ops=125962.0 p50_us=291.8 p99_us=629.4 p999_us=783.8 p9999_us=909.3 cpu_us_op=36.41 errs=0
+AC_STATS fast_done=208060 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=5167 xfs_coalesced=156089 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_link ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=630300 put_ops=126024.3 total_ops=126024.3 p50_us=291.8 p99_us=633.7 p999_us=785.2 p9999_us=913.3 cpu_us_op=36.45 errs=0
+AC_STATS fast_done=207441 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=4995 xfs_coalesced=156274 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_dsync ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=639539 put_ops=127873.6 total_ops=127873.6 p50_us=312.0 p99_us=625.1 p999_us=906.0 p9999_us=1474.6 cpu_us_op=33.88 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_dsync ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=641267 put_ops=128216.6 total_ops=128216.6 p50_us=310.8 p99_us=626.5 p999_us=884.4 p9999_us=1303.0 cpu_us_op=33.60 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_dsync ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=638581 put_ops=127680.7 total_ops=127680.7 p50_us=309.9 p99_us=627.0 p999_us=1519.7 p9999_us=2552.5 cpu_us_op=33.05 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_dsync ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=644282 put_ops=128824.1 total_ops=128824.1 p50_us=284.6 p99_us=620.6 p999_us=774.6 p9999_us=902.2 cpu_us_op=34.99 errs=0
+AC_STATS fast_done=868 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=166000 prealloc_trim=0 xfs_leader=4323 xfs_coalesced=160889 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_dsync ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=643372 put_ops=128640.9 total_ops=128640.9 p50_us=284.9 p99_us=619.5 p999_us=768.5 p9999_us=887.1 cpu_us_op=34.87 errs=0
+AC_STATS fast_done=877 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=165765 prealloc_trim=0 xfs_leader=4507 xfs_coalesced=160451 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=uring_dsync ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=641737 put_ops=128314.3 total_ops=128314.3 p50_us=285.1 p99_us=618.0 p999_us=769.5 p9999_us=1085.0 cpu_us_op=34.88 errs=0
+AC_STATS fast_done=853 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=165350 prealloc_trim=0 xfs_leader=4204 xfs_coalesced=160392 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=posix ac=0 trial=1 ===
+ROCKSDB_RESULT backend=posix dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=692529 put_ops=138489.6 total_ops=138489.6 p50_us=202.3 p99_us=492.7 p999_us=805.0 p9999_us=2410.8 cpu_us_op=34.73 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=posix ac=0 trial=2 ===
+ROCKSDB_RESULT backend=posix dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.000 sync_puts=698951 put_ops=139776.3 total_ops=139776.3 p50_us=202.8 p99_us=488.2 p999_us=613.2 p9999_us=793.4 cpu_us_op=34.73 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_ROCKSDB fs=xfs dbs=16 tpd=2 wal=posix ac=0 trial=3 ===
+ROCKSDB_RESULT backend=posix dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=5.001 sync_puts=697041 put_ops=139394.0 total_ops=139394.0 p50_us=203.3 p99_us=488.0 p999_us=611.8 p9999_us=778.4 cpu_us_op=34.87 errs=0
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== STAGE C COMPLETE ===

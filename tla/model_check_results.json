@@ -1,0 +1,96 @@
+[
+  {
+    "model": "AsyncCommitEpochRollover(Reqs=3, DecoupledM3=True)",
+    "status": "PASS",
+    "distinct_states": 178,
+    "transitions_explored": 299,
+    "elapsed_ms": 0.99,
+    "violation_type": null,
+    "violation_name": null,
+    "counterexample_len": 0,
+    "counterexample": []
+  },
+  {
+    "model": "AsyncCommitEpochRollover(Reqs=4, DecoupledM3=True)",
+    "status": "PASS",
+    "distinct_states": 1012,
+    "transitions_explored": 1900,
+    "elapsed_ms": 5.24,
+    "violation_type": null,
+    "violation_name": null,
+    "counterexample_len": 0,
+    "counterexample": []
+  },
+  {
+    "model": "AsyncCommitEpochRollover(Reqs=2, DecoupledM3=False)",
+    "status": "FAIL",
+    "distinct_states": 32,
+    "transitions_explored": 42,
+    "elapsed_ms": 0.12,
+    "violation_type": "DEADLOCK",
+    "violation_name": "NoEnabledActionInNonTerminalState",
+    "counterexample_len": 5,
+    "counterexample": [
+      "INIT -> (('idle', 'idle'), False, False, False, False, False, False, 'idle', 'idle')",
+      "SubmitBecomeLeader(0,full=True) -> (('cur', 'idle'), True, False, True, True, False, True, 'idle', 'idle')",
+      "AsyncEpochTriggerRollover -> (('fb_cur', 'idle'), False, True, False, True, False, False, 'queued', 'idle')",
+      "RolloverBeginJbd2 -> (('fb_cur', 'idle'), False, True, False, False, True, False, 'waiting_jbd2', 'idle')",
+      "NaiveCoupledRaceLeader(1) -> (('fb_cur', 'cur'), True, True, False, True, True, True, 'waiting_jbd2', 'idle')"
+    ]
+  },
+  {
+    "model": "CrashAtomicExtend(MaxBlk=3, SizeBeforeConvert=True, DioWaitOnBuffered=True)",
+    "status": "PASS",
+    "distinct_states": 7006,
+    "transitions_explored": 14126,
+    "elapsed_ms": 23.9,
+    "violation_type": null,
+    "violation_name": null,
+    "counterexample_len": 0,
+    "counterexample": []
+  },
+  {
+    "model": "CrashAtomicExtend(MaxBlk=4, SizeBeforeConvert=True, DioWaitOnBuffered=True)",
+    "status": "PASS",
+    "distinct_states": 62642,
+    "transitions_explored": 146509,
+    "elapsed_ms": 255.87,
+    "violation_type": null,
+    "violation_name": null,
+    "counterexample_len": 0,
+    "counterexample": []
+  },
+  {
+    "model": "CrashAtomicExtend(MaxBlk=2, SizeBeforeConvert=False, DioWaitOnBuffered=True)",
+    "status": "FAIL",
+    "distinct_states": 16,
+    "transitions_explored": 16,
+    "elapsed_ms": 0.06,
+    "violation_type": "INVARIANT_VIOLATION",
+    "violation_name": "Inv_MonotonicInMemorySize",
+    "counterexample_len": 3,
+    "counterexample": [
+      "INIT -> (0, frozenset(), frozenset(), ('idle', 'idle'), 0, 'idle', 0, 0, frozenset(), frozenset(), False)",
+      "IssueAsyncDioWrite(blk=0) -> (0, frozenset({0}), frozenset(), ('bio_inflight', 'idle'), 1, 'idle', 0, 0, frozenset(), frozenset(), False)",
+      "BuggyEndIoStep1_ConvertFirst(blk=0) -> (0, frozenset(), frozenset({0}), ('size_updated', 'idle'), 1, 'idle', 0, 0, frozenset(), frozenset(), False)"
+    ]
+  },
+  {
+    "model": "CrashAtomicExtend(MaxBlk=2, SizeBeforeConvert=True, DioWaitOnBuffered=False)",
+    "status": "FAIL",
+    "distinct_states": 391,
+    "transitions_explored": 614,
+    "elapsed_ms": 0.84,
+    "violation_type": "INVARIANT_VIOLATION",
+    "violation_name": "Inv_MonotonicInMemorySize",
+    "counterexample_len": 6,
+    "counterexample": [
+      "INIT -> (0, frozenset(), frozenset(), ('idle', 'idle'), 0, 'idle', 0, 0, frozenset(), frozenset(), False)",
+      "IssueAsyncDioWrite(blk=1) -> (0, frozenset({1}), frozenset(), ('idle', 'bio_inflight'), 1, 'idle', 0, 0, frozenset(), frozenset(), False)",
+      "BufferedWriteStart(cached_sz=1) -> (0, frozenset({1}), frozenset(), ('idle', 'bio_inflight'), 1, 'read_old_size', 1, 0, frozenset(), frozenset(), False)",
+      "EndIoStep1_AdvanceSize(blk=1->sz=2) -> (2, frozenset({1}), frozenset(), ('idle', 'size_updated'), 1, 'read_old_size', 1, 0, frozenset(), frozenset(), False)",
+      "EndIoStep2_ConvertExtent(blk=1) -> (2, frozenset(), frozenset({1}), ('idle', 'converted'), 0, 'read_old_size', 1, 0, frozenset(), frozenset(), False)",
+      "BufferedWriteCommitSize(sz=1) -> (1, frozenset(), frozenset({1}), ('idle', 'converted'), 0, 'done', 1, 0, frozenset(), frozenset(), False)"
+    ]
+  }
+]

@@ -1,0 +1,93 @@
+=== [1] Official TLC: AsyncCommitEpochRollover (Reqs=4, DecoupledM3=TRUE) ===
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 115 and seed 4451254675800583990 with 1 worker on 10 cores with 5461MB heap and 64MB offheap memory [pid: 3246] (Mac OS X 27.3 aarch64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <ARTIFACT_DIR>/tla/AsyncCommitEpochRollover.tla
+Parsing file /tmp/tlc-917169352836551914/Naturals.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-917169352836551914/FiniteSets.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-917169352836551914/_TLCTrace.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-917169352836551914/Sequences.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-917169352836551914/TLC.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-917169352836551914/TLCExt.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-917169352836551914/Integers.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module AsyncCommitEpochRollover
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module AsyncCommitEpochRollover
+Starting... (2026-12-22 10:56:28)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 10:56:28.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 6.7E-14
+2228 states generated, 1012 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 10.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).
+Finished in 00s at (2026-12-22 10:56:28)
+=== [2] Official TLC: CrashAtomicExtend (MaxBlk=4, SizeBeforeConvert=TRUE, DioWaitOnBuffered=TRUE) ===
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 47 and seed 6612881055714219209 with 1 worker on 10 cores with 5461MB heap and 64MB offheap memory [pid: 3250] (Mac OS X 27.3 aarch64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <ARTIFACT_DIR>/tla/CrashAtomicExtend.tla
+Parsing file /tmp/tlc-1883087196349317586/Naturals.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-1883087196349317586/FiniteSets.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-1883087196349317586/_TLCTrace.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-1883087196349317586/Sequences.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-1883087196349317586/TLC.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-1883087196349317586/TLCExt.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-1883087196349317586/Integers.tla (jar:file:<ARTIFACT_DIR>/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module CrashAtomicExtend
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module CrashAtomicExtend
+Starting... (2026-12-22 10:56:28)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 10:56:28.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.0E-10
+  based on the actual fingerprints:  val = 2.6E-10
+178983 states generated, 62642 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 17.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 7 and the 95th percentile is 4).
+Finished in 00s at (2026-12-22 10:56:29)
+=== Official TLC Counterexample Check: bug_m3.cfg on AsyncCommitEpochRollover.tla ===
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+State 2: <SubmitAsyncFsync(1) line 55, col 5 to line 85, col 92 of module AsyncCommitEpochRollover>
+State 3: <AsyncEpochTriggerRollover line 113, col 5 to line 123, col 79 of module AsyncCommitEpochRollover>
+State 4: <RolloverBeginJbd2 line 127, col 5 to line 131, col 94 of module AsyncCommitEpochRollover>
+State 5: <NaiveCoupledRaceLeader(2) line 140, col 5 to line 148, col 91 of module AsyncCommitEpochRollover>
+44 states generated, 32 distinct states found, 5 states left on queue.
+=== Official TLC Counterexample Check: bug_sbc.cfg on CrashAtomicExtend.tla ===
+Error: Invariant Inv_MonotonicInMemorySize is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+State 2: <IssueAsyncDioWrite(0) line 63, col 5 to line 70, col 64 of module CrashAtomicExtend>
+State 3: <BuggyEndIoStep1_ConvertFirst(0) line 95, col 5 to line 102, col 64 of module CrashAtomicExtend>
+8 states generated, 7 distinct states found, 4 states left on queue.
+=== Official TLC Counterexample Check: bug_dio.cfg on CrashAtomicExtend.tla ===
+Error: Invariant Inv_MonotonicInMemorySize is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+State 2: <IssueAsyncDioWrite(1) line 63, col 5 to line 70, col 64 of module CrashAtomicExtend>
+State 3: <BufferedWriteStart line 128, col 5 to line 134, col 64 of module CrashAtomicExtend>
+State 4: <EndIoStep1_AdvanceSize(1) line 74, col 5 to line 80, col 64 of module CrashAtomicExtend>
+State 5: <EndIoStep2_ConvertExtent(1) line 83, col 5 to line 91, col 64 of module CrashAtomicExtend>
+State 6: <BufferedWriteCommitSize line 137, col 5 to line 144, col 64 of module CrashAtomicExtend>
+361 states generated, 215 distinct states found, 114 states left on queue.

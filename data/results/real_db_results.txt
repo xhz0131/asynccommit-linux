@@ -1,0 +1,244 @@
+=== REAL OPEN-SOURCE DATABASE EVALUATION (MNT=/mnt/test, TRIALS=3, SEC=3) ===
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=posix ac=0 trial=1 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.000 sync_puts=192980 put_ops=64317.7 total_ops=64317.7 p50_us=252.0 p99_us=352.7 p999_us=2063.6 p9999_us=3856.3 cpu_us_op=31.91 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=posix ac=0 trial=2 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.000 sync_puts=193910 put_ops=64629.0 total_ops=64629.0 p50_us=251.2 p99_us=349.3 p999_us=1614.7 p9999_us=3721.4 cpu_us_op=31.69 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=posix ac=0 trial=3 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.000 sync_puts=193264 put_ops=64412.6 total_ops=64412.6 p50_us=251.7 p99_us=348.3 p999_us=2105.0 p9999_us=3817.2 cpu_us_op=31.83 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=170937 put_ops=56961.2 total_ops=56961.2 p50_us=287.5 p99_us=392.0 p999_us=1073.3 p9999_us=3782.0 cpu_us_op=32.55 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=169501 put_ops=56483.0 total_ops=56483.0 p50_us=290.2 p99_us=393.0 p999_us=1131.7 p9999_us=3839.7 cpu_us_op=32.82 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=170755 put_ops=56902.5 total_ops=56902.5 p50_us=288.4 p99_us=387.2 p999_us=749.8 p9999_us=3783.8 cpu_us_op=32.69 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=174288 put_ops=58082.5 total_ops=58082.5 p50_us=280.0 p99_us=399.4 p999_us=661.7 p9999_us=3782.3 cpu_us_op=29.85 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=174310 put_ops=58086.8 total_ops=58086.8 p50_us=280.2 p99_us=397.1 p999_us=617.3 p9999_us=3833.2 cpu_us_op=29.92 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=178878 put_ops=59607.8 total_ops=59607.8 p50_us=272.8 p99_us=379.0 p999_us=1528.7 p9999_us=3818.5 cpu_us_op=29.76 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=162758 put_ops=54237.4 total_ops=54237.4 p50_us=298.3 p99_us=398.3 p999_us=1170.5 p9999_us=3826.7 cpu_us_op=33.35 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=162604 put_ops=54187.5 total_ops=54187.5 p50_us=298.1 p99_us=398.6 p999_us=1519.9 p9999_us=3800.4 cpu_us_op=33.33 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=164041 put_ops=54665.9 total_ops=54665.9 p50_us=296.8 p99_us=397.9 p999_us=888.5 p9999_us=3849.7 cpu_us_op=33.24 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=173306 put_ops=57754.3 total_ops=57754.3 p50_us=278.0 p99_us=375.7 p999_us=599.2 p9999_us=3746.9 cpu_us_op=29.64 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=173611 put_ops=57854.5 total_ops=57854.5 p50_us=277.4 p99_us=378.0 p999_us=675.6 p9999_us=3901.7 cpu_us_op=29.75 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=165158 put_ops=55039.0 total_ops=55039.0 p50_us=289.4 p99_us=409.7 p999_us=847.5 p9999_us=3831.3 cpu_us_op=30.08 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=posix ac=0 trial=1 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.000 sync_puts=167781 put_ops=55920.0 total_ops=112098.0 p50_us=272.7 p99_us=419.7 p999_us=830.1 p9999_us=3771.0 cpu_us_op=20.74 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=posix ac=0 trial=2 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=168037 put_ops=56002.8 total_ops=112260.6 p50_us=272.7 p99_us=419.8 p999_us=804.1 p9999_us=3737.0 cpu_us_op=20.68 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=posix ac=0 trial=3 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=167390 put_ops=55786.8 total_ops=111818.6 p50_us=273.5 p99_us=422.0 p999_us=991.5 p9999_us=3765.0 cpu_us_op=20.83 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=145076 put_ops=48343.6 total_ops=96881.4 p50_us=320.2 p99_us=477.5 p999_us=1642.5 p9999_us=3826.5 cpu_us_op=21.20 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=143893 put_ops=47948.9 total_ops=96083.0 p50_us=322.5 p99_us=480.6 p999_us=1470.6 p9999_us=3822.9 cpu_us_op=21.42 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=144473 put_ops=48144.1 total_ops=96485.7 p50_us=322.2 p99_us=476.7 p999_us=1415.0 p9999_us=3846.7 cpu_us_op=21.42 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=148051 put_ops=49336.9 total_ops=98818.4 p50_us=310.9 p99_us=484.9 p999_us=726.8 p9999_us=3894.2 cpu_us_op=19.77 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=153386 put_ops=51115.6 total_ops=102383.7 p50_us=299.3 p99_us=458.0 p999_us=1892.7 p9999_us=3827.5 cpu_us_op=19.72 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=148448 put_ops=49470.5 total_ops=99088.2 p50_us=309.7 p99_us=483.8 p999_us=1328.7 p9999_us=3816.1 cpu_us_op=19.74 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=142592 put_ops=47516.0 total_ops=95227.7 p50_us=324.1 p99_us=479.9 p999_us=1359.5 p9999_us=3849.2 cpu_us_op=21.28 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=142751 put_ops=47571.6 total_ops=95334.1 p50_us=324.2 p99_us=475.9 p999_us=1764.3 p9999_us=3814.1 cpu_us_op=21.27 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=142298 put_ops=47418.1 total_ops=95037.8 p50_us=324.7 p99_us=479.0 p999_us=1729.1 p9999_us=3897.7 cpu_us_op=21.39 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=150582 put_ops=50179.6 total_ops=100504.9 p50_us=304.3 p99_us=476.0 p999_us=718.8 p9999_us=3858.7 cpu_us_op=19.27 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=150182 put_ops=50046.2 total_ops=100244.6 p50_us=304.7 p99_us=477.2 p999_us=958.8 p9999_us=3945.9 cpu_us_op=19.31 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=155454 put_ops=51803.1 total_ops=103776.9 p50_us=294.9 p99_us=447.9 p999_us=1215.7 p9999_us=3863.7 cpu_us_op=19.45 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=242299 put_ops=80705.2 total_ops=80705.2 p50_us=264.3 p99_us=1617.1 p999_us=2237.6 p9999_us=2829.0 cpu_us_op=48.32 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=241441 put_ops=80436.2 total_ops=80436.2 p50_us=265.8 p99_us=1616.9 p999_us=2319.3 p9999_us=3377.8 cpu_us_op=48.45 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=241150 put_ops=80335.2 total_ops=80335.2 p50_us=268.2 p99_us=1599.2 p999_us=2225.6 p9999_us=2804.5 cpu_us_op=48.63 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=296706 put_ops=98847.4 total_ops=98847.4 p50_us=150.3 p99_us=2325.2 p999_us=3671.2 p9999_us=4807.0 cpu_us_op=38.10 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=294586 put_ops=98126.4 total_ops=98126.4 p50_us=153.1 p99_us=2300.3 p999_us=3494.4 p9999_us=4727.4 cpu_us_op=38.39 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=293966 put_ops=97916.9 total_ops=97916.9 p50_us=152.9 p99_us=2276.3 p999_us=3513.9 p9999_us=4719.2 cpu_us_op=38.42 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=277351 put_ops=92383.1 total_ops=92383.1 p50_us=211.4 p99_us=1661.2 p999_us=2534.2 p9999_us=3637.8 cpu_us_op=34.51 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=277779 put_ops=92543.3 total_ops=92543.3 p50_us=210.5 p99_us=1658.7 p999_us=2524.3 p9999_us=3490.5 cpu_us_op=34.41 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=278877 put_ops=92901.1 total_ops=92901.1 p50_us=212.5 p99_us=1659.7 p999_us=2599.8 p9999_us=3636.0 cpu_us_op=34.33 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=328377 put_ops=109399.8 total_ops=109399.8 p50_us=127.7 p99_us=3043.4 p999_us=5133.6 p9999_us=7492.7 cpu_us_op=29.80 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=328226 put_ops=109338.1 total_ops=109338.1 p50_us=129.4 p99_us=3068.0 p999_us=5258.1 p9999_us=7664.3 cpu_us_op=29.92 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=331416 put_ops=110415.6 total_ops=110415.6 p50_us=130.6 p99_us=2942.6 p999_us=5045.2 p9999_us=7057.6 cpu_us_op=29.81 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=unix ac=0 trial=1 ===
+SQLITE_RESULT vfs=unix tenants=16 elapsed_s=3.171 txns=168653 tps=53179.8 p50_us=271.5 p99_us=576.8 p999_us=726.6 cpu_us_txn=59.74 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=unix ac=0 trial=2 ===
+SQLITE_RESULT vfs=unix tenants=16 elapsed_s=3.179 txns=170116 tps=53519.2 p50_us=269.0 p99_us=569.3 p999_us=724.7 cpu_us_txn=59.45 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=unix ac=0 trial=3 ===
+SQLITE_RESULT vfs=unix tenants=16 elapsed_s=3.172 txns=169513 tps=53442.8 p50_us=269.8 p99_us=571.9 p999_us=725.8 cpu_us_txn=59.45 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=0 trial=1 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.183 txns=107670 tps=33823.8 p50_us=420.9 p99_us=912.1 p999_us=1148.8 cpu_us_txn=102.03 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=0 trial=2 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.174 txns=107565 tps=33884.7 p50_us=421.9 p99_us=903.9 p999_us=1131.6 cpu_us_txn=102.33 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=0 trial=3 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.176 txns=107759 tps=33924.2 p50_us=420.8 p99_us=905.5 p999_us=1148.9 cpu_us_txn=102.18 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=15 trial=1 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.129 txns=75053 tps=23985.9 p50_us=589.1 p99_us=1490.5 p999_us=1904.8 cpu_us_txn=150.26 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=15 trial=2 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.130 txns=75132 tps=24004.5 p50_us=588.3 p99_us=1476.7 p999_us=1917.2 cpu_us_txn=149.69 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=15 trial=3 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.128 txns=75494 tps=24133.5 p50_us=585.4 p99_us=1462.2 p999_us=1851.4 cpu_us_txn=149.30 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=unix ac=0 trial=1 ===
+SQLITE_RESULT vfs=unix tenants=64 elapsed_s=3.193 txns=178726 tps=55976.4 p50_us=1015.5 p99_us=2369.0 p999_us=3064.1 cpu_us_txn=60.24 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=unix ac=0 trial=2 ===
+SQLITE_RESULT vfs=unix tenants=64 elapsed_s=3.202 txns=177977 tps=55577.1 p50_us=1020.9 p99_us=2415.7 p999_us=3112.3 cpu_us_txn=60.46 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=unix ac=0 trial=3 ===
+SQLITE_RESULT vfs=unix tenants=64 elapsed_s=3.197 txns=177996 tps=55683.8 p50_us=1019.2 p99_us=2403.1 p999_us=3073.9 cpu_us_txn=60.25 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=0 trial=1 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.218 txns=111773 tps=34728.3 p50_us=1656.2 p99_us=3474.6 p999_us=4392.9 cpu_us_txn=103.43 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=0 trial=2 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.216 txns=111681 tps=34728.3 p50_us=1659.1 p99_us=3488.6 p999_us=4353.5 cpu_us_txn=103.96 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=0 trial=3 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.215 txns=111182 tps=34585.2 p50_us=1667.8 p99_us=3513.7 p999_us=4368.0 cpu_us_txn=104.22 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=15 trial=1 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.182 txns=97654 tps=30688.4 p50_us=1876.0 p99_us=4223.9 p999_us=5477.7 cpu_us_txn=120.10 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=15 trial=2 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.185 txns=97544 tps=30625.7 p50_us=1875.7 p99_us=4238.4 p999_us=5586.7 cpu_us_txn=120.26 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=15 trial=3 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.188 txns=97249 tps=30502.6 p50_us=1877.6 p99_us=4271.8 p999_us=5799.9 cpu_us_txn=120.66 errs=0
+=== REAL DATABASE EVALUATION COMPLETE: $ASYNCCOMMIT_DIR/real_apps/real_db_results.txt ===
+=== REAL OPEN-SOURCE DATABASE EVALUATION (MNT=/mnt/test, TRIALS=3, SEC=3) ===
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=posix ac=0 trial=1 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.000 sync_puts=173375 put_ops=57784.9 total_ops=57784.9 p50_us=283.5 p99_us=390.5 p999_us=480.8 p9999_us=1053.6 cpu_us_op=30.31 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=posix ac=0 trial=2 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.000 sync_puts=173545 put_ops=57842.1 total_ops=57842.1 p50_us=282.7 p99_us=392.8 p999_us=509.7 p9999_us=1323.6 cpu_us_op=30.31 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=posix ac=0 trial=3 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=172949 put_ops=57640.0 total_ops=57640.0 p50_us=284.2 p99_us=392.9 p999_us=482.2 p9999_us=1818.4 cpu_us_op=30.40 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=134412 put_ops=44790.1 total_ops=44790.1 p50_us=365.0 p99_us=499.6 p999_us=740.9 p9999_us=4048.6 cpu_us_op=34.24 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=134696 put_ops=44882.5 total_ops=44882.5 p50_us=364.7 p99_us=494.0 p999_us=1022.5 p9999_us=3038.4 cpu_us_op=34.35 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=133966 put_ops=44643.4 total_ops=44643.4 p50_us=367.4 p99_us=492.9 p999_us=594.9 p9999_us=3117.9 cpu_us_op=34.41 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=127725 put_ops=42563.8 total_ops=42563.8 p50_us=378.0 p99_us=509.6 p999_us=988.7 p9999_us=3594.6 cpu_us_op=33.77 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=127108 put_ops=42344.6 total_ops=42344.6 p50_us=382.0 p99_us=508.1 p999_us=623.5 p9999_us=1819.5 cpu_us_op=33.84 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_link ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=127985 put_ops=42646.9 total_ops=42646.9 p50_us=378.4 p99_us=508.8 p999_us=614.7 p9999_us=3807.1 cpu_us_op=33.63 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=134753 put_ops=44903.5 total_ops=44903.5 p50_us=359.6 p99_us=480.0 p999_us=640.8 p9999_us=2585.2 cpu_us_op=33.43 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=134512 put_ops=44824.7 total_ops=44824.7 p50_us=360.1 p99_us=487.7 p999_us=723.0 p9999_us=2249.8 cpu_us_op=33.44 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=134176 put_ops=44711.8 total_ops=44711.8 p50_us=360.3 p99_us=486.4 p999_us=990.7 p9999_us=3329.4 cpu_us_op=33.56 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=130691 put_ops=43549.7 total_ops=43549.7 p50_us=370.1 p99_us=500.8 p999_us=790.2 p9999_us=2652.6 cpu_us_op=33.30 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=130933 put_ops=43632.4 total_ops=43632.4 p50_us=368.7 p99_us=504.8 p999_us=1226.6 p9999_us=2261.9 cpu_us_op=33.18 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=0 val_b=1024 elapsed_s=3.001 sync_puts=130361 put_ops=43440.2 total_ops=43440.2 p50_us=371.3 p99_us=501.7 p999_us=711.8 p9999_us=2155.1 cpu_us_op=33.16 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=posix ac=0 trial=1 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.000 sync_puts=156134 put_ops=52037.0 total_ops=104230.3 p50_us=294.5 p99_us=477.7 p999_us=582.9 p9999_us=683.8 cpu_us_op=19.74 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=posix ac=0 trial=2 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.000 sync_puts=156360 put_ops=52112.8 total_ops=104373.5 p50_us=293.9 p99_us=482.7 p999_us=613.9 p9999_us=742.5 cpu_us_op=19.70 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=posix ac=0 trial=3 ===
+ROCKSDB_RESULT backend=posix dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.000 sync_puts=157126 put_ops=52366.8 total_ops=104901.5 p50_us=291.9 p99_us=484.1 p999_us=616.0 p9999_us=1307.1 cpu_us_op=19.67 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=118249 put_ops=39403.9 total_ops=78864.4 p50_us=395.3 p99_us=571.1 p999_us=1353.7 p9999_us=3372.7 cpu_us_op=21.30 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=118095 put_ops=39352.4 total_ops=78764.0 p50_us=397.2 p99_us=568.9 p999_us=709.8 p9999_us=2704.2 cpu_us_op=21.45 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=118467 put_ops=39474.8 total_ops=79011.2 p50_us=396.1 p99_us=571.6 p999_us=712.5 p9999_us=2920.6 cpu_us_op=21.44 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=117598 put_ops=39189.0 total_ops=78443.0 p50_us=398.2 p99_us=579.2 p999_us=734.7 p9999_us=3916.3 cpu_us_op=20.74 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=116973 put_ops=38979.8 total_ops=78044.9 p50_us=399.7 p99_us=583.7 p999_us=1166.6 p9999_us=2915.9 cpu_us_op=20.86 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_link ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=116800 put_ops=38920.2 total_ops=77923.0 p50_us=400.0 p99_us=594.7 p999_us=846.4 p9999_us=3467.1 cpu_us_op=20.77 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=122926 put_ops=40962.0 total_ops=82019.3 p50_us=380.2 p99_us=549.7 p999_us=745.9 p9999_us=4453.0 cpu_us_op=20.81 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=123333 put_ops=41096.9 total_ops=82298.4 p50_us=378.9 p99_us=550.6 p999_us=717.0 p9999_us=2528.6 cpu_us_op=20.77 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=123342 put_ops=41101.8 total_ops=82311.0 p50_us=378.7 p99_us=552.6 p999_us=968.6 p9999_us=3094.7 cpu_us_op=20.69 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=120632 put_ops=40199.0 total_ops=80483.7 p50_us=387.4 p99_us=574.6 p999_us=747.5 p9999_us=3699.4 cpu_us_op=20.40 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=120657 put_ops=40206.1 total_ops=80493.5 p50_us=386.8 p99_us=569.3 p999_us=727.8 p9999_us=4096.7 cpu_us_op=20.46 errs=0
+=== DB=RocksDB scope=single_db wl=ycsb_a_50r50u backend=uring_dsync ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=1 thr_per_db=16 read_pct=50 val_b=1024 elapsed_s=3.001 sync_puts=120973 put_ops=40311.1 total_ops=80702.1 p50_us=386.6 p99_us=563.3 p999_us=764.5 p9999_us=2585.7 cpu_us_op=20.52 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=192370 put_ops=64080.1 total_ops=64080.1 p50_us=207.3 p99_us=4455.0 p999_us=7456.9 p9999_us=10027.0 cpu_us_op=50.65 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=170202 put_ops=56689.6 total_ops=56689.6 p50_us=260.6 p99_us=4333.4 p999_us=8111.2 p9999_us=12613.6 cpu_us_op=51.89 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=172381 put_ops=57413.3 total_ops=57413.3 p50_us=269.0 p99_us=4207.2 p999_us=7261.4 p9999_us=11741.1 cpu_us_op=52.09 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=198951 put_ops=66273.0 total_ops=66273.0 p50_us=218.1 p99_us=4482.0 p999_us=8711.7 p9999_us=13044.3 cpu_us_op=41.21 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.003 sync_puts=194465 put_ops=64762.9 total_ops=64762.9 p50_us=241.3 p99_us=4313.3 p999_us=8431.2 p9999_us=11903.0 cpu_us_op=41.58 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=0 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=198069 put_ops=65985.7 total_ops=65985.7 p50_us=208.6 p99_us=4649.1 p999_us=9207.1 p9999_us=13522.5 cpu_us_op=41.15 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=186393 put_ops=62094.0 total_ops=62094.0 p50_us=345.6 p99_us=3265.0 p999_us=6458.3 p9999_us=10017.7 cpu_us_op=43.70 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=190192 put_ops=63361.5 total_ops=63361.5 p50_us=323.0 p99_us=3507.7 p999_us=7295.5 p9999_us=11380.0 cpu_us_op=43.06 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_link ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_link dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=191253 put_ops=63710.7 total_ops=63710.7 p50_us=324.9 p99_us=3547.1 p999_us=7383.2 p9999_us=11729.8 cpu_us_op=43.17 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=1 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=198522 put_ops=66129.1 total_ops=66129.1 p50_us=301.4 p99_us=3381.7 p999_us=6758.2 p9999_us=10834.9 cpu_us_op=41.60 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=2 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=192644 put_ops=64179.9 total_ops=64179.9 p50_us=340.6 p99_us=3069.6 p999_us=6171.9 p9999_us=10028.0 cpu_us_op=42.34 errs=0
+=== DB=RocksDB scope=multitenant_16db wl=ycsb_sync_put backend=uring_dsync ac=15 trial=3 ===
+ROCKSDB_RESULT backend=uring_dsync dbs=16 thr_per_db=2 read_pct=0 val_b=1024 elapsed_s=3.002 sync_puts=193221 put_ops=64360.0 total_ops=64360.0 p50_us=340.8 p99_us=3032.1 p999_us=6093.9 p9999_us=9763.7 cpu_us_op=42.48 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=unix ac=0 trial=1 ===
+SQLITE_RESULT vfs=unix tenants=16 elapsed_s=3.107 txns=136343 tps=43879.3 p50_us=309.9 p99_us=1106.6 p999_us=1986.0 cpu_us_txn=45.75 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=unix ac=0 trial=2 ===
+SQLITE_RESULT vfs=unix tenants=16 elapsed_s=3.129 txns=156197 tps=49922.5 p50_us=274.6 p99_us=922.3 p999_us=1483.2 cpu_us_txn=44.95 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=unix ac=0 trial=3 ===
+SQLITE_RESULT vfs=unix tenants=16 elapsed_s=3.129 txns=157173 tps=50236.3 p50_us=271.9 p99_us=942.1 p999_us=1504.6 cpu_us_txn=44.67 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=0 trial=1 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.106 txns=124130 tps=39968.8 p50_us=342.7 p99_us=1099.5 p999_us=1902.1 cpu_us_txn=64.57 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=0 trial=2 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.113 txns=124178 tps=39888.8 p50_us=341.8 p99_us=1112.7 p999_us=1876.1 cpu_us_txn=64.66 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=0 trial=3 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.111 txns=123831 tps=39802.7 p50_us=343.5 p99_us=1125.1 p999_us=1947.8 cpu_us_txn=64.35 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=15 trial=1 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.077 txns=85770 tps=27878.6 p50_us=514.5 p99_us=1499.9 p999_us=2422.2 cpu_us_txn=108.49 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=15 trial=2 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.073 txns=85291 tps=27759.4 p50_us=515.6 p99_us=1527.2 p999_us=2498.1 cpu_us_txn=108.03 errs=0
+=== DB=SQLite3_WAL tenants=16 vfs=uring_vfs ac=15 trial=3 ===
+SQLITE_RESULT vfs=uring_vfs tenants=16 elapsed_s=3.073 txns=85341 tps=27768.0 p50_us=515.6 p99_us=1564.5 p999_us=2608.4 cpu_us_txn=107.02 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=unix ac=0 trial=1 ===
+SQLITE_RESULT vfs=unix tenants=64 elapsed_s=3.138 txns=142475 tps=45408.9 p50_us=1122.2 p99_us=6176.5 p999_us=11245.3 cpu_us_txn=49.55 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=unix ac=0 trial=2 ===
+SQLITE_RESULT vfs=unix tenants=64 elapsed_s=3.136 txns=139930 tps=44619.4 p50_us=1160.1 p99_us=6156.1 p999_us=10427.0 cpu_us_txn=49.64 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=unix ac=0 trial=3 ===
+SQLITE_RESULT vfs=unix tenants=64 elapsed_s=3.129 txns=140644 tps=44953.5 p50_us=1116.8 p99_us=6624.3 p999_us=12033.3 cpu_us_txn=49.72 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=0 trial=1 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.107 txns=101704 tps=32734.1 p50_us=1648.0 p99_us=7152.7 p999_us=10715.5 cpu_us_txn=74.60 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=0 trial=2 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.111 txns=101635 tps=32669.7 p50_us=1659.2 p99_us=7159.0 p999_us=10893.7 cpu_us_txn=74.73 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=0 trial=3 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.113 txns=101265 tps=32534.4 p50_us=1661.7 p99_us=7278.5 p999_us=10946.5 cpu_us_txn=74.97 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=15 trial=1 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.100 txns=96170 tps=31021.0 p50_us=1684.5 p99_us=8261.5 p999_us=13813.4 cpu_us_txn=82.92 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=15 trial=2 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.103 txns=98717 tps=31814.3 p50_us=1551.4 p99_us=8898.3 p999_us=15132.9 cpu_us_txn=83.37 errs=0
+=== DB=SQLite3_WAL tenants=64 vfs=uring_vfs ac=15 trial=3 ===
+SQLITE_RESULT vfs=uring_vfs tenants=64 elapsed_s=3.102 txns=96808 tps=31212.9 p50_us=1709.9 p99_us=8115.2 p999_us=13926.1 cpu_us_txn=82.48 errs=0
+=== REAL DATABASE EVALUATION COMPLETE: $ASYNCCOMMIT_DIR/real_apps/real_db_results.txt ===

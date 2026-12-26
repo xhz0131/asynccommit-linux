@@ -1,0 +1,76 @@
+From: Huaze Xu <xhz@mail.ncut.edu.cn>
+Date: Thu, 17 Dec 2026 17:48:00 +0800
+Subject: [PATCH] ext4/jbd2: fix full fast_commit area crash recovery off-by-one and skipped bitmap update
+
+When mounting an ext4 filesystem with fast_commit enabled, jbd2 initializes
+journal->j_fc_last to be32_to_cpu(sb->s_maxlen) (== journal->j_total_len)
+and jbd2_fc_get_buf() treats j_fc_last as an exclusive upper bound:
+
+    if (journal->j_fc_off + journal->j_fc_first >= journal->j_fc_last)
+        return -EINVAL;
+
+When power is lost right after the fast_commit log fills completely up to
+its final block (j_fc_last - 1) before the subsequent full-commit rollover
+completes, two coupled bugs break crash recovery:
+
+1. In fs/ext4/fast_commit.c (ext4_fc_replay()), the check
+   `if (state->fc_replay_num_tags == 0)` only runs at the top of the tag
+   loop. When the final valid tag (TAIL/PAD) finishes at the end of block
+   j_fc_last - 1, state->fc_replay_num_tags drops to 0, the loop terminates
+   without calling ext4_fc_set_bitmaps_and_counters(sb), and ext4_fc_replay()
+   returns JBD2_FC_REPLAY_CONTINUE instead of JBD2_FC_REPLAY_STOP.
+2. In fs/jbd2/recovery.c (fc_do_one_pass()), the loop condition uses
+   inclusive `while (next_fc_block <= journal->j_fc_last)`. Because
+   ext4_fc_replay() returned JBD2_FC_REPLAY_CONTINUE on block j_fc_last - 1,
+   fc_do_one_pass() iterates once more with next_fc_block == j_fc_last ==
+   journal->j_total_len, causing jread() to fail with -EFSCORRUPTED
+   ("JBD2: corrupted journal superblock"). Fixing only (2) without (1)
+   allows mount to succeed but skips ext4_fc_set_bitmaps_and_counters(sb),
+   leaving replayed extents unmarked in the block bitmap (e2fsck Pass 5
+   bitmap differences).
+
+Fix both issues cleanly:
+- In ext4_fc_replay(), check `state->fc_replay_num_tags == 0` right after
+  processing each tag, immediately invoke ext4_fc_set_bitmaps_and_counters(sb),
+  and return JBD2_FC_REPLAY_STOP.
+- In fc_do_one_pass(), enforce strict `next_fc_block < journal->j_fc_last`,
+  matching jbd2_fc_get_buf().
+
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Signed-off-by: Huaze Xu <xhz@mail.ncut.edu.cn>
+---
+ fs/ext4/fast_commit.c | 5 +++++
+ fs/jbd2/recovery.c    | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+index 111111111..222222222 100644
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -2992,6 +2992,11 @@ static int ext4_fc_replay(journal_t *journal, struct buffer_head *bh,
+ 		}
+ 		if (ret < 0)
+ 			break;
++		if (state->fc_replay_num_tags == 0) {
++			ext4_fc_set_bitmaps_and_counters(sb);
++			ret = JBD2_FC_REPLAY_STOP;
++			break;
++		}
+ 		ret = JBD2_FC_REPLAY_CONTINUE;
+ 	}
+ 	return ret;
+diff --git a/fs/jbd2/recovery.c b/fs/jbd2/recovery.c
+index cac8c2cd4..a59de33a2 100644
+--- a/fs/jbd2/recovery.c
++++ b/fs/jbd2/recovery.c
+@@ -242,7 +242,7 @@ static int fc_do_one_pass(journal_t *journal,
+ 	if (!journal->j_fc_replay_callback)
+ 		return 0;
+ 
+-	while (next_fc_block <= journal->j_fc_last) {
++	while (next_fc_block < journal->j_fc_last) {
+ 		jbd2_debug(3, "Fast commit replay: next block %ld\n",
+ 			  next_fc_block);
+ 		err = jread(&bh, journal, next_fc_block);
+-- 
+2.43.0

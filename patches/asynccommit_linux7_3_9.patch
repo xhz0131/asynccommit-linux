@@ -1,0 +1,1974 @@
+diff --git a/include/linux/async_commit.h b/include/linux/async_commit.h
+new file mode 100644
+--- /dev/null
++++ b/include/linux/async_commit.h
+@@ -0,0 +1,47 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _LINUX_ASYNC_COMMIT_H
++#define _LINUX_ASYNC_COMMIT_H
++
++#include <linux/types.h>
++#include <linux/list.h>
++#include <linux/atomic.h>
++
++struct file;
++
++/*
++ * Runtime mode bitmask (/sys/kernel/async_commit/mode):
++ *   0  = Vanilla (disabled, stock Linux 7.3.9 behavior)
++ *   1  = Bit 0: M1 (Async FSYNC + Async iomap O_DSYNC + WQ Flush + Async FC Epoch)
++ *   2  = Bit 1: M2 (Shared-i_rwsem Extending DIO + Adaptive Prealloc + Close Trim)
++ *   4  = Bit 2: M3 (Decoupled JBD2 Rollover Coalescing across system_wq)
++ *   8  = Bit 3: M4 (XFS f_op->fsync_async Coalesced CIL Log Force Case Study)
++ *   7  = Full ext4 AsyncCommit (M1+M2+M3)
++ *   15 = Full VFS AsyncCommit (ext4 + XFS + O_DSYNC)
++ */
++extern int async_commit_mode;
++
++/* Adaptive single-superblock waiter cap before shedding excess burst to io-wq */
++#define EXT4_FC_ASYNC_MAX_WAITERS	128
++
++struct async_fsync_stats {
++	atomic64_t fast_done;       /* Already durable (0 BIO inline completion) */
++	atomic64_t async_flush;     /* Leader of async REQ_PREFLUSH BIO */
++	atomic64_t flush_coalesced; /* Coalesced onto async flush epoch */
++	atomic64_t fc_leader;       /* Leader of async FastCommit epoch */
++	atomic64_t fc_coalesced;    /* Coalesced onto async FastCommit epoch */
++	atomic64_t fc_epochs;       /* Total completed async FC epochs */
++	atomic64_t fallbacks;       /* Returned -EAGAIN -> safe fallback */
++	atomic64_t dsync_async;     /* Single-SQE O_DSYNC/RWF_DSYNC async completions */
++	atomic64_t prealloc_trim;   /* Trailing beyond-EOF prealloc trims on release */
++	atomic64_t xfs_leader;      /* XFS async CIL force epoch leaders */
++	atomic64_t xfs_coalesced;   /* XFS async fsync waiters coalesced */
++};
++extern struct async_fsync_stats async_commit_stats;
++
++struct async_fsync_ctx {
++	struct list_head	node;
++	void			(*complete)(struct async_fsync_ctx *ctx, int err);
++	struct file		*file;
++};
++
++#endif /* _LINUX_ASYNC_COMMIT_H */
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index 859227f36..7ed7a6fbf 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -1873,6 +1873,39 @@ struct ext4_sb_info {
+ 	int s_fc_debug_max_replay;
+ #endif
+ 	struct ext4_fc_replay_state s_fc_replay_state;
++
++	/* AsyncCommit M1: coalescing async flush & async FastCommit state */
++	spinlock_t s_async_flush_lock;
++	bool s_async_flush_active;
++	struct list_head s_async_flush_cur;
++	struct list_head s_async_flush_next;
++	struct work_struct s_async_flush_work;
++
++	spinlock_t s_fc_async_lock;
++	bool s_fc_async_active;
++	bool s_fc_async_submitting;
++	bool s_fc_async_need_fallback;
++	atomic_t s_fc_async_pending;
++	int s_fc_async_err;
++	int s_fc_async_nblks;
++	int s_fc_async_bufs_before;
++	int s_fc_async_next_cnt;
++	int s_fc_async_fb_cnt;
++	tid_t s_fc_async_tid;
++	tid_t s_fc_async_next_tid;
++	ktime_t s_fc_async_start;
++	struct list_head s_fc_async_cur;
++	struct list_head s_fc_async_next;
++	bool s_fc_async_fb_active;
++	struct list_head s_fc_async_fb_waiters;
++	struct workqueue_struct *s_fc_async_wq;
++	struct work_struct s_fc_async_done_work;
++	struct list_head s_fc_async_fb_cur;
++	int s_fc_async_fb_err;
++	tid_t s_fc_async_fb_tid;
++	struct work_struct s_fc_async_fb_work;
++	struct list_head s_fc_async_retry_list;
++	struct work_struct s_fc_async_retry_work;
+ };
+ 
+ static inline struct ext4_sb_info *EXT4_SB(struct super_block *sb)
+@@ -2048,6 +2080,7 @@ enum {
+ 	EXT4_STATE_LUSTRE_EA_INODE,	/* Lustre-style ea_inode */
+ 	EXT4_STATE_VERITY_IN_PROGRESS,	/* building fs-verity Merkle tree */
+ 	EXT4_STATE_FC_COMMITTING,	/* Fast commit ongoing */
++	EXT4_STATE_ASYNC_PREALLOC,	/* AsyncCommit M2 implicit beyond-EOF prealloc */
+ 	EXT4_STATE_FC_FLUSHING_DATA,	/* Fast commit flushing data */
+ 	EXT4_STATE_ORPHAN_FILE,		/* Inode orphaned in orphan file */
+ 	EXT4_STATE_FC_REQUEUE,		/* Inode modified during fast commit */
+@@ -3038,7 +3071,11 @@ extern int ext4_check_all_de(struct inode *dir, struct buffer_head *bh,
+ 			     void *buf, int buf_size);
+ 
+ /* fsync.c */
++struct async_fsync_ctx;
+ extern int ext4_sync_file(struct file *, loff_t, loff_t, int);
++extern int ext4_sync_file_async(struct file *, loff_t, loff_t, int,
++				struct async_fsync_ctx *ctx);
++extern void ext4_async_flush_work_fn(struct work_struct *work);
+ 
+ /* hash.c */
+ extern int ext4fs_dirhash(const struct inode *dir, const char *name, int len,
+@@ -3093,6 +3130,11 @@ void ext4_fc_del(struct inode *inode);
+ bool ext4_fc_replay_check_excluded(struct super_block *sb, ext4_fsblk_t block);
+ void ext4_fc_replay_cleanup(struct super_block *sb);
+ int ext4_fc_commit(journal_t *journal, tid_t commit_tid);
++int ext4_fc_commit_async(journal_t *journal, tid_t commit_tid,
++			 struct async_fsync_ctx *ctx);
++void ext4_fc_async_done_fn(struct work_struct *work);
++void ext4_fc_async_fb_fn(struct work_struct *work);
++void ext4_fc_async_retry_fn(struct work_struct *work);
+ int __init ext4_fc_init_dentry_cache(void);
+ void ext4_fc_destroy_dentry_cache(void);
+ int ext4_fc_record_regions(struct super_block *sb, int ino,
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index c36beaf7a..30e4952af 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -4949,6 +4949,7 @@ static long ext4_do_fallocate(struct file *file, loff_t offset,
+ long ext4_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
+ {
+ 	struct inode *inode = file_inode(file);
++	ext4_clear_inode_state(inode, EXT4_STATE_ASYNC_PREALLOC);
+ 	struct address_space *mapping = file->f_mapping;
+ 	int ret;
+ 
+diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+index 0cac890cf..17cbf9c8a 100644
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -9,6 +9,7 @@
+  */
+ #include "ext4.h"
+ #include "ext4_jbd2.h"
++#include <linux/async_commit.h>
+ #include "ext4_extents.h"
+ #include "mballoc.h"
+ 
+@@ -661,10 +662,32 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
+ 	trace_ext4_fc_track_range(handle, inode, start, end, ret);
+ }
+ 
++static void ext4_fc_async_end_io(struct bio *bio)
++{
++	struct buffer_head *bh;
++	bool success = bio_endio_bh(bio, &bh);
++	struct super_block *sb = bh->b_private;
++	struct ext4_sb_info *sbi = EXT4_SB(sb);
++
++	if (success) {
++		set_buffer_uptodate(bh);
++	} else {
++		mark_buffer_write_io_error(bh);
++		clear_buffer_uptodate(bh);
++		WRITE_ONCE(sbi->s_fc_async_err, -EIO);
++	}
++	bh->b_private = NULL;
++	unlock_buffer(bh);
++
++	if (atomic_dec_and_test(&sbi->s_fc_async_pending))
++		queue_work(sbi->s_fc_async_wq, &sbi->s_fc_async_done_work);
++}
++
+ static void ext4_fc_submit_bh(struct super_block *sb, bool is_tail)
+ {
++	struct ext4_sb_info *sbi = EXT4_SB(sb);
+ 	blk_opf_t write_flags = JBD2_JOURNAL_REQ_FLAGS;
+-	struct buffer_head *bh = EXT4_SB(sb)->s_fc_bh;
++	struct buffer_head *bh = sbi->s_fc_bh;
+ 
+ 	/* Add REQ_FUA | REQ_PREFLUSH only its tail */
+ 	if (test_opt(sb, BARRIER) && is_tail)
+@@ -672,8 +695,14 @@ static void ext4_fc_submit_bh(struct super_block *sb, bool is_tail)
+ 	lock_buffer(bh);
+ 	set_buffer_dirty(bh);
+ 	set_buffer_uptodate(bh);
+-	bh_submit(bh, REQ_OP_WRITE | write_flags, bh_end_write);
+-	EXT4_SB(sb)->s_fc_bh = NULL;
++	if (sbi->s_fc_async_submitting) {
++		atomic_inc(&sbi->s_fc_async_pending);
++		bh->b_private = sb;
++		bh_submit(bh, REQ_OP_WRITE | write_flags, ext4_fc_async_end_io);
++	} else {
++		bh_submit(bh, REQ_OP_WRITE | write_flags, bh_end_write);
++	}
++	sbi->s_fc_bh = NULL;
+ }
+ 
+ /* Ext4 commit path routines */
+@@ -1653,6 +1682,341 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
+ 	return ret;
+ }
+ 
++static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid);
++
++static void ext4_fc_complete_waiters(struct list_head *list, int err)
++{
++	struct async_fsync_ctx *w, *tmp;
++
++	list_for_each_entry_safe(w, tmp, list, node) {
++		list_del_init(&w->node);
++		w->complete(w, err);
++	}
++}
++
++void ext4_fc_async_retry_fn(struct work_struct *work)
++{
++	struct ext4_sb_info *sbi =
++		container_of(work, struct ext4_sb_info, s_fc_async_retry_work);
++	journal_t *journal = sbi->s_journal;
++	LIST_HEAD(list);
++	unsigned long flags;
++	tid_t tid;
++	int ret;
++
++	for (;;) {
++		INIT_LIST_HEAD(&list);
++		spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++		list_splice_init(&sbi->s_fc_async_retry_list, &list);
++		spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++
++		if (list_empty(&list))
++			break;
++
++		read_lock(&journal->j_state_lock);
++		tid = journal->j_running_transaction ?
++		      journal->j_running_transaction->t_tid :
++		      journal->j_commit_sequence;
++		read_unlock(&journal->j_state_lock);
++
++		ret = ext4_fc_commit(journal, tid);
++		ext4_fc_complete_waiters(&list, ret);
++	}
++}
++
++void ext4_fc_async_fb_fn(struct work_struct *work)
++{
++	struct ext4_sb_info *sbi =
++		container_of(work, struct ext4_sb_info, s_fc_async_fb_work);
++	struct super_block *sb = sbi->s_sb;
++	journal_t *journal = sbi->s_journal;
++	LIST_HEAD(done_list);
++	unsigned long flags;
++	bool need_retry = false;
++	tid_t tid;
++	int err, ret;
++
++	spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++	list_splice_init(&sbi->s_fc_async_fb_cur, &done_list);
++	err = sbi->s_fc_async_fb_err;
++	tid = sbi->s_fc_async_fb_tid;
++	spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++
++	ret = jbd2_fc_end_commit_fallback(journal);
++	ext4_fc_update_stats(sb,
++			     err ? EXT4_FC_STATUS_FAILED : EXT4_FC_STATUS_INELIGIBLE,
++			     0, 0, tid);
++	ext4_fc_complete_waiters(&done_list, err ? err : ret);
++
++	spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++	if (!list_empty(&sbi->s_fc_async_fb_waiters)) {
++		list_splice_tail_init(&sbi->s_fc_async_fb_waiters,
++				      &sbi->s_fc_async_retry_list);
++		sbi->s_fc_async_fb_cnt = 0;
++		need_retry = true;
++	}
++	sbi->s_fc_async_fb_active = false;
++	spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++
++	if (need_retry)
++		schedule_work(&sbi->s_fc_async_retry_work);
++}
++
++void ext4_fc_async_done_fn(struct work_struct *work)
++{
++	struct ext4_sb_info *sbi =
++		container_of(work, struct ext4_sb_info, s_fc_async_done_work);
++	struct super_block *sb = sbi->s_sb;
++	journal_t *journal = sbi->s_journal;
++	int bsize = journal->j_blocksize;
++	int err = READ_ONCE(sbi->s_fc_async_err);
++	bool need_fb = sbi->s_fc_async_need_fallback;
++	ktime_t commit_time;
++	LIST_HEAD(done_list);
++	unsigned long flags;
++	bool kick_next = false;
++	int ret;
++
++	if (unlikely(need_fb || err ||
++		     ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))) {
++		sbi->s_fc_async_need_fallback = false;
++		spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++		list_splice_tail_init(&sbi->s_fc_async_cur, &sbi->s_fc_async_fb_cur);
++		list_splice_tail_init(&sbi->s_fc_async_next, &sbi->s_fc_async_fb_cur);
++		sbi->s_fc_async_next_cnt = 0;
++		sbi->s_fc_async_fb_err = err;
++		sbi->s_fc_async_fb_tid = sbi->s_fc_async_tid;
++		sbi->s_fc_async_active = false;
++		sbi->s_fc_async_fb_active = true;
++		spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++		schedule_work(&sbi->s_fc_async_fb_work);
++		return;
++	}
++
++	/* Normal async FastCommit completion */
++	atomic_inc(&sbi->s_fc_subtid);
++	commit_time = ktime_to_ns(ktime_sub(ktime_get(), sbi->s_fc_async_start));
++	ext4_fc_update_stats(sb, EXT4_FC_STATUS_OK, commit_time,
++			     sbi->s_fc_async_nblks, sbi->s_fc_async_tid);
++	atomic64_inc(&async_commit_stats.fc_epochs);
++
++	/* Release FC buffers & move FC_Q_STAGING -> FC_Q_MAIN for next epoch */
++	ext4_fc_cleanup(journal, 0, 0);
++
++	spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++	list_splice_init(&sbi->s_fc_async_cur, &done_list);
++	if (!list_empty(&sbi->s_fc_async_next)) {
++		list_splice_init(&sbi->s_fc_async_next, &sbi->s_fc_async_cur);
++		sbi->s_fc_async_next_cnt = 0;
++		sbi->s_fc_async_tid = sbi->s_fc_async_next_tid;
++		kick_next = true;
++	} else {
++		sbi->s_fc_async_active = false;
++	}
++	spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++
++	if (!kick_next)
++		jbd2_fc_clear_ongoing(journal);
++
++	/* Deliver all completed CQEs of Epoch N immediately */
++	ext4_fc_complete_waiters(&done_list, 0);
++
++	if (!kick_next)
++		return;
++
++	/* Pipeline Epoch N+1 immediately while holding JBD2_FAST_COMMIT_ONGOING */
++	if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE)) {
++		ret = -EAGAIN;
++		goto next_fallback;
++	}
++
++	sbi->s_fc_async_start = ktime_get();
++	sbi->s_fc_async_err = 0;
++	sbi->s_fc_async_need_fallback = false;
++	sbi->s_fc_async_bufs_before = (sbi->s_fc_bytes + bsize - 1) / bsize;
++	atomic_set(&sbi->s_fc_async_pending, 1);
++	sbi->s_fc_async_submitting = true;
++
++	ret = ext4_fc_perform_commit(journal, sbi->s_fc_async_tid);
++	sbi->s_fc_async_submitting = false;
++
++	if (ret < 0) {
++		if (atomic_read(&sbi->s_fc_async_pending) > 1) {
++			sbi->s_fc_async_need_fallback = true;
++			if (atomic_dec_and_test(&sbi->s_fc_async_pending))
++				queue_work(sbi->s_fc_async_wq,
++					   &sbi->s_fc_async_done_work);
++			return;
++		}
++		goto next_fallback;
++	}
++
++	sbi->s_fc_async_nblks = (sbi->s_fc_bytes + bsize - 1) / bsize -
++				sbi->s_fc_async_bufs_before;
++	if (atomic_dec_and_test(&sbi->s_fc_async_pending))
++		queue_work(sbi->s_fc_async_wq, &sbi->s_fc_async_done_work);
++	return;
++
++next_fallback:
++	spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++	list_splice_tail_init(&sbi->s_fc_async_cur, &sbi->s_fc_async_fb_cur);
++	list_splice_tail_init(&sbi->s_fc_async_next, &sbi->s_fc_async_fb_cur);
++	sbi->s_fc_async_next_cnt = 0;
++	sbi->s_fc_async_fb_err = 0;
++	sbi->s_fc_async_fb_tid = sbi->s_fc_async_tid;
++	sbi->s_fc_async_active = false;
++	sbi->s_fc_async_fb_active = true;
++	spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++	schedule_work(&sbi->s_fc_async_fb_work);
++}
++
++int ext4_fc_commit_async(journal_t *journal, tid_t commit_tid,
++			 struct async_fsync_ctx *ctx)
++{
++	struct super_block *sb = journal->j_private;
++	struct ext4_sb_info *sbi = EXT4_SB(sb);
++	int bsize = journal->j_blocksize;
++	int max_w = EXT4_FC_ASYNC_MAX_WAITERS;
++	unsigned long flags;
++	int ret;
++
++	if (jbd2_transaction_committed(journal, commit_tid))
++		return 1;
++	if (unlikely(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE)))
++		return -EAGAIN;
++
++	/* Fast check: coalesce onto active epoch or M3 rollover under adaptive cap */
++	spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++	if (sbi->s_fc_async_active) {
++		if (sbi->s_fc_async_next_cnt >= max_w) {
++			spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++			return -EAGAIN;
++		}
++		if (list_empty(&sbi->s_fc_async_next) ||
++		    tid_gt(commit_tid, sbi->s_fc_async_next_tid))
++			sbi->s_fc_async_next_tid = commit_tid;
++		list_add_tail(&ctx->node, &sbi->s_fc_async_next);
++		sbi->s_fc_async_next_cnt++;
++		spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++		atomic64_inc(&async_commit_stats.fc_coalesced);
++		return -EIOCBQUEUED;
++	}
++	if (sbi->s_fc_async_fb_active) {
++		if ((READ_ONCE(async_commit_mode) & 4) &&
++		    sbi->s_fc_async_fb_cnt < max_w) {
++			list_add_tail(&ctx->node, &sbi->s_fc_async_fb_waiters);
++			sbi->s_fc_async_fb_cnt++;
++			spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++			atomic64_inc(&async_commit_stats.fc_coalesced);
++			return -EIOCBQUEUED;
++		}
++		spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++		return -EAGAIN;
++	}
++	spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++
++	ret = jbd2_fc_try_begin_commit(journal, commit_tid);
++	if (ret == 1)
++		return 1; /* Already committed */
++	if (ret == -EBUSY) {
++		/* Another FC commit is ongoing; coalesce onto async Epoch N+1 if below cap */
++		spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++		if (sbi->s_fc_async_active && sbi->s_fc_async_next_cnt < max_w) {
++			if (list_empty(&sbi->s_fc_async_next) ||
++			    tid_gt(commit_tid, sbi->s_fc_async_next_tid))
++				sbi->s_fc_async_next_tid = commit_tid;
++			list_add_tail(&ctx->node, &sbi->s_fc_async_next);
++			sbi->s_fc_async_next_cnt++;
++			spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++			atomic64_inc(&async_commit_stats.fc_coalesced);
++			return -EIOCBQUEUED;
++		}
++		spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++		return -EAGAIN;
++	}
++	if (ret == -EAGAIN && (READ_ONCE(async_commit_mode) & 4)) {
++		spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++		if (sbi->s_fc_async_fb_active && sbi->s_fc_async_fb_cnt < max_w) {
++			list_add_tail(&ctx->node, &sbi->s_fc_async_fb_waiters);
++			sbi->s_fc_async_fb_cnt++;
++			spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++			atomic64_inc(&async_commit_stats.fc_coalesced);
++			return -EIOCBQUEUED;
++		}
++		spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++	}
++	if (ret < 0)
++		return ret;
++
++	/* Double-check fb_active after acquiring JBD2_FAST_COMMIT_ONGOING */
++	spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++	if (unlikely(sbi->s_fc_async_fb_active)) {
++		spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++		jbd2_fc_abort_begin_commit(journal);
++		if (READ_ONCE(async_commit_mode) & 4) {
++			spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++			if (sbi->s_fc_async_fb_active &&
++			    sbi->s_fc_async_fb_cnt < max_w) {
++				list_add_tail(&ctx->node, &sbi->s_fc_async_fb_waiters);
++				sbi->s_fc_async_fb_cnt++;
++				spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++				atomic64_inc(&async_commit_stats.fc_coalesced);
++				return -EIOCBQUEUED;
++			}
++			spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++		}
++		return -EAGAIN;
++	}
++	spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++
++	/* We acquired JBD2_FAST_COMMIT_ONGOING as the Async FC Leader */
++	if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE)) {
++		jbd2_fc_abort_begin_commit(journal);
++		return -EAGAIN;
++	}
++
++	trace_ext4_fc_commit_start(sb, commit_tid);
++	sbi->s_fc_async_start = ktime_get();
++	sbi->s_fc_async_tid = commit_tid;
++	sbi->s_fc_async_err = 0;
++	sbi->s_fc_async_need_fallback = false;
++	sbi->s_fc_async_bufs_before = (sbi->s_fc_bytes + bsize - 1) / bsize;
++	atomic_set(&sbi->s_fc_async_pending, 1);
++	spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++	sbi->s_fc_async_submitting = true;
++	spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++
++	ret = ext4_fc_perform_commit(journal, commit_tid);
++
++	if (ret < 0) {
++		sbi->s_fc_async_need_fallback = true;
++		spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++		list_add_tail(&ctx->node, &sbi->s_fc_async_cur);
++		sbi->s_fc_async_active = true;
++		sbi->s_fc_async_submitting = false;
++		spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++		if (atomic_dec_and_test(&sbi->s_fc_async_pending))
++			queue_work(sbi->s_fc_async_wq, &sbi->s_fc_async_done_work);
++		return -EIOCBQUEUED;
++	}
++
++	sbi->s_fc_async_nblks = (sbi->s_fc_bytes + bsize - 1) / bsize -
++				sbi->s_fc_async_bufs_before;
++
++	spin_lock_irqsave(&sbi->s_fc_async_lock, flags);
++	list_add_tail(&ctx->node, &sbi->s_fc_async_cur);
++	sbi->s_fc_async_active = true;
++	sbi->s_fc_async_submitting = false;
++	spin_unlock_irqrestore(&sbi->s_fc_async_lock, flags);
++
++	atomic64_inc(&async_commit_stats.fc_leader);
++
++	if (atomic_dec_and_test(&sbi->s_fc_async_pending))
++		queue_work(sbi->s_fc_async_wq, &sbi->s_fc_async_done_work);
++
++	return -EIOCBQUEUED;
++}
++
+ /*
+  * Fast commit cleanup routine. This is called after every fast commit and
+  * full commit. full is true if we are called after a full commit.
+@@ -2654,6 +3014,11 @@ static int ext4_fc_replay(journal_t *journal, struct buffer_head *bh,
+ 		}
+ 		if (ret < 0)
+ 			break;
++		if (state->fc_replay_num_tags == 0) {
++			ext4_fc_set_bitmaps_and_counters(sb);
++			ret = JBD2_FC_REPLAY_STOP;
++			break;
++		}
+ 		ret = JBD2_FC_REPLAY_CONTINUE;
+ 	}
+ 	return ret;
+diff --git a/fs/ext4/file.c b/fs/ext4/file.c
+index 04c8f4ad2..ec94d2b24 100644
+--- a/fs/ext4/file.c
++++ b/fs/ext4/file.c
+@@ -32,6 +32,7 @@
+ #include <linux/backing-dev.h>
+ #include "ext4.h"
+ #include "ext4_jbd2.h"
++#include <linux/async_commit.h>
+ #include "xattr.h"
+ #include "acl.h"
+ #include "truncate.h"
+@@ -181,6 +182,21 @@ static int ext4_release_file(struct inode *inode, struct file *filp)
+ 		ext4_discard_preallocations(inode);
+ 		up_write(&EXT4_I(inode)->i_data_sem);
+ 	}
++	if ((filp->f_mode & FMODE_WRITE) &&
++	    (atomic_read(&inode->i_writecount) == 1) &&
++	    ext4_test_inode_state(inode, EXT4_STATE_ASYNC_PREALLOC)) {
++		ext4_clear_inode_state(inode, EXT4_STATE_ASYNC_PREALLOC);
++		if (inode->i_nlink && !is_bad_inode(inode) &&
++		    !sb_rdonly(inode->i_sb)) {
++			inode_lock(inode);
++			inode_dio_wait(inode);
++			WRITE_ONCE(EXT4_I(inode)->i_disksize,
++				   i_size_read(inode));
++			ext4_truncate(inode);
++			inode_unlock(inode);
++			atomic64_inc(&async_commit_stats.prealloc_trim);
++		}
++	}
+ 	if (is_dx(inode) && filp->private_data)
+ 		ext4_htree_free_dir_info(filp->private_data);
+ 
+@@ -343,6 +359,14 @@ static ssize_t ext4_buffered_write_iter(struct kiocb *iocb,
+ 
+ 	inode_lock(inode);
+ 
++	/*
++	 * AsyncCommit M2 Safety: serialize rare mixed buffered writes against
++	 * in-flight shared-lock async extending DIO completions updating i_size.
++	 * Zero overhead on pure buffered or pure O_DIRECT workloads.
++	 */
++	if (unlikely(atomic_read(&inode->i_dio_count)))
++		inode_dio_wait(inode);
++
+ 	/*
+ 	 * Prevent concurrent direct I/O and buffered I/O to the same file
+ 	 * range. Wait for in-flight DIO to finish before dirtying pages.
+@@ -428,13 +452,59 @@ static void ext4_inode_extension_cleanup(struct inode *inode, bool need_trunc)
+ 	}
+ }
+ 
++static bool ext4_advance_inode_size_monotonic(struct inode *inode,
++					      loff_t newsize)
++{
++	bool changed = false;
++
++	/*
++	 * Runs inside iomap_dio_complete() BEFORE inode_dio_end(inode):
++	 * truncate/punch_hole AND concurrent buffered writes (when i_dio_count > 0)
++	 * wait in inode_dio_wait(inode). i_data_sem + i_lock serialize monotonic
++	 * i_size / i_size_seqcount and i_disksize updates cleanly.
++	 */
++	down_write(&EXT4_I(inode)->i_data_sem);
++	spin_lock(&inode->i_lock);
++	if (newsize > inode->i_size) {
++		i_size_write(inode, newsize);
++		changed = true;
++	}
++	spin_unlock(&inode->i_lock);
++	if (newsize > EXT4_I(inode)->i_disksize) {
++		WRITE_ONCE(EXT4_I(inode)->i_disksize, newsize);
++		changed = true;
++	}
++	up_write(&EXT4_I(inode)->i_data_sem);
++	return changed;
++}
++
++static inline bool ext4_async_extend_ok(struct inode *inode,
++					struct kiocb *iocb,
++					struct iov_iter *from, loff_t offset)
++{
++	return (READ_ONCE(async_commit_mode) & 2) &&
++	       !is_sync_kiocb(iocb) &&
++	       (iocb->ki_flags & IOCB_DIRECT) &&
++	       !(iocb->ki_flags & (IOCB_ATOMIC | IOCB_APPEND)) &&
++	       S_ISREG(inode->i_mode) &&
++	       READ_ONCE(inode->i_nlink) > 0 &&
++	       !ext4_test_inode_state(inode, EXT4_STATE_ORPHAN_FILE) &&
++	       list_empty(&EXT4_I(inode)->i_orphan) &&
++	       !ext4_test_mount_flag(inode->i_sb, EXT4_MF_FC_INELIGIBLE) &&
++	       ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS) &&
++	       !ext4_has_inline_data(inode) &&
++	       !IS_ENCRYPTED(inode) &&
++	       !ext4_verity_in_progress(inode) &&
++	       IS_NOSEC(inode) &&
++	       !ext4_unaligned_io(inode, from, offset);
++}
++
+ static int ext4_dio_write_end_io(struct kiocb *iocb, ssize_t size,
+ 				 int error, unsigned int flags)
+ {
+ 	loff_t pos = iocb->ki_pos;
+ 	struct inode *inode = file_inode(iocb->ki_filp);
+ 
+-
+ 	if (!error && size && (flags & IOMAP_DIO_UNWRITTEN) &&
+ 			(iocb->ki_flags & IOCB_ATOMIC))
+ 		error = ext4_convert_unwritten_extents_atomic(NULL, inode, pos,
+@@ -444,26 +514,78 @@ static int ext4_dio_write_end_io(struct kiocb *iocb, ssize_t size,
+ 						       NULL);
+ 	if (error)
+ 		return error;
+-	/*
+-	 * Note that EXT4_I(inode)->i_disksize can get extended up to
+-	 * inode->i_size while the I/O was running due to writeback of delalloc
+-	 * blocks. But the code in ext4_iomap_alloc() is careful to use
+-	 * zeroed/unwritten extents if this is possible; thus we won't leave
+-	 * uninitialized blocks in a file even if we didn't succeed in writing
+-	 * as much as we intended. Also we can race with truncate or write
+-	 * expanding the file so we have to be a bit careful here.
+-	 */
++
+ 	if (pos + size <= READ_ONCE(EXT4_I(inode)->i_disksize) &&
+ 	    pos + size <= i_size_read(inode))
+ 		return 0;
++
+ 	error = ext4_handle_inode_extension(inode, pos, size, size);
+ 	return error < 0 ? error : 0;
+ }
+ 
++static int ext4_dio_async_extend_end_io(struct kiocb *iocb, ssize_t size,
++					int error, unsigned int flags)
++{
++	loff_t pos = iocb->ki_pos;
++	struct inode *inode = file_inode(iocb->ki_filp);
++	bool need_extend, unwrit;
++	handle_t *handle;
++	int credits, blkbits, nrblocks, stop_err;
++
++	if (error || !size)
++		return error;
++
++	unwrit = (flags & IOMAP_DIO_UNWRITTEN) != 0;
++	need_extend = (pos + size > READ_ONCE(EXT4_I(inode)->i_disksize) ||
++		       pos + size > i_size_read(inode));
++	if (!need_extend && !unwrit)
++		return 0;
++
++	/*
++	 * M2 Single-Handle Crash-Atomic Extension + Conversion:
++	 * Fuse inode size dirtying and unwritten extent conversion into ONE
++	 * JBD2 handle (halving JBD2 handle start/stop overhead in s_dio_done_wq)
++	 * while strictly advancing i_size/i_disksize BEFORE converting unwritten
++	 * extents (Invariant 1: end_of_init_extents(t) <= persisted_i_size(t)).
++	 */
++	blkbits = inode->i_blkbits;
++	nrblocks = (int)(((pos + size + (1 << blkbits) - 1) >> blkbits) -
++			 (pos >> blkbits));
++	if (nrblocks < 1)
++		nrblocks = 1;
++	credits = unwrit ? (ext4_chunk_trans_blocks(inode, nrblocks) + 4) : 2;
++
++	handle = ext4_journal_start(inode,
++				    unwrit ? EXT4_HT_EXT_CONVERT : EXT4_HT_INODE,
++				    credits);
++	if (IS_ERR(handle))
++		return PTR_ERR(handle);
++
++	if (need_extend && ext4_advance_inode_size_monotonic(inode, pos + size)) {
++		error = ext4_mark_inode_dirty(handle, inode);
++		if (unlikely(error))
++			goto out_stop;
++	}
++
++	if (unwrit)
++		error = ext4_convert_unwritten_extents(handle, inode, pos, size,
++						       NULL);
++
++out_stop:
++	stop_err = ext4_journal_stop(handle);
++	if (!error && stop_err)
++		error = stop_err;
++	return error;
++}
++
+ static const struct iomap_dio_ops ext4_dio_write_ops = {
+ 	.end_io = ext4_dio_write_end_io,
+ };
+ 
++static const struct iomap_dio_ops ext4_dio_async_extend_ops = {
++	.end_io = ext4_dio_async_extend_end_io,
++};
++
+ /*
+  * The intention here is to start with shared lock acquired then see if any
+  * condition requires an exclusive inode lock. If yes, then we restart the
+@@ -526,7 +648,8 @@ static ssize_t ext4_dio_write_checks(struct kiocb *iocb, struct iov_iter *from,
+ 
+ 	/* Determine whether we need to upgrade to an exclusive lock. */
+ 	if (*ilock_shared &&
+-	    (!IS_NOSEC(inode) || *extend || needs_zeroing)) {
++	    (!IS_NOSEC(inode) || needs_zeroing ||
++	     (*extend && !ext4_async_extend_ok(inode, iocb, from, offset)))) {
+ 		if (iocb->ki_flags & IOCB_NOWAIT) {
+ 			ret = -EAGAIN;
+ 			goto out;
+@@ -561,7 +684,11 @@ static ssize_t ext4_dio_write_checks(struct kiocb *iocb, struct iov_iter *from,
+ 		*dio_flags = IOMAP_DIO_FORCE_WAIT;
+ 	}
+ 
+-	ret = kiocb_modified(iocb);
++	if ((READ_ONCE(async_commit_mode) & 2) &&
++	    (iocb->ki_flags & IOCB_NOWAIT) && IS_NOSEC(inode))
++		ret = file_modified(iocb->ki_filp);
++	else
++		ret = kiocb_modified(iocb);
+ 	if (ret < 0)
+ 		goto out;
+ 
+@@ -590,7 +717,8 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	 * IO. A more reliable check is done in ext4_dio_write_checks() with
+ 	 * proper locking in place.
+ 	 */
+-	if (offset + count > i_size_read(inode))
++	if (offset + count > i_size_read(inode) &&
++	    !ext4_async_extend_ok(inode, iocb, from, offset))
+ 		ilock_shared = false;
+ 
+ 	if (iocb->ki_flags & IOCB_NOWAIT) {
+@@ -634,32 +762,47 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	offset = iocb->ki_pos;
+ 	count = ret;
+ 
+-	if (extend) {
+-		handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
+-		if (IS_ERR(handle)) {
+-			ret = PTR_ERR(handle);
+-			goto out;
++	{
++		bool async_extend = extend && ilock_shared;
++
++		if (extend && !async_extend) {
++			handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
++			if (IS_ERR(handle)) {
++				ret = PTR_ERR(handle);
++				goto out;
++			}
++
++			ret = ext4_orphan_add(handle, inode);
++			ext4_journal_stop(handle);
++			if (ret)
++				goto out;
+ 		}
+ 
+-		ret = ext4_orphan_add(handle, inode);
+-		ext4_journal_stop(handle);
+-		if (ret)
+-			goto out;
+-	}
++		if (async_extend) {
++			struct iomap_dio *dio;
+ 
+-	ret = iomap_dio_rw(iocb, from, &ext4_iomap_ops, &ext4_dio_write_ops,
+-			   dio_flags, NULL, 0);
+-	if (ret == -ENOTBLK)
+-		ret = 0;
+-	if (extend) {
+-		/*
+-		 * We always perform extending DIO write synchronously so by
+-		 * now the IO is completed and ext4_handle_inode_extension()
+-		 * was called. Cleanup the inode in case of error or race with
+-		 * writeback of delalloc blocks.
+-		 */
+-		WARN_ON_ONCE(ret == -EIOCBQUEUED);
+-		ext4_inode_extension_cleanup(inode, ret < 0);
++			dio = __iomap_dio_rw(iocb, from, &ext4_iomap_ops,
++					     &ext4_dio_async_extend_ops,
++					     dio_flags, NULL, 0);
++			inode_unlock_shared(inode);
++			if (IS_ERR_OR_NULL(dio)) {
++				ret = PTR_ERR_OR_ZERO(dio);
++				if (ret == -ENOTBLK)
++					ret = 0;
++			} else {
++				ret = iomap_dio_complete(dio);
++			}
++			goto after_unlock;
++		}
++
++		ret = iomap_dio_rw(iocb, from, &ext4_iomap_ops, &ext4_dio_write_ops,
++				   dio_flags, NULL, 0);
++		if (ret == -ENOTBLK)
++			ret = 0;
++		if (extend && !async_extend) {
++			WARN_ON_ONCE(ret == -EIOCBQUEUED);
++			ext4_inode_extension_cleanup(inode, ret < 0);
++		}
+ 	}
+ 
+ out:
+@@ -668,6 +811,8 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	else
+ 		inode_unlock(inode);
+ 
++after_unlock:
++
+ 	if (ret >= 0 && iov_iter_count(from)) {
+ 		ssize_t err;
+ 		loff_t endbyte;
+@@ -1043,6 +1188,7 @@ const struct file_operations ext4_file_operations = {
+ 	.open		= ext4_file_open,
+ 	.release	= ext4_release_file,
+ 	.fsync		= ext4_sync_file,
++	.fsync_async	= ext4_sync_file_async,
+ 	.get_unmapped_area = thp_get_unmapped_area,
+ 	.splice_read	= ext4_file_splice_read,
+ 	.splice_write	= iter_file_splice_write,
+diff --git a/fs/ext4/fsync.c b/fs/ext4/fsync.c
+index 2999c2cc8..98360dbff 100644
+--- a/fs/ext4/fsync.c
++++ b/fs/ext4/fsync.c
+@@ -29,6 +29,8 @@
+ #include <linux/writeback.h>
+ #include <linux/blkdev.h>
+ #include <linux/buffer_head.h>
++#include <linux/async_commit.h>
++#include <linux/pagemap.h>
+ 
+ #include "ext4.h"
+ #include "ext4_jbd2.h"
+@@ -174,3 +176,146 @@ int ext4_sync_file(struct file *file, loff_t start, loff_t end, int datasync)
+ 	trace_ext4_sync_file_exit(inode, ret);
+ 	return ret;
+ }
++
++static void ext4_async_flush_end_io(struct bio *bio)
++{
++	struct ext4_sb_info *sbi = bio->bi_private;
++	int err = blk_status_to_errno(bio->bi_status);
++	LIST_HEAD(done_list);
++	struct async_fsync_ctx *w, *tmp;
++	unsigned long flags;
++	bool fire_next = false;
++
++	bio_put(bio);
++
++	spin_lock_irqsave(&sbi->s_async_flush_lock, flags);
++	list_splice_init(&sbi->s_async_flush_cur, &done_list);
++	if (!list_empty(&sbi->s_async_flush_next)) {
++		list_splice_init(&sbi->s_async_flush_next, &sbi->s_async_flush_cur);
++		fire_next = true;
++	} else {
++		sbi->s_async_flush_active = false;
++	}
++	spin_unlock_irqrestore(&sbi->s_async_flush_lock, flags);
++
++	if (fire_next)
++		queue_work(sbi->s_fc_async_wq, &sbi->s_async_flush_work);
++
++	list_for_each_entry_safe(w, tmp, &done_list, node) {
++		list_del_init(&w->node);
++		w->complete(w, err);
++	}
++}
++
++void ext4_async_flush_work_fn(struct work_struct *work)
++{
++	struct ext4_sb_info *sbi =
++		container_of(work, struct ext4_sb_info, s_async_flush_work);
++	struct bio *next_bio;
++
++	next_bio = bio_alloc(sbi->s_sb->s_bdev, 0,
++			     REQ_OP_WRITE | REQ_PREFLUSH, GFP_NOIO);
++	atomic64_inc(&async_commit_stats.async_flush);
++	next_bio->bi_private = sbi;
++	next_bio->bi_end_io = ext4_async_flush_end_io;
++	submit_bio(next_bio);
++}
++
++static int ext4_async_issue_flush(struct super_block *sb,
++				  struct async_fsync_ctx *ctx)
++{
++	struct ext4_sb_info *sbi = EXT4_SB(sb);
++	unsigned long flags;
++	struct bio *bio;
++
++	spin_lock_irqsave(&sbi->s_async_flush_lock, flags);
++	if (sbi->s_async_flush_active) {
++		list_add_tail(&ctx->node, &sbi->s_async_flush_next);
++		spin_unlock_irqrestore(&sbi->s_async_flush_lock, flags);
++		atomic64_inc(&async_commit_stats.flush_coalesced);
++		return -EIOCBQUEUED;
++	}
++	sbi->s_async_flush_active = true;
++	list_add_tail(&ctx->node, &sbi->s_async_flush_cur);
++	spin_unlock_irqrestore(&sbi->s_async_flush_lock, flags);
++
++	bio = bio_alloc(sb->s_bdev, 0, REQ_OP_WRITE | REQ_PREFLUSH, GFP_NOWAIT);
++	if (unlikely(!bio)) {
++		bool kick_wq = false;
++		spin_lock_irqsave(&sbi->s_async_flush_lock, flags);
++		list_del_init(&ctx->node);
++		if (list_empty(&sbi->s_async_flush_cur)) {
++			if (!list_empty(&sbi->s_async_flush_next)) {
++				list_splice_init(&sbi->s_async_flush_next,
++						 &sbi->s_async_flush_cur);
++				kick_wq = true;
++			} else {
++				sbi->s_async_flush_active = false;
++			}
++		}
++		spin_unlock_irqrestore(&sbi->s_async_flush_lock, flags);
++		if (kick_wq)
++			queue_work(sbi->s_fc_async_wq, &sbi->s_async_flush_work);
++		return -EAGAIN;
++	}
++
++	atomic64_inc(&async_commit_stats.async_flush);
++	bio->bi_private = sbi;
++	bio->bi_end_io = ext4_async_flush_end_io;
++	submit_bio(bio);
++	return -EIOCBQUEUED;
++}
++
++int ext4_sync_file_async(struct file *file, loff_t start, loff_t end,
++			 int datasync, struct async_fsync_ctx *ctx)
++{
++	struct inode *inode = file->f_mapping->host;
++	struct super_block *sb = inode->i_sb;
++	struct ext4_sb_info *sbi = EXT4_SB(sb);
++	struct ext4_inode_info *ei = EXT4_I(inode);
++	journal_t *journal = sbi->s_journal;
++	tid_t commit_tid;
++	bool needs_barrier = false;
++	int ret;
++
++	if (!(READ_ONCE(async_commit_mode) & 1))
++		return -EAGAIN;
++	ret = ext4_emergency_state(sb);
++	if (unlikely(ret))
++		return ret;
++	if (sb_rdonly(sb))
++		return 0;
++	if (!S_ISREG(inode->i_mode) || !journal ||
++	    !test_opt2(sb, JOURNAL_FAST_COMMIT) || !sbi->s_fc_async_wq)
++		return -EAGAIN;
++	if (unlikely(!READ_ONCE(inode->i_nlink) ||
++		     ext4_test_inode_state(inode, EXT4_STATE_ORPHAN_FILE) ||
++		     !list_empty(&ei->i_orphan) ||
++		     ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE)))
++		return -EAGAIN;
++
++	/*
++	 * M1: Only enter zero-punt fast path when no page-cache pages need
++	 * synchronous writeback (always true for O_DIRECT!). Buffered dirty
++	 * pages safely fall back to io-wq.
++	 */
++	if (filemap_range_needs_writeback(file->f_mapping, start, end))
++		return -EAGAIN;
++
++	commit_tid = datasync ? ei->i_datasync_tid : ei->i_sync_tid;
++	if ((journal->j_flags & JBD2_BARRIER) &&
++	    !jbd2_trans_will_send_data_barrier(journal, commit_tid))
++		needs_barrier = true;
++
++	ret = ext4_fc_commit_async(journal, commit_tid, ctx);
++	if (ret == -EIOCBQUEUED)
++		return -EIOCBQUEUED;
++	if (ret == 1) {
++		/* Metadata already committed; issue coalesced async flush if barrier needed */
++		if (needs_barrier && bdev_write_cache(sb->s_bdev))
++			return ext4_async_issue_flush(sb, ctx);
++		atomic64_inc(&async_commit_stats.fast_done);
++		return 0;
++	}
++	return ret;
++}
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index eb8544c42..d1893074d 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -44,6 +44,7 @@
+ #include <linux/iversion.h>
+ 
+ #include "ext4_jbd2.h"
++#include <linux/async_commit.h>
+ #include "xattr.h"
+ #include "acl.h"
+ #include "truncate.h"
+@@ -3664,10 +3665,52 @@ static int ext4_iomap_alloc(struct inode *inode, struct ext4_map_blocks *map,
+ 	handle_t *handle;
+ 	int ret, dio_credits, m_flags = 0, retries = 0;
+ 	bool force_commit = false;
+-
+-	if (flags & IOMAP_NOWAIT)
++	bool async_prealloc = (READ_ONCE(async_commit_mode) & 2) &&
++			      (flags & IOMAP_DIRECT) &&
++			      !(flags & IOMAP_ATOMIC) &&
++			      ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS);
++	unsigned int orig_req_len = map->m_len;
++	bool did_async_prealloc = false;
++
++	if ((flags & IOMAP_NOWAIT) && !async_prealloc)
+ 		return -EAGAIN;
+ 
++	/*
++	 * Strict IOMAP_NOWAIT non-blocking contract: if JBD2 has an active
++	 * barrier or lacks a running transaction, punt just this 1-in-N refill
++	 * (-EAGAIN) rather than stalling the io_uring submission ring.
++	 */
++	if ((flags & IOMAP_NOWAIT) && async_prealloc) {
++		journal_t *journal = EXT4_SB(inode->i_sb)->s_journal;
++
++		if (journal && (READ_ONCE(journal->j_barrier_count) ||
++				!READ_ONCE(journal->j_running_transaction)))
++			return -EAGAIN;
++	}
++
++	/*
++	 * AsyncCommit M2 Exponential Adaptive Preallocation:
++	 * Scale beyond-EOF unwritten window smoothly (4 -> 8 -> ... -> 512 blks)
++	 * as file size grows, preventing small-file space amplification while
++	 * giving multi-MiB WALs the full 2 MiB lockless append window.
++	 */
++	if (async_prealloc &&
++	    EXT4_LBLK_TO_B(inode, map->m_lblk) >= i_size_read(inode)) {
++		ext4_lblk_t cur_blks =
++			(ext4_lblk_t)(i_size_read(inode) >> inode->i_blkbits);
++		unsigned int target = 4;
++
++		if (cur_blks >= 512)
++			target = 512;
++		else if (cur_blks >= 4)
++			target = min_t(unsigned int, 512U,
++				       (unsigned int)roundup_pow_of_two(cur_blks));
++		if (map->m_len < target) {
++			map->m_len = target;
++			did_async_prealloc = true;
++		}
++	}
++
+ 	/*
+ 	 * Trim the mapping request to the maximum value that we can map at
+ 	 * once for direct I/O.
+@@ -3723,6 +3766,10 @@ static int ext4_iomap_alloc(struct inode *inode, struct ext4_map_blocks *map,
+ 	 * i_disksize out to i_size. This could be beyond where direct I/O is
+ 	 * happening and thus expose allocated blocks to direct I/O reads.
+ 	 */
++	else if (async_prealloc &&
++		 EXT4_LBLK_TO_B(inode, map->m_lblk) >= i_size_read(inode))
++		m_flags = EXT4_GET_BLOCKS_CREATE_UNWRIT_EXT |
++			  EXT4_GET_BLOCKS_NO_NORMALIZE;
+ 	else if (EXT4_LBLK_TO_B(inode, map->m_lblk) >= i_size_read(inode))
+ 		m_flags = EXT4_GET_BLOCKS_CREATE;
+ 	else if (ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
+@@ -3743,8 +3790,16 @@ static int ext4_iomap_alloc(struct inode *inode, struct ext4_map_blocks *map,
+ 		ret = -ENOTBLK;
+ 
+ 	ext4_journal_stop(handle);
++	if (ret == -ENOSPC && map->m_len > orig_req_len) {
++		map->m_len = orig_req_len;
++		goto retry;
++	}
+ 	if (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries))
+ 		goto retry;
++	if (ret > 0 && did_async_prealloc)
++		ext4_set_inode_state(inode, EXT4_STATE_ASYNC_PREALLOC);
++	if (ret > 0 && map->m_len > orig_req_len)
++		map->m_len = orig_req_len;
+ 
+ 	/*
+ 	 * Force commit the current transaction if the allocation spans a mixed
+@@ -3795,7 +3850,9 @@ int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
+ 		 * the mapping information. This could boost performance
+ 		 * especially in multi-threaded overwrite requests.
+ 		 */
+-		if (offset + length <= i_size_read(inode)) {
++		if (offset + length <= i_size_read(inode) ||
++		    ((READ_ONCE(async_commit_mode) & 2) &&
++		     (flags & IOMAP_DIRECT))) {
+ 			ret = ext4_map_blocks(NULL, inode, &map, 0);
+ 			/*
+ 			 * For DAX we convert extents to initialized ones before
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index a8c4a227e..1dec61382 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -1315,6 +1315,13 @@ static void ext4_put_super(struct super_block *sb)
+ 	flush_delayed_work(&sbi->s_ea_inode_work);
+ 	ext4_quotas_off(sb, EXT4_MAXQUOTAS);
+ 
++	if (sbi->s_fc_async_wq) {
++		flush_workqueue(sbi->s_fc_async_wq);
++		flush_work(&sbi->s_fc_async_fb_work);
++		flush_work(&sbi->s_fc_async_retry_work);
++		destroy_workqueue(sbi->s_fc_async_wq);
++		sbi->s_fc_async_wq = NULL;
++	}
+ 	destroy_workqueue(sbi->rsv_conversion_wq);
+ 	ext4_release_orphan_info(sb);
+ 
+@@ -4576,6 +4583,28 @@ static void ext4_fast_commit_init(struct super_block *sb)
+ 	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
+ 	sbi->s_fc_ineligible_tid = 0;
+ 	mutex_init(&sbi->s_fc_lock);
++	spin_lock_init(&sbi->s_async_flush_lock);
++	sbi->s_async_flush_active = false;
++	INIT_LIST_HEAD(&sbi->s_async_flush_cur);
++	INIT_LIST_HEAD(&sbi->s_async_flush_next);
++	INIT_WORK(&sbi->s_async_flush_work, ext4_async_flush_work_fn);
++	spin_lock_init(&sbi->s_fc_async_lock);
++	sbi->s_fc_async_active = false;
++	sbi->s_fc_async_submitting = false;
++	sbi->s_fc_async_need_fallback = false;
++	sbi->s_fc_async_next_cnt = 0;
++	sbi->s_fc_async_fb_cnt = 0;
++	atomic_set(&sbi->s_fc_async_pending, 0);
++	INIT_LIST_HEAD(&sbi->s_fc_async_cur);
++	INIT_LIST_HEAD(&sbi->s_fc_async_next);
++	sbi->s_fc_async_fb_active = false;
++	INIT_LIST_HEAD(&sbi->s_fc_async_fb_waiters);
++	sbi->s_fc_async_wq = NULL;
++	INIT_WORK(&sbi->s_fc_async_done_work, ext4_fc_async_done_fn);
++	INIT_LIST_HEAD(&sbi->s_fc_async_fb_cur);
++	INIT_WORK(&sbi->s_fc_async_fb_work, ext4_fc_async_fb_fn);
++	INIT_LIST_HEAD(&sbi->s_fc_async_retry_list);
++	INIT_WORK(&sbi->s_fc_async_retry_work, ext4_fc_async_retry_fn);
+ 	memset(&sbi->s_fc_stats, 0, sizeof(sbi->s_fc_stats));
+ 	memset(&sbi->s_fc_snap_stats, 0, sizeof(sbi->s_fc_snap_stats));
+ 	sbi->s_fc_replay_state.fc_regions = NULL;
+@@ -5624,7 +5653,9 @@ static int __ext4_fill_super(struct fs_context *fc, struct super_block *sb)
+ 	 */
+ 	EXT4_SB(sb)->rsv_conversion_wq =
+ 		alloc_workqueue("ext4-rsv-conversion", WQ_MEM_RECLAIM | WQ_UNBOUND, 1);
+-	if (!EXT4_SB(sb)->rsv_conversion_wq) {
++	EXT4_SB(sb)->s_fc_async_wq =
++		alloc_workqueue("ext4-fc-async", WQ_HIGHPRI | WQ_UNBOUND | WQ_MEM_RECLAIM, 1);
++	if (!EXT4_SB(sb)->rsv_conversion_wq || !EXT4_SB(sb)->s_fc_async_wq) {
+ 		printk(KERN_ERR "EXT4-fs: failed to create workqueue\n");
+ 		err = -ENOMEM;
+ 		goto failed_mount4;
+@@ -5804,6 +5835,8 @@ failed_mount8: __maybe_unused
+ 	sb->s_root = NULL;
+ failed_mount4:
+ 	ext4_msg(sb, KERN_ERR, "mount failed");
++	if (EXT4_SB(sb)->s_fc_async_wq)
++		destroy_workqueue(EXT4_SB(sb)->s_fc_async_wq);
+ 	if (EXT4_SB(sb)->rsv_conversion_wq)
+ 		destroy_workqueue(EXT4_SB(sb)->rsv_conversion_wq);
+ failed_mount_wq:
+@@ -6505,6 +6538,8 @@ static int ext4_sync_fs(struct super_block *sb, int wait)
+ 		return ret;
+ 
+ 	trace_ext4_sync_fs(sb, wait);
++	if (sbi->s_fc_async_wq)
++		flush_workqueue(sbi->s_fc_async_wq);
+ 	flush_workqueue(sbi->rsv_conversion_wq);
+ 	flush_delayed_work(&sbi->s_ea_inode_work);
+ 	/*
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index b0feb3bb8..9905d9950 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -8,6 +8,7 @@
+ #include <linux/fscrypt.h>
+ #include <linux/pagemap.h>
+ #include <linux/iomap.h>
++#include <linux/async_commit.h>
+ #include <linux/task_io_accounting_ops.h>
+ #include <linux/fserror.h>
+ #include <linux/init.h>
+@@ -29,6 +30,8 @@
+ 
+ struct iomap_dio {
+ 	struct kiocb		*iocb;
++	struct async_fsync_ctx	ac_ctx;
++	ssize_t			ac_ret;
+ 	const struct iomap_dio_ops *dops;
+ 	loff_t			i_size;
+ 	loff_t			size;
+@@ -102,7 +105,7 @@ static inline bool should_report_dio_fserror(int error)
+ 	}
+ }
+ 
+-ssize_t iomap_dio_complete(struct iomap_dio *dio)
++static ssize_t __iomap_dio_complete_inner(struct iomap_dio *dio, bool try_async_dsync, bool *queued)
+ {
+ 	const struct iomap_dio_ops *dops = dio->dops;
+ 	struct kiocb *iocb = dio->iocb;
+@@ -149,8 +152,42 @@ ssize_t iomap_dio_complete(struct iomap_dio *dio)
+ 		 * If this is a DSYNC write, make sure we push it to stable
+ 		 * storage now that we've written data.
+ 		 */
+-		if (dio->flags & IOMAP_DIO_NEED_SYNC)
++		if (dio->flags & IOMAP_DIO_NEED_SYNC) {
++			if (try_async_dsync &&
++			    (READ_ONCE(async_commit_mode) & 1) &&
++			    iocb->ki_filp->f_op &&
++			    iocb->ki_filp->f_op->fsync_async) {
++				loff_t s_start = iocb->ki_pos - ret;
++				loff_t s_end = iocb->ki_pos - 1;
++				int dsync = (iocb->ki_flags & IOCB_SYNC) ? 0 : 1;
++				int err;
++
++				INIT_LIST_HEAD(&dio->ac_ctx.node);
++				dio->ac_ctx.file = iocb->ki_filp;
++				dio->ac_ret = ret;
++				err = iocb->ki_filp->f_op->fsync_async(
++					iocb->ki_filp, s_start, s_end, dsync,
++					&dio->ac_ctx);
++				if (err == -EIOCBQUEUED) {
++					atomic64_inc(&async_commit_stats.dsync_async);
++					*queued = true;
++					return -EIOCBQUEUED;
++				}
++				if (err == 0) {
++					atomic64_inc(&async_commit_stats.dsync_async);
++					err = file_check_and_advance_wb_err(iocb->ki_filp);
++					if (err < 0)
++						ret = err;
++					else
++						ret += dio->done_before;
++					trace_iomap_dio_complete(iocb, dio->error, ret);
++					kfree(dio);
++					return ret;
++				}
++				/* -EAGAIN or fallback: run standard generic_write_sync */
++			}
+ 			ret = generic_write_sync(iocb, ret);
++		}
+ 		if (ret > 0)
+ 			ret += dio->done_before;
+ 	}
+@@ -158,14 +195,43 @@ ssize_t iomap_dio_complete(struct iomap_dio *dio)
+ 	kfree(dio);
+ 	return ret;
+ }
++
++ssize_t iomap_dio_complete(struct iomap_dio *dio)
++{
++	bool queued = false;
++
++	return __iomap_dio_complete_inner(dio, false, &queued);
++}
+ EXPORT_SYMBOL_GPL(iomap_dio_complete);
+ 
++static void iomap_dio_dsync_async_done(struct async_fsync_ctx *ctx, int err)
++{
++	struct iomap_dio *dio = container_of(ctx, struct iomap_dio, ac_ctx);
++	struct kiocb *iocb = dio->iocb;
++	ssize_t ret = dio->ac_ret;
++
++	if (!err)
++		err = file_check_and_advance_wb_err(iocb->ki_filp);
++	if (err < 0)
++		ret = err;
++	else if (ret > 0)
++		ret += dio->done_before;
++	trace_iomap_dio_complete(iocb, dio->error, ret);
++	kfree(dio);
++	iocb->ki_complete(iocb, ret);
++}
++
+ static void iomap_dio_complete_work(struct work_struct *work)
+ {
+ 	struct iomap_dio *dio = container_of(work, struct iomap_dio, aio.work);
+ 	struct kiocb *iocb = dio->iocb;
++	bool queued = false;
++	ssize_t ret;
+ 
+-	iocb->ki_complete(iocb, iomap_dio_complete(dio));
++	dio->ac_ctx.complete = iomap_dio_dsync_async_done;
++	ret = __iomap_dio_complete_inner(dio, true, &queued);
++	if (!queued)
++		iocb->ki_complete(iocb, ret);
+ }
+ 
+ /*
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index 6f069fd93..6226c5301 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -733,6 +733,59 @@ int jbd2_fc_begin_commit(journal_t *journal, tid_t tid)
+ }
+ EXPORT_SYMBOL(jbd2_fc_begin_commit);
+ 
++/*
++ * Non-blocking variant of jbd2_fc_begin_commit() for AsyncCommit.
++ * Returns:
++ *   0       : acquired JBD2_FAST_COMMIT_ONGOING (caller is leader)
++ *   1       : tid already committed (tid_geq(j_commit_sequence, tid))
++ *  -EBUSY   : another fast commit is currently ongoing
++ *  -EAGAIN  : full commit ongoing or no full commit processed yet -> fallback
++ *  -EIO     : journal aborted
++ */
++int jbd2_fc_try_begin_commit(journal_t *journal, tid_t tid)
++{
++	if (unlikely(is_journal_aborted(journal)))
++		return -EIO;
++	if (!journal->j_stats.ts_tid)
++		return -EAGAIN;
++
++	write_lock(&journal->j_state_lock);
++	if (tid_geq(journal->j_commit_sequence, tid)) {
++		write_unlock(&journal->j_state_lock);
++		return 1;
++	}
++	if (journal->j_flags & JBD2_FULL_COMMIT_ONGOING) {
++		write_unlock(&journal->j_state_lock);
++		return -EAGAIN;
++	}
++	if (journal->j_flags & JBD2_FAST_COMMIT_ONGOING) {
++		write_unlock(&journal->j_state_lock);
++		return -EBUSY;
++	}
++	journal->j_flags |= JBD2_FAST_COMMIT_ONGOING;
++	write_unlock(&journal->j_state_lock);
++	return 0;
++}
++EXPORT_SYMBOL(jbd2_fc_try_begin_commit);
++
++void jbd2_fc_abort_begin_commit(journal_t *journal)
++{
++	write_lock(&journal->j_state_lock);
++	journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
++	write_unlock(&journal->j_state_lock);
++	wake_up(&journal->j_fc_wait);
++}
++EXPORT_SYMBOL(jbd2_fc_abort_begin_commit);
++
++void jbd2_fc_clear_ongoing(journal_t *journal)
++{
++	write_lock(&journal->j_state_lock);
++	journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
++	write_unlock(&journal->j_state_lock);
++	wake_up(&journal->j_fc_wait);
++}
++EXPORT_SYMBOL(jbd2_fc_clear_ongoing);
++
+ /*
+  * Stop a fast commit. If fallback is set, this function starts commit of
+  * TID tid before any other fast commit can start.
+diff --git a/fs/jbd2/recovery.c b/fs/jbd2/recovery.c
+index cac8c2cd4..a59de33a2 100644
+--- a/fs/jbd2/recovery.c
++++ b/fs/jbd2/recovery.c
+@@ -242,7 +242,7 @@ static int fc_do_one_pass(journal_t *journal,
+ 	if (!journal->j_fc_replay_callback)
+ 		return 0;
+ 
+-	while (next_fc_block <= journal->j_fc_last) {
++	while (next_fc_block < journal->j_fc_last) {
+ 		jbd2_debug(3, "Fast commit replay: next block %ld\n",
+ 			  next_fc_block);
+ 		err = jread(&bh, journal, next_fc_block);
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index 5b201c8df..3695400fa 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -23,6 +23,8 @@
+ #include "xfs_icache.h"
+ #include "xfs_pnfs.h"
+ #include "xfs_iomap.h"
++#include <linux/async_commit.h>
++#include <linux/blkdev.h>
+ #include "xfs_reflink.h"
+ #include "xfs_file.h"
+ #include "xfs_ioend.h"
+@@ -504,6 +506,9 @@ xfs_file_write_checks(
+ 			return error;
+ 	}
+ 
++	if ((READ_ONCE(async_commit_mode) & 8) &&
++	    (iocb->ki_flags & IOCB_NOWAIT) && IS_NOSEC(inode))
++		return file_modified(iocb->ki_filp);
+ 	return kiocb_modified(iocb);
+ }
+ 
+@@ -2159,6 +2164,204 @@ xfs_file_mmap_prepare(
+ 	return 0;
+ }
+ 
++
++static void
++xfs_async_flush_end_io(
++	struct bio		*bio)
++{
++	struct xfs_mount	*mp = bio->bi_private;
++	int			err = blk_status_to_errno(bio->bi_status);
++	LIST_HEAD(done_list);
++	struct async_fsync_ctx	*w, *tmp;
++	unsigned long		flags;
++	bool			fire_next = false;
++
++	bio_put(bio);
++
++	spin_lock_irqsave(&mp->m_ac_flush_lock, flags);
++	list_splice_init(&mp->m_ac_flush_cur, &done_list);
++	if (!list_empty(&mp->m_ac_flush_next)) {
++		list_splice_init(&mp->m_ac_flush_next, &mp->m_ac_flush_cur);
++		fire_next = true;
++	} else {
++		mp->m_ac_flush_active = false;
++	}
++	spin_unlock_irqrestore(&mp->m_ac_flush_lock, flags);
++
++	if (fire_next)
++		queue_work(mp->m_ac_wq, &mp->m_ac_flush_work);
++
++	list_for_each_entry_safe(w, tmp, &done_list, node) {
++		list_del_init(&w->node);
++		w->complete(w, err);
++	}
++}
++
++void
++xfs_ac_flush_work_fn(
++	struct work_struct	*work)
++{
++	struct xfs_mount	*mp =
++		container_of(work, struct xfs_mount, m_ac_flush_work);
++	struct bio		*next_bio;
++
++	next_bio = bio_alloc(mp->m_ddev_targp->bt_bdev, 0,
++			     REQ_OP_WRITE | REQ_PREFLUSH, GFP_NOIO);
++	atomic64_inc(&async_commit_stats.async_flush);
++	next_bio->bi_private = mp;
++	next_bio->bi_end_io = xfs_async_flush_end_io;
++	submit_bio(next_bio);
++}
++
++static int
++xfs_async_issue_flush(
++	struct xfs_mount	*mp,
++	struct async_fsync_ctx	*ctx)
++{
++	unsigned long		flags;
++	struct bio		*bio;
++
++	spin_lock_irqsave(&mp->m_ac_flush_lock, flags);
++	if (mp->m_ac_flush_active) {
++		list_add_tail(&ctx->node, &mp->m_ac_flush_next);
++		spin_unlock_irqrestore(&mp->m_ac_flush_lock, flags);
++		atomic64_inc(&async_commit_stats.flush_coalesced);
++		return -EIOCBQUEUED;
++	}
++	mp->m_ac_flush_active = true;
++	list_add_tail(&ctx->node, &mp->m_ac_flush_cur);
++	spin_unlock_irqrestore(&mp->m_ac_flush_lock, flags);
++
++	bio = bio_alloc(mp->m_ddev_targp->bt_bdev, 0,
++			REQ_OP_WRITE | REQ_PREFLUSH, GFP_NOWAIT);
++	if (unlikely(!bio)) {
++		bool kick_wq = false;
++		spin_lock_irqsave(&mp->m_ac_flush_lock, flags);
++		list_del_init(&ctx->node);
++		if (list_empty(&mp->m_ac_flush_cur)) {
++			if (!list_empty(&mp->m_ac_flush_next)) {
++				list_splice_init(&mp->m_ac_flush_next,
++						 &mp->m_ac_flush_cur);
++				kick_wq = true;
++			} else {
++				mp->m_ac_flush_active = false;
++			}
++		}
++		spin_unlock_irqrestore(&mp->m_ac_flush_lock, flags);
++		if (kick_wq)
++			queue_work(mp->m_ac_wq, &mp->m_ac_flush_work);
++		return -EAGAIN;
++	}
++
++	atomic64_inc(&async_commit_stats.async_flush);
++	bio->bi_private = mp;
++	bio->bi_end_io = xfs_async_flush_end_io;
++	submit_bio(bio);
++	return -EIOCBQUEUED;
++}
++
++void
++xfs_ac_cil_work_fn(
++	struct work_struct	*work)
++{
++	struct xfs_mount	*mp =
++		container_of(work, struct xfs_mount, m_ac_cil_work);
++	struct block_device	*bdev = mp->m_ddev_targp->bt_bdev;
++	LIST_HEAD(batch);
++	struct async_fsync_ctx	*w, *tmp;
++	unsigned long		flags;
++	xfs_csn_t		target_seq;
++	int			log_flushed;
++	int			err;
++
++	for (;;) {
++		INIT_LIST_HEAD(&batch);
++		spin_lock_irqsave(&mp->m_ac_cil_lock, flags);
++		if (list_empty(&mp->m_ac_cil_waiters)) {
++			mp->m_ac_cil_active = false;
++			spin_unlock_irqrestore(&mp->m_ac_cil_lock, flags);
++			break;
++		}
++		list_splice_init(&mp->m_ac_cil_waiters, &batch);
++		target_seq = mp->m_ac_target_seq;
++		mp->m_ac_target_seq = 0;
++		spin_unlock_irqrestore(&mp->m_ac_cil_lock, flags);
++
++		log_flushed = 0;
++		err = xfs_log_force_seq(mp, target_seq, XFS_LOG_SYNC,
++					&log_flushed);
++		if (!err && !log_flushed && bdev_write_cache(bdev))
++			err = blkdev_issue_flush(bdev);
++
++		list_for_each_entry_safe(w, tmp, &batch, node) {
++			list_del_init(&w->node);
++			w->complete(w, err);
++		}
++	}
++}
++
++STATIC int
++xfs_file_fsync_async(
++	struct file		*file,
++	loff_t			start,
++	loff_t			end,
++	int			datasync,
++	struct async_fsync_ctx	*ctx)
++{
++	struct inode		*inode = file->f_mapping->host;
++	struct xfs_inode	*ip = XFS_I(inode);
++	struct xfs_inode_log_item *iip = ip->i_itemp;
++	struct xfs_mount	*mp = ip->i_mount;
++	struct block_device	*bdev = mp->m_ddev_targp->bt_bdev;
++	xfs_csn_t		seq = 0;
++	unsigned long		flags;
++
++	if (!(READ_ONCE(async_commit_mode) & 8) || !mp->m_ac_wq)
++		return -EAGAIN;
++	if (xfs_is_shutdown(mp))
++		return -EIO;
++	if (XFS_IS_REALTIME_INODE(ip) || mp->m_logdev_targp != mp->m_ddev_targp)
++		return -EAGAIN;
++	if (filemap_range_needs_writeback(inode->i_mapping, start, end))
++		return -EAGAIN;
++
++	if (xfs_iflags_test(ip, XFS_ITRUNCATED))
++		return -EAGAIN;
++
++	if (iip) {
++		spin_lock(&iip->ili_lock);
++		if (datasync)
++			seq = iip->ili_datasync_seq;
++		else
++			seq = iip->ili_commit_seq;
++		spin_unlock(&iip->ili_lock);
++	}
++
++	if (!seq) {
++		/* Inode metadata already committed in CIL/log */
++		if (bdev_write_cache(bdev))
++			return xfs_async_issue_flush(mp, ctx);
++		atomic64_inc(&async_commit_stats.fast_done);
++		return 0;
++	}
++
++	/* Coalesce onto per-mount async CIL commit batch */
++	spin_lock_irqsave(&mp->m_ac_cil_lock, flags);
++	list_add_tail(&ctx->node, &mp->m_ac_cil_waiters);
++	if (seq > mp->m_ac_target_seq)
++		mp->m_ac_target_seq = seq;
++	if (!mp->m_ac_cil_active) {
++		mp->m_ac_cil_active = true;
++		spin_unlock_irqrestore(&mp->m_ac_cil_lock, flags);
++		atomic64_inc(&async_commit_stats.xfs_leader);
++		queue_work(mp->m_ac_wq, &mp->m_ac_cil_work);
++	} else {
++		spin_unlock_irqrestore(&mp->m_ac_cil_lock, flags);
++		atomic64_inc(&async_commit_stats.xfs_coalesced);
++	}
++	return -EIOCBQUEUED;
++}
++
+ const struct file_operations xfs_file_operations = {
+ 	.llseek		= xfs_file_llseek,
+ 	.read_iter	= xfs_file_read_iter,
+@@ -2174,6 +2366,7 @@ const struct file_operations xfs_file_operations = {
+ 	.open		= xfs_file_open,
+ 	.release	= xfs_file_release,
+ 	.fsync		= xfs_file_fsync,
++	.fsync_async		= xfs_file_fsync_async,
+ 	.get_unmapped_area = thp_get_unmapped_area,
+ 	.fallocate	= xfs_file_fallocate,
+ 	.fadvise	= xfs_file_fadvise,
+diff --git a/fs/xfs/xfs_mount.h b/fs/xfs/xfs_mount.h
+index 216a38a35..9ea9249a8 100644
+--- a/fs/xfs/xfs_mount.h
++++ b/fs/xfs/xfs_mount.h
+@@ -152,6 +152,19 @@ struct xfs_freecounter {
+  * knobs being tweaked.
+  */
+ typedef struct xfs_mount {
++	/* AsyncCommit M4: per-mount coalescing async flush & CIL epoch state */
++	spinlock_t		m_ac_flush_lock;
++	bool			m_ac_flush_active;
++	struct list_head	m_ac_flush_cur;
++	struct list_head	m_ac_flush_next;
++	struct work_struct	m_ac_flush_work;
++
++	spinlock_t		m_ac_cil_lock;
++	bool			m_ac_cil_active;
++	xfs_csn_t		m_ac_target_seq;
++	struct list_head	m_ac_cil_waiters;
++	struct workqueue_struct	*m_ac_wq;
++	struct work_struct	m_ac_cil_work;
+ 	struct xfs_sb		m_sb;		/* copy of fs superblock */
+ 	struct super_block	*m_super;
+ 	struct xfs_ail		*m_ail;		/* fs active log item list */
+@@ -706,6 +719,8 @@ uint64_t	xfs_default_resblks(struct xfs_mount *mp,
+ 			enum xfs_free_counter ctr);
+ extern int	xfs_mountfs(xfs_mount_t *mp);
+ extern void	xfs_unmountfs(xfs_mount_t *);
++void xfs_ac_cil_work_fn(struct work_struct *work);
++void xfs_ac_flush_work_fn(struct work_struct *work);
+ 
+ /*
+  * Deltas for the block count can vary from 1 to very large, but lock contention
+diff --git a/fs/xfs/xfs_super.c b/fs/xfs/xfs_super.c
+index 327a8959f..8ed5fe42a 100644
+--- a/fs/xfs/xfs_super.c
++++ b/fs/xfs/xfs_super.c
+@@ -11,6 +11,8 @@
+ #include "xfs_trans_resv.h"
+ #include "xfs_sb.h"
+ #include "xfs_mount.h"
++#include <linux/async_commit.h>
++void xfs_ac_cil_work_fn(struct work_struct *work);
+ #include "xfs_inode.h"
+ #include "xfs_btree.h"
+ #include "xfs_bmap.h"
+@@ -641,6 +643,21 @@ STATIC int
+ xfs_init_mount_workqueues(
+ 	struct xfs_mount	*mp)
+ {
++	spin_lock_init(&mp->m_ac_flush_lock);
++	mp->m_ac_flush_active = false;
++	INIT_LIST_HEAD(&mp->m_ac_flush_cur);
++	INIT_LIST_HEAD(&mp->m_ac_flush_next);
++	spin_lock_init(&mp->m_ac_cil_lock);
++	mp->m_ac_cil_active = false;
++	mp->m_ac_target_seq = 0;
++	INIT_LIST_HEAD(&mp->m_ac_cil_waiters);
++	INIT_WORK(&mp->m_ac_cil_work, xfs_ac_cil_work_fn);
++	INIT_WORK(&mp->m_ac_flush_work, xfs_ac_flush_work_fn);
++	mp->m_ac_wq = alloc_workqueue("xfs-ac-fsync/%s",
++			WQ_HIGHPRI | WQ_UNBOUND | WQ_MEM_RECLAIM, 1,
++			mp->m_super->s_id);
++	if (!mp->m_ac_wq)
++		return -ENOMEM;
+ 	mp->m_buf_workqueue = alloc_workqueue("xfs-buf/%s",
+ 			XFS_WQFLAGS(WQ_FREEZABLE | WQ_MEM_RECLAIM | WQ_PERCPU),
+ 			1, mp->m_super->s_id);
+@@ -697,6 +714,11 @@ STATIC void
+ xfs_destroy_mount_workqueues(
+ 	struct xfs_mount	*mp)
+ {
++	if (mp->m_ac_wq) {
++		flush_workqueue(mp->m_ac_wq);
++		destroy_workqueue(mp->m_ac_wq);
++		mp->m_ac_wq = NULL;
++	}
+ 	destroy_workqueue(mp->m_sync_workqueue);
+ 	destroy_workqueue(mp->m_blockgc_wq);
+ 	destroy_workqueue(mp->m_inodegc_wq);
+@@ -1272,6 +1294,8 @@ xfs_fs_put_super(
+ 
+ 	xfs_notice(mp, "Unmounting Filesystem %pU", &mp->m_sb.sb_uuid);
+ 	xfs_filestream_unmount(mp);
++	if (mp->m_ac_wq)
++		flush_workqueue(mp->m_ac_wq);
+ 	xfs_unmountfs(mp);
+ 
+ 	xfs_rtmount_freesb(mp);
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 0296f1f98..dd9fb1b16 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1918,6 +1918,8 @@ struct dir_context {
+ struct io_uring_cmd;
+ struct offset_ctx;
+ 
++struct async_fsync_ctx;
++
+ struct file_operations {
+ 	struct module *owner;
+ 	fop_flags_t fop_flags;
+@@ -1937,6 +1939,8 @@ struct file_operations {
+ 	int (*flush) (struct file *, fl_owner_t id);
+ 	int (*release) (struct inode *, struct file *);
+ 	int (*fsync) (struct file *, loff_t, loff_t, int datasync);
++	int (*fsync_async) (struct file *, loff_t, loff_t, int datasync,
++			    struct async_fsync_ctx *ctx);
+ 	int (*fasync) (int, struct file *, int);
+ 	int (*lock) (struct file *, int, struct file_lock *);
+ 	unsigned long (*get_unmapped_area)(struct file *, unsigned long, unsigned long, unsigned long, unsigned long);
+diff --git a/include/linux/jbd2.h b/include/linux/jbd2.h
+index 14e079f67..b3fc4fa1d 100644
+--- a/include/linux/jbd2.h
++++ b/include/linux/jbd2.h
+@@ -1682,6 +1682,9 @@ extern int jbd2_cleanup_journal_tail(journal_t *);
+ 
+ /* Fast commit related APIs */
+ int jbd2_fc_begin_commit(journal_t *journal, tid_t tid);
++int jbd2_fc_try_begin_commit(journal_t *journal, tid_t tid);
++void jbd2_fc_abort_begin_commit(journal_t *journal);
++void jbd2_fc_clear_ongoing(journal_t *journal);
+ int jbd2_fc_end_commit(journal_t *journal);
+ int jbd2_fc_end_commit_fallback(journal_t *journal);
+ int jbd2_fc_get_buf(journal_t *journal, struct buffer_head **bh_out);
+diff --git a/io_uring/sync.c b/io_uring/sync.c
+index ab7fa1cd7..459acd313 100644
+--- a/io_uring/sync.c
++++ b/io_uring/sync.c
+@@ -8,18 +8,113 @@
+ #include <linux/namei.h>
+ #include <linux/io_uring.h>
+ #include <linux/fsnotify.h>
++#include <linux/async_commit.h>
++#include <linux/kobject.h>
++#include <linux/sysfs.h>
+ 
+ #include <uapi/linux/io_uring.h>
+ 
+ #include "io_uring.h"
+ #include "sync.h"
+ 
++int async_commit_mode = 1;
++EXPORT_SYMBOL_GPL(async_commit_mode);
++
++struct async_fsync_stats async_commit_stats;
++EXPORT_SYMBOL_GPL(async_commit_stats);
++
++static ssize_t ac_mode_show(struct kobject *kobj, struct kobj_attribute *attr,
++			    char *buf)
++{
++	return sysfs_emit(buf, "%d\n", READ_ONCE(async_commit_mode));
++}
++
++static ssize_t ac_mode_store(struct kobject *kobj, struct kobj_attribute *attr,
++			     const char *buf, size_t count)
++{
++	int val;
++
++	if (kstrtoint(buf, 10, &val) || val < 0 || val > 15)
++		return -EINVAL;
++	WRITE_ONCE(async_commit_mode, val);
++	return count;
++}
++
++static ssize_t ac_stats_show(struct kobject *kobj, struct kobj_attribute *attr,
++			     char *buf)
++{
++	return sysfs_emit(buf,
++		"fast_done=%lld\nasync_flush=%lld\nflush_coalesced=%lld\n"
++		"fc_leader=%lld\nfc_coalesced=%lld\nfc_epochs=%lld\n"
++		"fallbacks=%lld\ndsync_async=%lld\nprealloc_trim=%lld\n"
++		"xfs_leader=%lld\nxfs_coalesced=%lld\n",
++		atomic64_read(&async_commit_stats.fast_done),
++		atomic64_read(&async_commit_stats.async_flush),
++		atomic64_read(&async_commit_stats.flush_coalesced),
++		atomic64_read(&async_commit_stats.fc_leader),
++		atomic64_read(&async_commit_stats.fc_coalesced),
++		atomic64_read(&async_commit_stats.fc_epochs),
++		atomic64_read(&async_commit_stats.fallbacks),
++		atomic64_read(&async_commit_stats.dsync_async),
++		atomic64_read(&async_commit_stats.prealloc_trim),
++		atomic64_read(&async_commit_stats.xfs_leader),
++		atomic64_read(&async_commit_stats.xfs_coalesced));
++}
++
++static ssize_t ac_stats_store(struct kobject *kobj, struct kobj_attribute *attr,
++			      const char *buf, size_t count)
++{
++	atomic64_set(&async_commit_stats.fast_done, 0);
++	atomic64_set(&async_commit_stats.async_flush, 0);
++	atomic64_set(&async_commit_stats.flush_coalesced, 0);
++	atomic64_set(&async_commit_stats.fc_leader, 0);
++	atomic64_set(&async_commit_stats.fc_coalesced, 0);
++	atomic64_set(&async_commit_stats.fc_epochs, 0);
++	atomic64_set(&async_commit_stats.fallbacks, 0);
++	atomic64_set(&async_commit_stats.dsync_async, 0);
++	atomic64_set(&async_commit_stats.prealloc_trim, 0);
++	atomic64_set(&async_commit_stats.xfs_leader, 0);
++	atomic64_set(&async_commit_stats.xfs_coalesced, 0);
++	return count;
++}
++
++static struct kobj_attribute ac_mode_attr =
++	__ATTR(mode, 0644, ac_mode_show, ac_mode_store);
++static struct kobj_attribute ac_stats_attr =
++	__ATTR(stats, 0644, ac_stats_show, ac_stats_store);
++
++static struct attribute *ac_attrs[] = {
++	&ac_mode_attr.attr,
++	&ac_stats_attr.attr,
++	NULL,
++};
++
++static const struct attribute_group ac_attr_group = {
++	.attrs = ac_attrs,
++};
++
++static int __init async_commit_sysfs_init(void)
++{
++	struct kobject *kobj;
++
++	kobj = kobject_create_and_add("async_commit", kernel_kobj);
++	if (!kobj)
++		return -ENOMEM;
++	if (sysfs_create_group(kobj, &ac_attr_group)) {
++		kobject_put(kobj);
++		return -ENOMEM;
++	}
++	return 0;
++}
++subsys_initcall(async_commit_sysfs_init);
++
+ struct io_sync {
+ 	struct file			*file;
+ 	loff_t				len;
+ 	loff_t				off;
+ 	int				flags;
+ 	int				mode;
++	struct async_fsync_ctx		ac_ctx;
+ };
+ 
+ int io_sfr_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
+@@ -50,6 +145,29 @@ int io_sync_file_range(struct io_kiocb *req, unsigned int issue_flags)
+ 	return IOU_COMPLETE;
+ }
+ 
++static void io_fsync_tw_complete(struct io_tw_req tw_req, io_tw_token_t tw)
++{
++	struct io_kiocb *req = tw_req.req;
++	int ret = req->cqe.res;
++	int wb_err;
++
++	wb_err = file_check_and_advance_wb_err(req->file);
++	if (ret == 0)
++		ret = wb_err;
++	io_req_set_res(req, ret, 0);
++	io_req_task_complete(tw_req, tw);
++}
++
++static void io_fsync_async_done(struct async_fsync_ctx *ctx, int err)
++{
++	struct io_sync *sync = container_of(ctx, struct io_sync, ac_ctx);
++	struct io_kiocb *req = cmd_to_io_kiocb(sync);
++
++	io_req_set_res(req, err, 0);
++	req->io_task_work.func = io_fsync_tw_complete;
++	io_req_task_work_add(req);
++}
++
+ int io_fsync_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
+ {
+ 	struct io_sync *sync = io_kiocb_to_cmd(req, struct io_sync);
+@@ -65,7 +183,8 @@ int io_fsync_prep(struct io_kiocb *req, const struct io_uring_sqe *sqe)
+ 	if (sync->off < 0)
+ 		return -EINVAL;
+ 	sync->len = READ_ONCE(sqe->len);
+-	req->flags |= REQ_F_FORCE_ASYNC;
++	if (!READ_ONCE(async_commit_mode))
++		req->flags |= REQ_F_FORCE_ASYNC;
+ 	return 0;
+ }
+ 
+@@ -73,13 +192,35 @@ int io_fsync(struct io_kiocb *req, unsigned int issue_flags)
+ {
+ 	struct io_sync *sync = io_kiocb_to_cmd(req, struct io_sync);
+ 	loff_t end = sync->off + sync->len;
++	loff_t actual_end = end > 0 ? end : LLONG_MAX;
++	int datasync = sync->flags & IORING_FSYNC_DATASYNC;
+ 	int ret;
+ 
+-	/* fsync always requires a blocking context */
+-	WARN_ON_ONCE(issue_flags & IO_URING_F_NONBLOCK);
+-
+-	ret = vfs_fsync_range(req->file, sync->off, end > 0 ? end : LLONG_MAX,
+-				sync->flags & IORING_FSYNC_DATASYNC);
++	if (issue_flags & IO_URING_F_NONBLOCK) {
++		if (!READ_ONCE(async_commit_mode) ||
++		    !req->file->f_op || !req->file->f_op->fsync_async)
++			return IOU_RETRY;
++
++		INIT_LIST_HEAD(&sync->ac_ctx.node);
++		sync->ac_ctx.complete = io_fsync_async_done;
++		sync->ac_ctx.file = req->file;
++
++		ret = req->file->f_op->fsync_async(req->file, sync->off,
++						   actual_end, datasync,
++						   &sync->ac_ctx);
++		if (ret == -EIOCBQUEUED)
++			return IOU_ISSUE_SKIP_COMPLETE;
++		if (ret == -EAGAIN) {
++			atomic64_inc(&async_commit_stats.fallbacks);
++			return IOU_RETRY;
++		}
++		if (ret == 0)
++			ret = file_check_and_advance_wb_err(req->file);
++		io_req_set_res(req, ret, 0);
++		return IOU_COMPLETE;
++	}
++
++	ret = vfs_fsync_range(req->file, sync->off, actual_end, datasync);
+ 	io_req_set_res(req, ret, 0);
+ 	return IOU_COMPLETE;
+ }

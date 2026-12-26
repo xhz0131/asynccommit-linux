@@ -1,0 +1,277 @@
+#!/usr/bin/env bpftrace
+/*
+ * trace_v3.bt - Upgraded end-to-end latency, punt-reason & BIO breakdown for Linux 6.x / 7.3
+ * Usage: bpftrace trace_v3.bt <target_block_major_dec> [target_comm]
+ * Example: bpftrace trace_v3.bt 251
+ *
+ * Fixes over trace_mve_v2.bt:
+ *  1. Eliminates BIO sector hash collisions (e.g. sector=0 PREFLUSH/FUA) by tracking
+ *     struct request * via blk_mq_start_request / blk_mq_end_request.
+ *  2. Fixes signed/unsigned tracepoint dev comparison warnings.
+ *  3. Captures ext4_file_write_iter return codes (-EAGAIN vs bytes) to pinpoint exact
+ *     inline WRITE punt reasons on Linux 7.3.
+ *  4. Separates inline vs punted io_write latency and adds sqpoll/iou-sqp tracking.
+ */
+
+BEGIN {
+    @t_start = nsecs;
+    @target_major = (uint32)$1;
+}
+
+tracepoint:io_uring:io_uring_submit_req
+/comm == "bench_uring" || strncmp(comm, "iou-sqp", 7) == 0/
+{
+    @submit_ops[str(args->op_str)] = count();
+}
+
+tracepoint:io_uring:io_uring_queue_async_work
+/comm == "bench_uring" || strncmp(comm, "iou-wrk", 7) == 0 || strncmp(comm, "iou-sqp", 7) == 0/
+{
+    @punt_ops[str(args->op_str), (int32)args->hashed] = count();
+    @punt_ts[(uint64)args->work] = nsecs;
+    @punt_op_by_work[(uint64)args->work] = args->opcode;
+    @req_punt_ts[(uint64)args->req] = nsecs;
+}
+
+kprobe:io_wq_submit_work
+{
+    $w = arg0;
+    $t = @punt_ts[$w];
+    if ($t > 0) {
+        $d = nsecs - $t;
+        $op = @punt_op_by_work[$w];
+        @iowq_sched_lat_us[$op] = hist($d / 1000);
+        @iowq_sched_sum_ns[$op] = sum($d);
+        @iowq_sched_cnt[$op] = count();
+        delete(@punt_ts[$w]);
+        delete(@punt_op_by_work[$w]);
+    }
+    @iowq_exec_ts[tid] = nsecs;
+    if (strncmp(comm, "iou-wrk", 7) == 0) {
+        if (@iowq_tids[tid] == 0) {
+            @iowq_tids[tid] = 1;
+            @unique_iowq_tids = count();
+        }
+    }
+}
+
+kretprobe:io_wq_submit_work
+/@iowq_exec_ts[tid] > 0/
+{
+    $d = nsecs - @iowq_exec_ts[tid];
+    @iowq_exec_lat_us = hist($d / 1000);
+    @iowq_exec_sum_ns = sum($d);
+    @iowq_exec_cnt = count();
+    delete(@iowq_exec_ts[tid]);
+}
+
+kprobe:io_fsync
+/comm == "bench_uring" || strncmp(comm, "iou-wrk", 7) == 0 || strncmp(comm, "iou-sqp", 7) == 0/
+{
+    @io_fsync_ts[tid] = nsecs;
+    @io_fsync_req[tid] = arg0;
+    @io_fsync_comm[comm] = count();
+}
+
+kretprobe:io_fsync
+/@io_fsync_ts[tid] > 0/
+{
+    $d = nsecs - @io_fsync_ts[tid];
+    @io_fsync_lat_us = hist($d / 1000);
+    @io_fsync_sum_ns = sum($d);
+    @io_fsync_cnt = count();
+    $req = @io_fsync_req[tid];
+    @fsync_ret_ts[$req] = nsecs;
+    delete(@io_fsync_ts[tid]);
+    delete(@io_fsync_req[tid]);
+}
+
+tracepoint:io_uring:io_uring_complete
+{
+    $r = (uint64)args->req;
+    $t = @fsync_ret_ts[$r];
+    if ($t > 0) {
+        $d = nsecs - $t;
+        @cqe_return_lat_us = hist($d / 1000);
+        @cqe_return_sum_ns = sum($d);
+        @cqe_return_cnt = count();
+        delete(@fsync_ret_ts[$r]);
+    }
+    delete(@req_punt_ts[$r]);
+}
+
+kprobe:io_write
+/comm == "bench_uring" || strncmp(comm, "iou-wrk", 7) == 0 || strncmp(comm, "iou-sqp", 7) == 0/
+{
+    @io_write_ts[tid] = nsecs;
+    @io_write_comm[comm] = count();
+}
+
+kretprobe:io_write
+/@io_write_ts[tid] > 0/
+{
+    $d = nsecs - @io_write_ts[tid];
+    $is_wq = (strncmp(comm, "iou-wrk", 7) == 0) ? 1 : 0;
+    @io_write_lat_us[$is_wq] = hist($d / 1000);
+    @io_write_sum_ns[$is_wq] = sum($d);
+    @io_write_cnt[$is_wq] = count();
+    @io_write_ret[$is_wq, (int64)retval] = count();
+    delete(@io_write_ts[tid]);
+}
+
+/* Pinpoint exact -EAGAIN (-11) vs -EIOCBQUEUED (-529) vs bytes from ext4_file_write_iter */
+kprobe:ext4_file_write_iter
+/comm == "bench_uring" || strncmp(comm, "iou-wrk", 7) == 0 || strncmp(comm, "iou-sqp", 7) == 0/
+{
+    @ext4_wr_ts[tid] = nsecs;
+}
+
+kretprobe:ext4_file_write_iter
+/@ext4_wr_ts[tid] > 0/
+{
+    $d = nsecs - @ext4_wr_ts[tid];
+    $is_wq = (strncmp(comm, "iou-wrk", 7) == 0) ? 1 : 0;
+    $r = (int64)retval;
+    if ($r < 0) {
+        @ext4_wr_err[$is_wq, $r] = count();
+    } else {
+        @ext4_wr_ok[$is_wq] = count();
+        @ext4_wr_sum_ns[$is_wq] = sum($d);
+    }
+    delete(@ext4_wr_ts[tid]);
+}
+
+kprobe:file_write_and_wait_range
+/comm == "bench_uring" || strncmp(comm, "iou-wrk", 7) == 0 || strncmp(comm, "iou-sqp", 7) == 0/
+{
+    @fww_ts[tid] = nsecs;
+}
+
+kretprobe:file_write_and_wait_range
+/@fww_ts[tid] > 0/
+{
+    $d = nsecs - @fww_ts[tid];
+    @fww_lat_us = hist($d / 1000);
+    @fww_sum_ns = sum($d);
+    @fww_cnt = count();
+    delete(@fww_ts[tid]);
+}
+
+kprobe:ext4_sync_file
+/comm == "bench_uring" || strncmp(comm, "iou-wrk", 7) == 0 || strncmp(comm, "iou-sqp", 7) == 0/
+{
+    @ext4_sync_ts[tid] = nsecs;
+}
+
+kretprobe:ext4_sync_file
+/@ext4_sync_ts[tid] > 0/
+{
+    $d = nsecs - @ext4_sync_ts[tid];
+    @ext4_sync_lat_us = hist($d / 1000);
+    @ext4_sync_sum_ns = sum($d);
+    @ext4_sync_cnt = count();
+    delete(@ext4_sync_ts[tid]);
+}
+
+kprobe:ext4_fc_commit
+/comm == "bench_uring" || strncmp(comm, "iou-wrk", 7) == 0 || strncmp(comm, "iou-sqp", 7) == 0/
+{
+    @ext4_fc_ts[tid] = nsecs;
+}
+
+kretprobe:ext4_fc_commit
+/@ext4_fc_ts[tid] > 0/
+{
+    $d = nsecs - @ext4_fc_ts[tid];
+    @ext4_fc_lat_us = hist($d / 1000);
+    @ext4_fc_sum_ns = sum($d);
+    @ext4_fc_cnt = count();
+    delete(@ext4_fc_ts[tid]);
+}
+
+kprobe:jbd2_log_wait_commit
+/comm == "bench_uring" || strncmp(comm, "iou-wrk", 7) == 0 || strncmp(comm, "iou-sqp", 7) == 0/
+{
+    @jbd2_wait_ts[tid] = nsecs;
+}
+
+kretprobe:jbd2_log_wait_commit
+/@jbd2_wait_ts[tid] > 0/
+{
+    $d = nsecs - @jbd2_wait_ts[tid];
+    @jbd2_wait_lat_us = hist($d / 1000);
+    @jbd2_wait_sum_ns = sum($d);
+    @jbd2_wait_cnt = count();
+    delete(@jbd2_wait_ts[tid]);
+}
+
+kprobe:rwsem_down_write_slowpath
+/comm == "bench_uring" || strncmp(comm, "iou-wrk", 7) == 0 || strncmp(comm, "iou-sqp", 7) == 0/
+{
+    @rwsem_ts[tid] = nsecs;
+}
+
+kretprobe:rwsem_down_write_slowpath
+/@rwsem_ts[tid] > 0/
+{
+    $d = nsecs - @rwsem_ts[tid];
+    @rwsem_lat_us = hist($d / 1000);
+    @rwsem_sum_ns = sum($d);
+    @rwsem_cnt = count();
+    delete(@rwsem_ts[tid]);
+}
+
+/* Request-pointer BIO latency tracking (collision-free even for sector=0 PREFLUSH/FUA) */
+kprobe:blk_mq_start_request
+{
+    @blk_rq_ts[arg0] = nsecs;
+}
+
+kprobe:blk_mq_end_request
+/@blk_rq_ts[arg0] > 0/
+{
+    $d = nsecs - @blk_rq_ts[arg0];
+    @bio_lat_us = hist($d / 1000);
+    @bio_sum_ns = sum($d);
+    @bio_cnt = count();
+    delete(@blk_rq_ts[arg0]);
+}
+
+/* Device-filtered block_rq_issue op classification (fixed unsigned dev mask) */
+tracepoint:block:block_rq_issue
+/((uint32)args->dev >> 20) == @target_major/
+{
+    @rq_ops[args->rwbs] = count();
+}
+
+tracepoint:sched:sched_switch
+{
+    if (args->prev_comm == "bench_uring" ||
+        strncmp(args->prev_comm, "iou-wrk", 7) == 0 ||
+        strncmp(args->prev_comm, "iou-sqp", 7) == 0 ||
+        strncmp(args->prev_comm, "jbd2/", 5) == 0) {
+        @sched_sw[args->prev_comm] = count();
+    }
+}
+
+END {
+    $dur_ms = (nsecs - @t_start) / 1000000;
+    printf("\n=== TRACE_V3 SUMMARY (dur=%ldms) ===\n", $dur_ms);
+    clear(@target_major);
+    clear(@punt_ts);
+    clear(@punt_op_by_work);
+    clear(@req_punt_ts);
+    clear(@iowq_exec_ts);
+    clear(@io_fsync_ts);
+    clear(@io_fsync_req);
+    clear(@fsync_ret_ts);
+    clear(@io_write_ts);
+    clear(@ext4_wr_ts);
+    clear(@fww_ts);
+    clear(@ext4_sync_ts);
+    clear(@ext4_fc_ts);
+    clear(@jbd2_wait_ts);
+    clear(@rwsem_ts);
+    clear(@blk_rq_ts);
+    clear(@iowq_tids);
+}

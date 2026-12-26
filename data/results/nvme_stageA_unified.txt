@@ -1,0 +1,1255 @@
+=== STAGE A: REAL LOCAL NVME CORE MATRIX ===
+Linux <test-host> 7.3.9-asynccommit #1 SMP PREEMPT_DYNAMIC Wed Dec 23 20:11:30 CST 2026 x86_64 x86_64 x86_64 GNU/Linux
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Model name:                              Intel(R) Xeon(R) Platinum 8369B CPU @ 2.70GHz
+BIOS Model name:                         pc-i440fx-2.1  CPU @ 0.0GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+NUMA node0 CPU(s):                       0-15
+mn        : ALIBABA_NVMe_Controller                 
+vwci      : 0
+mntmt     : 0
+oncs      : 0x47
+vwc       : 0
+mnan      : 0
+write_cache=write through
+=== RAW_NVME_FUA_CEILING ===
+=== NVME_RAW_FUA conc=1 ===
+RESULT mode=raw_fua jobs=1 conc=1 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=4.007 commits=185442 throughput_ops=46282.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.5 steal_pct=0.00 total_us_op=8.74 proc_us_op=3.58 main_us_op=3.55 iowq_us_op=0.03 other_sys_us_op=5.15 iowq_cpu_pct=0.4 iowq_proc_pct=0.9 ctxt_per_op=3.08 ctxt_per_sec=142502
+TOTAL_avg_us=21.53 TOTAL_p50_us=21.50 TOTAL_p90_us=21.91 TOTAL_p99_us=25.65 TOTAL_p999_us=29.45 TOTAL_p9999_us=33.18 TOTAL_max_us=98.40
+=== NVME_RAW_FUA conc=16 ===
+RESULT mode=raw_fua jobs=1 conc=16 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=4.007 commits=1024003 throughput_ops=255576.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.1 steal_pct=0.00 total_us_op=1.90 proc_us_op=1.69 main_us_op=1.69 iowq_us_op=0.01 other_sys_us_op=0.21 iowq_cpu_pct=0.3 iowq_proc_pct=0.4 ctxt_per_op=0.31 ctxt_per_sec=80022
+TOTAL_avg_us=62.24 TOTAL_p50_us=34.67 TOTAL_p90_us=42.46 TOTAL_p99_us=53.43 TOTAL_p999_us=4578.95 TOTAL_p9999_us=4668.81 TOTAL_max_us=4797.40
+=== NVME_RAW_FUA conc=64 ===
+RESULT mode=raw_fua jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=4.007 commits=1023913 throughput_ops=255555.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=1.6 steal_pct=0.00 total_us_op=1.03 proc_us_op=1.03 main_us_op=1.02 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.6 iowq_proc_pct=0.6 ctxt_per_op=0.12 ctxt_per_sec=31800
+TOTAL_avg_us=249.58 TOTAL_p50_us=78.43 TOTAL_p90_us=143.02 TOTAL_p99_us=6448.48 TOTAL_p999_us=6518.43 TOTAL_p9999_us=6553.26 TOTAL_max_us=6644.23
+=== NVME_RAW_FUA conc=256 ===
+RESULT mode=raw_fua jobs=1 conc=256 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=4.006 commits=1023985 throughput_ops=255613.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=0.8 steal_pct=0.00 total_us_op=1.15 proc_us_op=1.15 main_us_op=1.14 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.5 iowq_proc_pct=0.5 ctxt_per_op=0.04 ctxt_per_sec=9822
+TOTAL_avg_us=997.84 TOTAL_p50_us=313.21 TOTAL_p90_us=943.68 TOTAL_p99_us=6796.66 TOTAL_p999_us=6921.36 TOTAL_p9999_us=7062.25 TOTAL_max_us=7146.56
+=== NVME_CORE fs=ext4_fc mode=append_single ac=0 conc=64 trial=1 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=177204 throughput_ops=59020.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.4 steal_pct=0.00 total_us_op=27.82 proc_us_op=26.32 main_us_op=4.52 iowq_us_op=21.80 other_sys_us_op=1.51 iowq_cpu_pct=78.3 iowq_proc_pct=82.8 ctxt_per_op=11.63 ctxt_per_sec=686371
+TOTAL_avg_us=1083.19 TOTAL_p50_us=1415.77 TOTAL_p90_us=1886.67 TOTAL_p99_us=2385.28 TOTAL_p999_us=2665.00 TOTAL_p9999_us=2891.77 TOTAL_max_us=2970.27
+WRITE_avg_us=1046.21 WRITE_p50_us=1375.90 WRITE_p90_us=1839.67 WRITE_p99_us=2342.14 WRITE_p999_us=2620.11 WRITE_p9999_us=2845.32 WRITE_max_us=2926.22
+FSYNC_avg_us=36.97 FSYNC_p50_us=36.14 FSYNC_p90_us=50.08 FSYNC_p99_us=65.64 FSYNC_p999_us=666.90 FSYNC_p9999_us=691.86 FSYNC_max_us=703.61
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_single ac=0 conc=64 trial=2 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=176806 throughput_ops=58895.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.5 steal_pct=0.00 total_us_op=28.17 proc_us_op=26.47 main_us_op=4.47 iowq_us_op=22.00 other_sys_us_op=1.70 iowq_cpu_pct=78.1 iowq_proc_pct=83.1 ctxt_per_op=11.60 ctxt_per_sec=682936
+TOTAL_avg_us=1085.72 TOTAL_p50_us=1417.51 TOTAL_p90_us=1908.04 TOTAL_p99_us=2406.16 TOTAL_p999_us=2797.20 TOTAL_p9999_us=3158.97 TOTAL_max_us=3223.63
+WRITE_avg_us=1048.88 WRITE_p50_us=1377.70 WRITE_p90_us=1862.42 WRITE_p99_us=2361.57 WRITE_p999_us=2755.34 WRITE_p9999_us=3121.74 WRITE_max_us=3185.99
+FSYNC_avg_us=36.84 FSYNC_p50_us=35.95 FSYNC_p90_us=49.70 FSYNC_p99_us=65.32 FSYNC_p999_us=669.82 FSYNC_p9999_us=694.26 FSYNC_max_us=724.57
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_single ac=0 conc=64 trial=3 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=184241 throughput_ops=61357.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.4 steal_pct=0.00 total_us_op=26.76 proc_us_op=26.50 main_us_op=4.40 iowq_us_op=22.10 other_sys_us_op=0.26 iowq_cpu_pct=82.6 iowq_proc_pct=83.4 ctxt_per_op=11.62 ctxt_per_sec=713189
+TOTAL_avg_us=1041.88 TOTAL_p50_us=1403.86 TOTAL_p90_us=1743.75 TOTAL_p99_us=2062.79 TOTAL_p999_us=2302.83 TOTAL_p9999_us=2404.09 TOTAL_max_us=2511.22
+WRITE_avg_us=1006.85 WRITE_p50_us=1364.76 WRITE_p90_us=1703.61 WRITE_p99_us=2023.40 WRITE_p999_us=2259.03 WRITE_p9999_us=2367.23 WRITE_max_us=2468.15
+FSYNC_avg_us=35.03 FSYNC_p50_us=35.88 FSYNC_p90_us=49.23 FSYNC_p99_us=62.34 FSYNC_p999_us=92.39 FSYNC_p9999_us=126.71 FSYNC_max_us=179.02
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_single ac=0 conc=64 trial=4 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=179615 throughput_ops=59825.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.6 steal_pct=0.00 total_us_op=28.00 proc_us_op=26.78 main_us_op=4.54 iowq_us_op=22.24 other_sys_us_op=1.22 iowq_cpu_pct=79.4 iowq_proc_pct=83.1 ctxt_per_op=11.65 ctxt_per_sec=696869
+TOTAL_avg_us=1068.75 TOTAL_p50_us=1414.05 TOTAL_p90_us=1821.90 TOTAL_p99_us=2307.22 TOTAL_p999_us=2616.71 TOTAL_p9999_us=2789.16 TOTAL_max_us=2909.48
+WRITE_avg_us=1032.67 WRITE_p50_us=1374.40 WRITE_p90_us=1780.58 WRITE_p99_us=2264.88 WRITE_p999_us=2565.14 WRITE_p9999_us=2744.46 WRITE_max_us=2866.08
+FSYNC_avg_us=36.09 FSYNC_p50_us=36.22 FSYNC_p90_us=49.70 FSYNC_p99_us=63.31 FSYNC_p999_us=642.47 FSYNC_p9999_us=680.15 FSYNC_max_us=708.06
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_single ac=0 conc=64 trial=5 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=183820 throughput_ops=61239.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.5 steal_pct=0.00 total_us_op=27.09 proc_us_op=26.52 main_us_op=4.45 iowq_us_op=22.07 other_sys_us_op=0.57 iowq_cpu_pct=81.5 iowq_proc_pct=83.2 ctxt_per_op=11.65 ctxt_per_sec=713365
+TOTAL_avg_us=1044.30 TOTAL_p50_us=1401.98 TOTAL_p90_us=1739.84 TOTAL_p99_us=2113.05 TOTAL_p999_us=2400.43 TOTAL_p9999_us=2605.51 TOTAL_max_us=2739.96
+WRITE_avg_us=1009.17 WRITE_p50_us=1362.57 WRITE_p90_us=1699.95 WRITE_p99_us=2072.66 WRITE_p999_us=2354.47 WRITE_p9999_us=2566.31 WRITE_max_us=2688.80
+FSYNC_avg_us=35.12 FSYNC_p50_us=35.95 FSYNC_p90_us=49.35 FSYNC_p99_us=62.20 FSYNC_p999_us=89.56 FSYNC_p9999_us=127.20 FSYNC_max_us=160.34
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_single ac=15 conc=64 trial=1 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=31 elapsed_s=3.000 commits=576984 throughput_ops=192312.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=12.0 steal_pct=0.00 total_us_op=9.88 proc_us_op=3.10 main_us_op=3.03 iowq_us_op=0.07 other_sys_us_op=6.78 iowq_cpu_pct=0.7 iowq_proc_pct=2.4 ctxt_per_op=2.25 ctxt_per_sec=432028
+TOTAL_avg_us=332.54 TOTAL_p50_us=160.38 TOTAL_p90_us=877.54 TOTAL_p99_us=2337.45 TOTAL_p999_us=3231.40 TOTAL_p9999_us=33709.11 TOTAL_max_us=35842.92
+WRITE_avg_us=266.98 WRITE_p50_us=105.26 WRITE_p90_us=819.15 WRITE_p99_us=2262.33 WRITE_p999_us=3023.70 WRITE_p9999_us=3662.67 WRITE_max_us=5270.16
+FSYNC_avg_us=65.56 FSYNC_p50_us=49.61 FSYNC_p90_us=67.99 FSYNC_p99_us=99.17 FSYNC_p999_us=233.34 FSYNC_p9999_us=33093.96 FSYNC_max_us=34335.22
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=212 fc_coalesced=746219 fc_epochs=102425 fallbacks=2508 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_single ac=15 conc=64 trial=2 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=47 elapsed_s=3.000 commits=488114 throughput_ops=162683.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.2 steal_pct=0.00 total_us_op=9.96 proc_us_op=3.14 main_us_op=3.04 iowq_us_op=0.10 other_sys_us_op=6.82 iowq_cpu_pct=1.0 iowq_proc_pct=3.1 ctxt_per_op=2.26 ctxt_per_sec=367920
+TOTAL_avg_us=392.95 TOTAL_p50_us=189.62 TOTAL_p90_us=1036.96 TOTAL_p99_us=2758.85 TOTAL_p999_us=4215.62 TOTAL_p9999_us=10247.46 TOTAL_max_us=20065.56
+WRITE_avg_us=312.31 WRITE_p50_us=132.07 WRITE_p90_us=882.50 WRITE_p99_us=2528.16 WRITE_p999_us=3899.43 WRITE_p9999_us=4896.25 WRITE_max_us=6661.05
+FSYNC_avg_us=80.70 FSYNC_p50_us=51.17 FSYNC_p90_us=73.77 FSYNC_p99_us=922.46 FSYNC_p999_us=2259.10 FSYNC_p9999_us=9360.05 FSYNC_max_us=19950.22
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=502 fc_coalesced=672056 fc_epochs=102315 fallbacks=2911 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_single ac=15 conc=64 trial=3 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=30 elapsed_s=3.000 commits=548437 throughput_ops=182801.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.2 steal_pct=0.00 total_us_op=9.74 proc_us_op=3.06 main_us_op=2.98 iowq_us_op=0.08 other_sys_us_op=6.67 iowq_cpu_pct=0.8 iowq_proc_pct=2.6 ctxt_per_op=2.27 ctxt_per_sec=415682
+TOTAL_avg_us=349.73 TOTAL_p50_us=165.94 TOTAL_p90_us=927.73 TOTAL_p99_us=2481.59 TOTAL_p999_us=4083.29 TOTAL_p9999_us=33164.69 TOTAL_max_us=35640.49
+WRITE_avg_us=282.02 WRITE_p50_us=113.01 WRITE_p90_us=841.18 WRITE_p99_us=2361.54 WRITE_p999_us=3763.90 WRITE_p9999_us=4845.69 WRITE_max_us=6671.36
+FSYNC_avg_us=67.72 FSYNC_p50_us=49.49 FSYNC_p90_us=68.28 FSYNC_p99_us=295.56 FSYNC_p999_us=1663.76 FSYNC_p9999_us=32765.33 FSYNC_max_us=34089.55
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=1208 fc_coalesced=741598 fc_epochs=115623 fallbacks=2825 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_single ac=15 conc=64 trial=4 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=49 elapsed_s=3.000 commits=556137 throughput_ops=185378.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.5 steal_pct=0.00 total_us_op=9.84 proc_us_op=3.13 main_us_op=3.05 iowq_us_op=0.08 other_sys_us_op=6.70 iowq_cpu_pct=0.9 iowq_proc_pct=2.7 ctxt_per_op=2.21 ctxt_per_sec=409567
+TOTAL_avg_us=345.06 TOTAL_p50_us=168.85 TOTAL_p90_us=917.47 TOTAL_p99_us=2405.99 TOTAL_p999_us=3650.44 TOTAL_p9999_us=32613.41 TOTAL_max_us=35876.18
+WRITE_avg_us=276.89 WRITE_p50_us=116.05 WRITE_p90_us=829.59 WRITE_p99_us=2261.54 WRITE_p999_us=3167.14 WRITE_p9999_us=4207.61 WRITE_max_us=5706.63
+FSYNC_avg_us=68.17 FSYNC_p50_us=49.79 FSYNC_p90_us=68.93 FSYNC_p99_us=169.75 FSYNC_p999_us=1767.25 FSYNC_p9999_us=31819.91 FSYNC_max_us=33929.88
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=1809 fc_coalesced=745380 fc_epochs=117106 fallbacks=2880 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_single ac=15 conc=64 trial=5 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=27 elapsed_s=3.001 commits=512427 throughput_ops=170766.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.1 steal_pct=0.00 total_us_op=10.28 proc_us_op=3.18 main_us_op=3.11 iowq_us_op=0.07 other_sys_us_op=7.11 iowq_cpu_pct=0.7 iowq_proc_pct=2.2 ctxt_per_op=2.20 ctxt_per_sec=374940
+TOTAL_avg_us=374.38 TOTAL_p50_us=190.09 TOTAL_p90_us=953.57 TOTAL_p99_us=2576.49 TOTAL_p999_us=3971.35 TOTAL_p9999_us=34448.04 TOTAL_max_us=35326.03
+WRITE_avg_us=296.74 WRITE_p50_us=131.94 WRITE_p90_us=838.22 WRITE_p99_us=2312.72 WRITE_p999_us=3497.19 WRITE_p9999_us=34340.80 WRITE_max_us=34565.12
+FSYNC_avg_us=77.63 FSYNC_p50_us=52.08 FSYNC_p90_us=74.67 FSYNC_p99_us=731.85 FSYNC_p999_us=1912.32 FSYNC_p9999_us=32118.22 FSYNC_max_us=34515.98
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=1558 fc_coalesced=705808 fc_epochs=106709 fallbacks=2227 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_multi ac=0 conc=64 trial=1 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.001 commits=448355 throughput_ops=149377.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=74.4 steal_pct=0.00 total_us_op=81.35 proc_us_op=81.35 main_us_op=2.53 iowq_us_op=78.82 other_sys_us_op=0.00 iowq_cpu_pct=96.9 iowq_proc_pct=96.9 ctxt_per_op=4.99 ctxt_per_sec=745240
+TOTAL_avg_us=427.68 TOTAL_p50_us=414.52 TOTAL_p90_us=575.76 TOTAL_p99_us=789.91 TOTAL_p999_us=1142.65 TOTAL_p9999_us=4292.68 TOTAL_max_us=4626.12
+WRITE_avg_us=201.89 WRITE_p50_us=190.66 WRITE_p90_us=306.70 WRITE_p99_us=470.90 WRITE_p999_us=817.38 WRITE_p9999_us=4043.73 WRITE_max_us=4265.96
+FSYNC_avg_us=225.79 FSYNC_p50_us=227.34 FSYNC_p90_us=331.12 FSYNC_p99_us=455.70 FSYNC_p999_us=859.13 FSYNC_p9999_us=3862.63 FSYNC_max_us=4203.49
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_multi ac=0 conc=64 trial=2 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.001 commits=413495 throughput_ops=137763.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=77.0 steal_pct=0.00 total_us_op=89.41 proc_us_op=83.34 main_us_op=2.58 iowq_us_op=80.76 other_sys_us_op=6.07 iowq_cpu_pct=90.3 iowq_proc_pct=96.9 ctxt_per_op=5.11 ctxt_per_sec=703571
+TOTAL_avg_us=463.77 TOTAL_p50_us=429.38 TOTAL_p90_us=641.34 TOTAL_p99_us=1142.21 TOTAL_p999_us=1362.58 TOTAL_p9999_us=1549.33 TOTAL_max_us=1749.01
+WRITE_avg_us=225.04 WRITE_p50_us=198.84 WRITE_p90_us=339.64 WRITE_p99_us=816.12 WRITE_p999_us=1018.81 WRITE_p9999_us=1156.96 WRITE_max_us=1493.07
+FSYNC_avg_us=238.73 FSYNC_p50_us=230.21 FSYNC_p90_us=342.96 FSYNC_p99_us=872.14 FSYNC_p999_us=1021.24 FSYNC_p9999_us=1264.85 FSYNC_max_us=1428.12
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_multi ac=0 conc=64 trial=3 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=458830 throughput_ops=152856.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=74.8 steal_pct=0.00 total_us_op=79.72 proc_us_op=79.72 main_us_op=2.53 iowq_us_op=77.19 other_sys_us_op=0.00 iowq_cpu_pct=96.8 iowq_proc_pct=96.8 ctxt_per_op=5.00 ctxt_per_sec=764194
+TOTAL_avg_us=417.91 TOTAL_p50_us=408.42 TOTAL_p90_us=563.96 TOTAL_p99_us=735.48 TOTAL_p999_us=919.18 TOTAL_p9999_us=1082.22 TOTAL_max_us=1613.21
+WRITE_avg_us=195.16 WRITE_p50_us=186.01 WRITE_p90_us=298.75 WRITE_p99_us=437.63 WRITE_p999_us=594.36 WRITE_p9999_us=782.88 WRITE_max_us=1411.52
+FSYNC_avg_us=222.75 FSYNC_p50_us=225.46 FSYNC_p90_us=328.22 FSYNC_p99_us=442.09 FSYNC_p999_us=648.33 FSYNC_p9999_us=737.70 FSYNC_max_us=838.44
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_multi ac=0 conc=64 trial=4 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=449408 throughput_ops=149725.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=75.3 steal_pct=0.00 total_us_op=81.62 proc_us_op=81.62 main_us_op=2.59 iowq_us_op=79.03 other_sys_us_op=0.00 iowq_cpu_pct=96.8 iowq_proc_pct=96.8 ctxt_per_op=4.96 ctxt_per_sec=743167
+TOTAL_avg_us=426.65 TOTAL_p50_us=416.35 TOTAL_p90_us=575.91 TOTAL_p99_us=763.94 TOTAL_p999_us=1018.52 TOTAL_p9999_us=4646.81 TOTAL_max_us=4875.90
+WRITE_avg_us=200.00 WRITE_p50_us=189.71 WRITE_p90_us=305.95 WRITE_p99_us=452.32 WRITE_p999_us=671.07 WRITE_p9999_us=953.70 WRITE_max_us=4647.73
+FSYNC_avg_us=226.65 FSYNC_p50_us=228.33 FSYNC_p90_us=334.14 FSYNC_p99_us=458.49 FSYNC_p999_us=702.38 FSYNC_p9999_us=999.09 FSYNC_max_us=4763.57
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_multi ac=0 conc=64 trial=5 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=436898 throughput_ops=145537.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=75.5 steal_pct=0.00 total_us_op=82.95 proc_us_op=82.37 main_us_op=2.56 iowq_us_op=79.82 other_sys_us_op=0.57 iowq_cpu_pct=96.2 iowq_proc_pct=96.9 ctxt_per_op=5.02 ctxt_per_sec=730886
+TOTAL_avg_us=438.87 TOTAL_p50_us=420.59 TOTAL_p90_us=591.23 TOTAL_p99_us=991.28 TOTAL_p999_us=1255.16 TOTAL_p9999_us=1420.09 TOTAL_max_us=1797.15
+WRITE_avg_us=209.48 WRITE_p50_us=194.36 WRITE_p90_us=316.64 WRITE_p99_us=664.64 WRITE_p999_us=934.49 WRITE_p9999_us=1109.26 WRITE_max_us=1516.84
+FSYNC_avg_us=229.39 FSYNC_p50_us=228.60 FSYNC_p90_us=334.86 FSYNC_p99_us=507.31 FSYNC_p999_us=950.68 FSYNC_p9999_us=1070.08 FSYNC_max_us=1320.72
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_multi ac=15 conc=64 trial=1 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=41 elapsed_s=3.001 commits=494486 throughput_ops=164772.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.5 steal_pct=0.00 total_us_op=11.10 proc_us_op=3.58 main_us_op=3.50 iowq_us_op=0.08 other_sys_us_op=7.52 iowq_cpu_pct=0.7 iowq_proc_pct=2.3 ctxt_per_op=2.21 ctxt_per_sec=364870
+TOTAL_avg_us=388.05 TOTAL_p50_us=172.93 TOTAL_p90_us=1116.72 TOTAL_p99_us=2822.33 TOTAL_p999_us=4562.23 TOTAL_p9999_us=36577.18 TOTAL_max_us=38990.17
+WRITE_avg_us=316.39 WRITE_p50_us=117.70 WRITE_p90_us=1048.45 WRITE_p99_us=2724.24 WRITE_p999_us=3898.73 WRITE_p9999_us=5161.92 WRITE_max_us=7506.30
+FSYNC_avg_us=71.66 FSYNC_p50_us=51.61 FSYNC_p90_us=71.52 FSYNC_p99_us=150.78 FSYNC_p999_us=993.28 FSYNC_p9999_us=35431.45 FSYNC_max_us=36557.56
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=352 fc_coalesced=652931 fc_epochs=114666 fallbacks=3443 dsync_async=0 prealloc_trim=64 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_multi ac=15 conc=64 trial=2 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=33 elapsed_s=3.000 commits=507958 throughput_ops=169309.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.9 steal_pct=0.00 total_us_op=11.20 proc_us_op=3.50 main_us_op=3.42 iowq_us_op=0.07 other_sys_us_op=7.71 iowq_cpu_pct=0.7 iowq_proc_pct=2.1 ctxt_per_op=2.18 ctxt_per_sec=369675
+TOTAL_avg_us=377.72 TOTAL_p50_us=168.97 TOTAL_p90_us=1035.22 TOTAL_p99_us=2858.88 TOTAL_p999_us=4370.12 TOTAL_p9999_us=37010.13 TOTAL_max_us=39289.94
+WRITE_avg_us=301.93 WRITE_p50_us=110.51 WRITE_p90_us=966.21 WRITE_p99_us=2761.75 WRITE_p999_us=3819.74 WRITE_p9999_us=5062.09 WRITE_max_us=7268.62
+FSYNC_avg_us=75.79 FSYNC_p50_us=52.91 FSYNC_p90_us=73.96 FSYNC_p99_us=145.75 FSYNC_p999_us=499.93 FSYNC_p9999_us=36048.71 FSYNC_max_us=36569.91
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=341 fc_coalesced=674136 fc_epochs=111298 fallbacks=3383 dsync_async=0 prealloc_trim=64 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_multi ac=15 conc=64 trial=3 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=35 elapsed_s=3.001 commits=468162 throughput_ops=156022.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.4 steal_pct=0.00 total_us_op=11.58 proc_us_op=3.51 main_us_op=3.43 iowq_us_op=0.08 other_sys_us_op=8.07 iowq_cpu_pct=0.7 iowq_proc_pct=2.3 ctxt_per_op=2.23 ctxt_per_sec=347337
+TOTAL_avg_us=409.51 TOTAL_p50_us=174.54 TOTAL_p90_us=1121.19 TOTAL_p99_us=3062.90 TOTAL_p999_us=5492.14 TOTAL_p9999_us=40227.58 TOTAL_max_us=43318.32
+WRITE_avg_us=324.31 WRITE_p50_us=117.06 WRITE_p90_us=1013.06 WRITE_p99_us=2910.84 WRITE_p999_us=4250.83 WRITE_p9999_us=5872.09 WRITE_max_us=8425.83
+FSYNC_avg_us=85.20 FSYNC_p50_us=53.06 FSYNC_p90_us=74.33 FSYNC_p99_us=703.22 FSYNC_p999_us=1731.85 FSYNC_p9999_us=39477.52 FSYNC_max_us=40326.04
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=496 fc_coalesced=648467 fc_epochs=92697 fallbacks=2623 dsync_async=0 prealloc_trim=64 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_multi ac=15 conc=64 trial=4 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=36 elapsed_s=3.000 commits=495659 throughput_ops=165219.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.9 steal_pct=0.00 total_us_op=11.42 proc_us_op=3.58 main_us_op=3.49 iowq_us_op=0.09 other_sys_us_op=7.84 iowq_cpu_pct=0.8 iowq_proc_pct=2.4 ctxt_per_op=2.15 ctxt_per_sec=355435
+TOTAL_avg_us=386.30 TOTAL_p50_us=180.30 TOTAL_p90_us=1034.00 TOTAL_p99_us=2855.32 TOTAL_p999_us=4462.24 TOTAL_p9999_us=36142.23 TOTAL_max_us=41204.04
+WRITE_avg_us=308.55 WRITE_p50_us=120.44 WRITE_p90_us=939.97 WRITE_p99_us=2740.94 WRITE_p999_us=3875.35 WRITE_p9999_us=5103.71 WRITE_max_us=7492.35
+FSYNC_avg_us=77.79 FSYNC_p50_us=54.18 FSYNC_p90_us=78.08 FSYNC_p99_us=241.91 FSYNC_p999_us=1157.08 FSYNC_p9999_us=35436.51 FSYNC_max_us=39142.43
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=453 fc_coalesced=662307 fc_epochs=107003 fallbacks=3705 dsync_async=0 prealloc_trim=64 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=append_multi ac=15 conc=64 trial=5 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=35 elapsed_s=3.001 commits=452844 throughput_ops=150885.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.1 steal_pct=0.00 total_us_op=11.66 proc_us_op=3.47 main_us_op=3.37 iowq_us_op=0.09 other_sys_us_op=8.19 iowq_cpu_pct=0.8 iowq_proc_pct=2.7 ctxt_per_op=2.24 ctxt_per_sec=337934
+TOTAL_avg_us=423.63 TOTAL_p50_us=169.33 TOTAL_p90_us=1242.87 TOTAL_p99_us=3232.40 TOTAL_p999_us=5086.46 TOTAL_p9999_us=24904.43 TOTAL_max_us=40376.04
+WRITE_avg_us=343.44 WRITE_p50_us=110.78 WRITE_p90_us=1113.87 WRITE_p99_us=3090.81 WRITE_p999_us=4494.66 WRITE_p9999_us=5994.27 WRITE_max_us=8032.47
+FSYNC_avg_us=80.23 FSYNC_p50_us=52.78 FSYNC_p90_us=74.12 FSYNC_p99_us=749.49 FSYNC_p999_us=1290.67 FSYNC_p9999_us=24051.64 FSYNC_max_us=40116.21
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=603 fc_coalesced=642632 fc_epochs=86738 fallbacks=2952 dsync_async=0 prealloc_trim=64 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_keep_single ac=0 conc=64 trial=1 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=178606 throughput_ops=59491.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.5 steal_pct=0.00 total_us_op=27.94 proc_us_op=25.40 main_us_op=4.39 iowq_us_op=21.01 other_sys_us_op=2.54 iowq_cpu_pct=75.2 iowq_proc_pct=82.7 ctxt_per_op=11.40 ctxt_per_sec=677927
+TOTAL_avg_us=1074.80 TOTAL_p50_us=1338.41 TOTAL_p90_us=1992.74 TOTAL_p99_us=2439.93 TOTAL_p999_us=2764.62 TOTAL_p9999_us=3026.50 TOTAL_max_us=3136.84
+WRITE_avg_us=1035.39 WRITE_p50_us=1297.39 WRITE_p90_us=1943.58 WRITE_p99_us=2397.57 WRITE_p999_us=2723.15 WRITE_p9999_us=2984.69 WRITE_max_us=3097.25
+FSYNC_avg_us=39.41 FSYNC_p50_us=36.53 FSYNC_p90_us=51.39 FSYNC_p99_us=74.92 FSYNC_p999_us=678.39 FSYNC_p9999_us=707.92 FSYNC_max_us=818.90
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_keep_single ac=0 conc=64 trial=2 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=179691 throughput_ops=59855.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.5 steal_pct=0.00 total_us_op=27.77 proc_us_op=25.21 main_us_op=4.39 iowq_us_op=20.82 other_sys_us_op=2.56 iowq_cpu_pct=75.0 iowq_proc_pct=82.6 ctxt_per_op=11.37 ctxt_per_sec=680343
+TOTAL_avg_us=1068.29 TOTAL_p50_us=1338.03 TOTAL_p90_us=1969.59 TOTAL_p99_us=2422.56 TOTAL_p999_us=2711.86 TOTAL_p9999_us=2915.95 TOTAL_max_us=2985.33
+WRITE_avg_us=1029.03 WRITE_p50_us=1296.81 WRITE_p90_us=1921.83 WRITE_p99_us=2378.82 WRITE_p999_us=2667.17 WRITE_p9999_us=2869.97 WRITE_max_us=2952.74
+FSYNC_avg_us=39.26 FSYNC_p50_us=36.59 FSYNC_p90_us=51.64 FSYNC_p99_us=72.27 FSYNC_p999_us=678.19 FSYNC_p9999_us=698.37 FSYNC_max_us=719.49
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_keep_single ac=0 conc=64 trial=3 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=195914 throughput_ops=65262.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.9 steal_pct=0.00 total_us_op=26.29 proc_us_op=24.59 main_us_op=4.33 iowq_us_op=20.26 other_sys_us_op=1.70 iowq_cpu_pct=77.1 iowq_proc_pct=82.4 ctxt_per_op=11.24 ctxt_per_sec=733514
+TOTAL_avg_us=979.85 TOTAL_p50_us=1246.10 TOTAL_p90_us=1685.83 TOTAL_p99_us=2339.45 TOTAL_p999_us=2649.23 TOTAL_p9999_us=2830.84 TOTAL_max_us=2932.05
+WRITE_avg_us=942.65 WRITE_p50_us=1204.80 WRITE_p90_us=1643.18 WRITE_p99_us=2298.21 WRITE_p999_us=2603.76 WRITE_p9999_us=2785.32 WRITE_max_us=2838.88
+FSYNC_avg_us=37.21 FSYNC_p50_us=36.52 FSYNC_p90_us=51.40 FSYNC_p99_us=68.31 FSYNC_p999_us=659.64 FSYNC_p9999_us=686.80 FSYNC_max_us=700.30
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_keep_single ac=0 conc=64 trial=4 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=193200 throughput_ops=64356.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.4 steal_pct=0.00 total_us_op=25.62 proc_us_op=25.33 main_us_op=4.38 iowq_us_op=20.95 other_sys_us_op=0.29 iowq_cpu_pct=81.8 iowq_proc_pct=82.7 ctxt_per_op=11.43 ctxt_per_sec=735327
+TOTAL_avg_us=993.57 TOTAL_p50_us=1312.19 TOTAL_p90_us=1708.80 TOTAL_p99_us=2057.44 TOTAL_p999_us=2394.99 TOTAL_p9999_us=2579.10 TOTAL_max_us=2770.57
+WRITE_avg_us=957.68 WRITE_p50_us=1271.62 WRITE_p90_us=1669.06 WRITE_p99_us=2018.95 WRITE_p999_us=2355.12 WRITE_p9999_us=2543.63 WRITE_max_us=2734.48
+FSYNC_avg_us=35.89 FSYNC_p50_us=36.41 FSYNC_p90_us=50.71 FSYNC_p99_us=66.14 FSYNC_p999_us=97.41 FSYNC_p9999_us=123.53 FSYNC_max_us=192.61
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_keep_single ac=0 conc=64 trial=5 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=177529 throughput_ops=59138.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.5 steal_pct=0.00 total_us_op=27.94 proc_us_op=25.53 main_us_op=4.55 iowq_us_op=20.99 other_sys_us_op=2.41 iowq_cpu_pct=75.1 iowq_proc_pct=82.2 ctxt_per_op=11.39 ctxt_per_sec=673689
+TOTAL_avg_us=1081.33 TOTAL_p50_us=1352.31 TOTAL_p90_us=2015.37 TOTAL_p99_us=2475.53 TOTAL_p999_us=2808.70 TOTAL_p9999_us=3086.47 TOTAL_max_us=3235.31
+WRITE_avg_us=1041.73 WRITE_p50_us=1310.74 WRITE_p90_us=1969.02 WRITE_p99_us=2431.20 WRITE_p999_us=2765.43 WRITE_p9999_us=3054.50 WRITE_max_us=3183.30
+FSYNC_avg_us=39.60 FSYNC_p50_us=36.48 FSYNC_p90_us=51.67 FSYNC_p99_us=78.67 FSYNC_p999_us=673.35 FSYNC_p9999_us=707.32 FSYNC_max_us=1290.18
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_keep_single ac=15 conc=64 trial=1 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=23 elapsed_s=3.000 commits=551301 throughput_ops=183745.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.3 steal_pct=0.00 total_us_op=9.80 proc_us_op=2.99 main_us_op=2.93 iowq_us_op=0.06 other_sys_us_op=6.81 iowq_cpu_pct=0.6 iowq_proc_pct=2.1 ctxt_per_op=2.19 ctxt_per_sec=402271
+TOTAL_avg_us=348.04 TOTAL_p50_us=161.91 TOTAL_p90_us=940.09 TOTAL_p99_us=2459.31 TOTAL_p999_us=4080.37 TOTAL_p9999_us=33153.81 TOTAL_max_us=35469.66
+WRITE_avg_us=275.62 WRITE_p50_us=108.82 WRITE_p90_us=831.56 WRITE_p99_us=2331.65 WRITE_p999_us=3634.41 WRITE_p9999_us=4667.50 WRITE_max_us=9217.80
+FSYNC_avg_us=72.42 FSYNC_p50_us=49.12 FSYNC_p90_us=67.79 FSYNC_p99_us=592.04 FSYNC_p999_us=2142.92 FSYNC_p9999_us=32546.26 FSYNC_max_us=33776.10
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=324 fc_coalesced=721355 fc_epochs=98139 fallbacks=1879 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_keep_single ac=15 conc=64 trial=2 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=55 elapsed_s=3.002 commits=523061 throughput_ops=174257.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.5 steal_pct=0.00 total_us_op=9.56 proc_us_op=2.99 main_us_op=2.91 iowq_us_op=0.08 other_sys_us_op=6.57 iowq_cpu_pct=0.9 iowq_proc_pct=2.7 ctxt_per_op=2.17 ctxt_per_sec=377917
+TOTAL_avg_us=366.85 TOTAL_p50_us=171.92 TOTAL_p90_us=983.99 TOTAL_p99_us=2586.33 TOTAL_p999_us=4126.17 TOTAL_p9999_us=32357.43 TOTAL_max_us=34658.31
+WRITE_avg_us=286.98 WRITE_p50_us=118.10 WRITE_p90_us=842.02 WRITE_p99_us=2390.40 WRITE_p999_us=3822.94 WRITE_p9999_us=4761.39 WRITE_max_us=6552.70
+FSYNC_avg_us=79.87 FSYNC_p50_us=49.17 FSYNC_p90_us=68.81 FSYNC_p99_us=838.22 FSYNC_p999_us=2310.37 FSYNC_p9999_us=31834.78 FSYNC_max_us=33437.48
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=467 fc_coalesced=724136 fc_epochs=109432 fallbacks=2850 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_keep_single ac=15 conc=64 trial=3 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=29 elapsed_s=3.001 commits=610450 throughput_ops=203412.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=12.1 steal_pct=0.00 total_us_op=9.40 proc_us_op=3.03 main_us_op=2.96 iowq_us_op=0.07 other_sys_us_op=6.38 iowq_cpu_pct=0.8 iowq_proc_pct=2.3 ctxt_per_op=2.10 ctxt_per_sec=427942
+TOTAL_avg_us=314.27 TOTAL_p50_us=160.16 TOTAL_p90_us=762.95 TOTAL_p99_us=2208.03 TOTAL_p999_us=3048.69 TOTAL_p9999_us=33563.83 TOTAL_max_us=38724.04
+WRITE_avg_us=249.86 WRITE_p50_us=105.29 WRITE_p90_us=704.88 WRITE_p99_us=2133.51 WRITE_p999_us=2850.68 WRITE_p9999_us=3502.25 WRITE_max_us=4851.49
+FSYNC_avg_us=64.40 FSYNC_p50_us=50.03 FSYNC_p90_us=69.33 FSYNC_p99_us=103.91 FSYNC_p999_us=221.29 FSYNC_p9999_us=33215.50 FSYNC_max_us=38552.06
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=237 fc_coalesced=769685 fc_epochs=101030 fallbacks=2348 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_keep_single ac=15 conc=64 trial=4 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=25 elapsed_s=3.001 commits=489911 throughput_ops=163243.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.1 steal_pct=0.00 total_us_op=9.80 proc_us_op=3.02 main_us_op=2.95 iowq_us_op=0.07 other_sys_us_op=6.78 iowq_cpu_pct=0.7 iowq_proc_pct=2.2 ctxt_per_op=2.24 ctxt_per_sec=365292
+TOTAL_avg_us=391.58 TOTAL_p50_us=184.94 TOTAL_p90_us=1021.75 TOTAL_p99_us=2849.57 TOTAL_p999_us=4541.20 TOTAL_p9999_us=8810.80 TOTAL_max_us=19408.56
+WRITE_avg_us=311.71 WRITE_p50_us=127.83 WRITE_p90_us=874.36 WRITE_p99_us=2661.98 WRITE_p999_us=4277.45 WRITE_p9999_us=5179.12 WRITE_max_us=6269.17
+FSYNC_avg_us=79.87 FSYNC_p50_us=49.87 FSYNC_p90_us=70.97 FSYNC_p99_us=754.03 FSYNC_p999_us=2544.15 FSYNC_p9999_us=8287.51 FSYNC_max_us=18979.73
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=548 fc_coalesced=672878 fc_epochs=102185 fallbacks=2150 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_keep_single ac=15 conc=64 trial=5 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=40 elapsed_s=3.000 commits=576379 throughput_ops=192121.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.9 steal_pct=0.00 total_us_op=9.82 proc_us_op=3.02 main_us_op=2.94 iowq_us_op=0.08 other_sys_us_op=6.80 iowq_cpu_pct=0.8 iowq_proc_pct=2.5 ctxt_per_op=2.24 ctxt_per_sec=429789
+TOTAL_avg_us=332.89 TOTAL_p50_us=159.91 TOTAL_p90_us=869.41 TOTAL_p99_us=2367.24 TOTAL_p999_us=3469.27 TOTAL_p9999_us=33880.89 TOTAL_max_us=37236.58
+WRITE_avg_us=264.34 WRITE_p50_us=104.00 WRITE_p90_us=794.11 WRITE_p99_us=2255.65 WRITE_p999_us=3031.51 WRITE_p9999_us=3872.84 WRITE_max_us=6811.54
+FSYNC_avg_us=68.55 FSYNC_p50_us=49.74 FSYNC_p90_us=68.41 FSYNC_p99_us=119.56 FSYNC_p999_us=1764.35 FSYNC_p9999_us=33451.65 FSYNC_max_us=34763.79
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=285 fc_coalesced=772089 fc_epochs=117067 fallbacks=2815 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_unwrit_single ac=0 conc=64 trial=1 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=614328 throughput_ops=204654.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.3 steal_pct=0.00 total_us_op=2.68 proc_us_op=2.68 main_us_op=1.88 iowq_us_op=0.80 other_sys_us_op=0.00 iowq_cpu_pct=29.8 iowq_proc_pct=29.8 ctxt_per_op=0.29 ctxt_per_sec=59322
+TOTAL_avg_us=312.20 TOTAL_p50_us=119.07 TOTAL_p90_us=169.11 TOTAL_p99_us=5775.05 TOTAL_p999_us=5836.44 TOTAL_p9999_us=5870.57 TOTAL_max_us=5971.82
+WRITE_avg_us=276.38 WRITE_p50_us=82.55 WRITE_p90_us=132.44 WRITE_p99_us=5754.95 WRITE_p999_us=5816.92 WRITE_p9999_us=5848.04 WRITE_max_us=5962.55
+FSYNC_avg_us=35.81 FSYNC_p50_us=37.97 FSYNC_p90_us=50.46 FSYNC_p99_us=71.66 FSYNC_p999_us=100.91 FSYNC_p9999_us=127.80 FSYNC_max_us=147.81
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_unwrit_single ac=0 conc=64 trial=2 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.001 commits=614374 throughput_ops=204719.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.6 steal_pct=0.00 total_us_op=2.75 proc_us_op=2.64 main_us_op=1.84 iowq_us_op=0.80 other_sys_us_op=0.11 iowq_cpu_pct=29.1 iowq_proc_pct=30.3 ctxt_per_op=0.29 ctxt_per_sec=59077
+TOTAL_avg_us=312.20 TOTAL_p50_us=117.46 TOTAL_p90_us=164.48 TOTAL_p99_us=5788.08 TOTAL_p999_us=5832.72 TOTAL_p9999_us=5859.57 TOTAL_max_us=5879.04
+WRITE_avg_us=278.58 WRITE_p50_us=85.55 WRITE_p90_us=141.70 WRITE_p99_us=5768.33 WRITE_p999_us=5817.49 WRITE_p9999_us=5847.13 WRITE_max_us=5867.79
+FSYNC_avg_us=33.61 FSYNC_p50_us=36.53 FSYNC_p90_us=47.41 FSYNC_p99_us=58.81 FSYNC_p999_us=69.27 FSYNC_p9999_us=94.57 FSYNC_max_us=173.71
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_unwrit_single ac=0 conc=64 trial=3 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.000 commits=614399 throughput_ops=204792.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.1 steal_pct=0.00 total_us_op=2.62 proc_us_op=2.62 main_us_op=1.86 iowq_us_op=0.76 other_sys_us_op=0.00 iowq_cpu_pct=29.0 iowq_proc_pct=29.0 ctxt_per_op=0.29 ctxt_per_sec=59866
+TOTAL_avg_us=312.14 TOTAL_p50_us=118.54 TOTAL_p90_us=159.91 TOTAL_p99_us=5747.22 TOTAL_p999_us=5805.27 TOTAL_p9999_us=5834.58 TOTAL_max_us=5889.89
+WRITE_avg_us=278.90 WRITE_p50_us=87.89 WRITE_p90_us=135.90 WRITE_p99_us=5726.83 WRITE_p999_us=5785.37 WRITE_p9999_us=5815.83 WRITE_max_us=5879.19
+FSYNC_avg_us=33.23 FSYNC_p50_us=36.77 FSYNC_p90_us=46.90 FSYNC_p99_us=55.70 FSYNC_p999_us=64.64 FSYNC_p9999_us=83.71 FSYNC_max_us=184.50
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_unwrit_single ac=0 conc=64 trial=4 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.001 commits=614349 throughput_ops=204717.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.1 steal_pct=0.00 total_us_op=2.66 proc_us_op=2.66 main_us_op=1.90 iowq_us_op=0.76 other_sys_us_op=0.00 iowq_cpu_pct=28.6 iowq_proc_pct=28.6 ctxt_per_op=0.26 ctxt_per_sec=54197
+TOTAL_avg_us=312.09 TOTAL_p50_us=121.51 TOTAL_p90_us=153.85 TOTAL_p99_us=5831.01 TOTAL_p999_us=5898.15 TOTAL_p9999_us=5938.57 TOTAL_max_us=6019.23
+WRITE_avg_us=278.67 WRITE_p50_us=85.89 WRITE_p90_us=124.10 WRITE_p99_us=5813.20 WRITE_p999_us=5881.51 WRITE_p9999_us=5926.62 WRITE_max_us=6011.61
+FSYNC_avg_us=33.40 FSYNC_p50_us=36.66 FSYNC_p90_us=51.14 FSYNC_p99_us=61.77 FSYNC_p999_us=72.47 FSYNC_p9999_us=88.68 FSYNC_max_us=156.46
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_unwrit_single ac=0 conc=64 trial=5 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=59 elapsed_s=3.000 commits=759351 throughput_ops=253113.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.5 steal_pct=0.00 total_us_op=2.64 proc_us_op=2.64 main_us_op=1.88 iowq_us_op=0.76 other_sys_us_op=0.00 iowq_cpu_pct=28.7 iowq_proc_pct=28.7 ctxt_per_op=0.27 ctxt_per_sec=67982
+TOTAL_avg_us=252.48 TOTAL_p50_us=119.49 TOTAL_p90_us=141.95 TOTAL_p99_us=5447.26 TOTAL_p999_us=5582.47 TOTAL_p9999_us=6235.95 TOTAL_max_us=6311.01
+WRITE_avg_us=216.94 WRITE_p50_us=84.95 WRITE_p90_us=108.63 WRITE_p99_us=5422.06 WRITE_p999_us=5558.97 WRITE_p9999_us=6213.23 WRITE_max_us=6299.79
+FSYNC_avg_us=35.54 FSYNC_p50_us=37.99 FSYNC_p90_us=49.05 FSYNC_p99_us=59.37 FSYNC_p999_us=67.81 FSYNC_p9999_us=81.84 FSYNC_max_us=227.36
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_unwrit_single ac=15 conc=64 trial=1 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=16 elapsed_s=3.002 commits=691745 throughput_ops=230440.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.1 steal_pct=0.00 total_us_op=1.55 proc_us_op=1.55 main_us_op=1.54 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.6 iowq_proc_pct=0.6 ctxt_per_op=0.02 ctxt_per_sec=4923
+TOTAL_avg_us=277.07 TOTAL_p50_us=92.66 TOTAL_p90_us=121.30 TOTAL_p99_us=6319.73 TOTAL_p999_us=6440.79 TOTAL_p9999_us=6815.96 TOTAL_max_us=7018.88
+WRITE_avg_us=269.41 WRITE_p50_us=88.69 WRITE_p90_us=114.24 WRITE_p99_us=6315.24 WRITE_p999_us=6433.92 WRITE_p9999_us=6812.60 WRITE_max_us=7012.31
+FSYNC_avg_us=7.66 FSYNC_p50_us=0.00 FSYNC_p90_us=29.53 FSYNC_p99_us=34.42 FSYNC_p999_us=43.80 FSYNC_p9999_us=55.70 FSYNC_max_us=123.74
+AC_STATS fast_done=887669 async_flush=0 flush_coalesced=0 fc_leader=68 fc_coalesced=42483 fc_epochs=2044 fallbacks=38 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_unwrit_single ac=15 conc=64 trial=2 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=62 elapsed_s=3.002 commits=722456 throughput_ops=240675.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.2 steal_pct=0.00 total_us_op=1.62 proc_us_op=1.62 main_us_op=1.61 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.6 iowq_proc_pct=0.6 ctxt_per_op=0.02 ctxt_per_sec=4589
+TOTAL_avg_us=265.27 TOTAL_p50_us=101.90 TOTAL_p90_us=126.81 TOTAL_p99_us=6130.25 TOTAL_p999_us=6228.40 TOTAL_p9999_us=6274.77 TOTAL_max_us=6298.67
+WRITE_avg_us=257.22 WRITE_p50_us=92.06 WRITE_p90_us=124.22 WRITE_p99_us=6125.93 WRITE_p999_us=6225.73 WRITE_p9999_us=6274.48 WRITE_max_us=6295.59
+FSYNC_avg_us=8.05 FSYNC_p50_us=0.00 FSYNC_p90_us=26.58 FSYNC_p99_us=35.91 FSYNC_p999_us=48.20 FSYNC_p9999_us=61.61 FSYNC_max_us=79.89
+AC_STATS fast_done=811164 async_flush=0 flush_coalesced=0 fc_leader=385 fc_coalesced=32763 fc_epochs=1877 fallbacks=17081 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_unwrit_single ac=15 conc=64 trial=3 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.000 commits=758780 throughput_ops=252895.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.1 steal_pct=0.00 total_us_op=1.51 proc_us_op=1.51 main_us_op=1.51 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.5 iowq_proc_pct=0.5 ctxt_per_op=0.02 ctxt_per_sec=4316
+TOTAL_avg_us=252.59 TOTAL_p50_us=97.77 TOTAL_p90_us=111.75 TOTAL_p99_us=6266.20 TOTAL_p999_us=6338.96 TOTAL_p9999_us=6696.11 TOTAL_max_us=6913.30
+WRITE_avg_us=242.84 WRITE_p50_us=83.23 WRITE_p90_us=105.95 WRITE_p99_us=6259.83 WRITE_p999_us=6329.26 WRITE_p9999_us=6678.65 WRITE_max_us=6907.63
+FSYNC_avg_us=9.75 FSYNC_p50_us=0.00 FSYNC_p90_us=27.36 FSYNC_p99_us=33.12 FSYNC_p999_us=39.03 FSYNC_p9999_us=48.89 FSYNC_max_us=149.39
+AC_STATS fast_done=964730 async_flush=0 flush_coalesced=0 fc_leader=2 fc_coalesced=43348 fc_epochs=2045 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_unwrit_single ac=15 conc=64 trial=4 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=39 elapsed_s=3.002 commits=741757 throughput_ops=247125.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.2 steal_pct=0.00 total_us_op=1.61 proc_us_op=1.61 main_us_op=1.60 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.6 iowq_proc_pct=0.6 ctxt_per_op=0.02 ctxt_per_sec=4342
+TOTAL_avg_us=258.36 TOTAL_p50_us=101.58 TOTAL_p90_us=125.19 TOTAL_p99_us=6122.21 TOTAL_p999_us=6168.49 TOTAL_p9999_us=6192.12 TOTAL_max_us=6218.08
+WRITE_avg_us=249.94 WRITE_p50_us=91.49 WRITE_p90_us=122.62 WRITE_p99_us=6118.51 WRITE_p999_us=6164.43 WRITE_p9999_us=6188.39 WRITE_max_us=6209.79
+FSYNC_avg_us=8.42 FSYNC_p50_us=0.00 FSYNC_p90_us=27.37 FSYNC_p99_us=36.35 FSYNC_p999_us=45.91 FSYNC_p9999_us=60.74 FSYNC_max_us=110.30
+AC_STATS fast_done=901773 async_flush=0 flush_coalesced=0 fc_leader=228 fc_coalesced=40354 fc_epochs=2357 fallbacks=6373 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=falloc_unwrit_single ac=15 conc=64 trial=5 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=58 elapsed_s=3.010 commits=743028 throughput_ops=246866.0 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.3 steal_pct=0.00 total_us_op=1.61 proc_us_op=1.61 main_us_op=1.60 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.5 iowq_proc_pct=0.5 ctxt_per_op=0.02 ctxt_per_sec=4455
+TOTAL_avg_us=257.92 TOTAL_p50_us=101.94 TOTAL_p90_us=124.09 TOTAL_p99_us=6127.51 TOTAL_p999_us=6185.22 TOTAL_p9999_us=6213.31 TOTAL_max_us=6260.12
+WRITE_avg_us=247.83 WRITE_p50_us=91.69 WRITE_p90_us=119.84 WRITE_p99_us=6123.51 WRITE_p999_us=6174.63 WRITE_p9999_us=6205.93 WRITE_max_us=6255.18
+FSYNC_avg_us=10.08 FSYNC_p50_us=8.16 FSYNC_p90_us=28.97 FSYNC_p99_us=40.37 FSYNC_p999_us=49.07 FSYNC_p9999_us=66.54 FSYNC_max_us=131.28
+AC_STATS fast_done=829681 async_flush=0 flush_coalesced=0 fc_leader=496 fc_coalesced=44276 fc_epochs=2635 fallbacks=10626 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_single ac=0 conc=64 trial=1 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=7 elapsed_s=3.010 commits=742313 throughput_ops=246618.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.7 steal_pct=0.00 total_us_op=2.61 proc_us_op=2.61 main_us_op=1.81 iowq_us_op=0.80 other_sys_us_op=0.00 iowq_cpu_pct=30.8 iowq_proc_pct=30.8 ctxt_per_op=0.26 ctxt_per_sec=64935
+TOTAL_avg_us=258.32 TOTAL_p50_us=113.80 TOTAL_p90_us=137.34 TOTAL_p99_us=5522.53 TOTAL_p999_us=5791.03 TOTAL_p9999_us=6055.10 TOTAL_max_us=6193.04
+WRITE_avg_us=224.71 WRITE_p50_us=79.64 WRITE_p90_us=106.85 WRITE_p99_us=5501.60 WRITE_p999_us=5770.35 WRITE_p9999_us=6034.42 WRITE_max_us=6169.05
+FSYNC_avg_us=33.60 FSYNC_p50_us=36.76 FSYNC_p90_us=47.19 FSYNC_p99_us=58.89 FSYNC_p999_us=70.29 FSYNC_p9999_us=176.86 FSYNC_max_us=318.59
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_single ac=0 conc=64 trial=2 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=7 elapsed_s=3.000 commits=767322 throughput_ops=255757.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.3 steal_pct=0.00 total_us_op=2.51 proc_us_op=2.51 main_us_op=1.81 iowq_us_op=0.70 other_sys_us_op=0.00 iowq_cpu_pct=27.9 iowq_proc_pct=27.9 ctxt_per_op=0.24 ctxt_per_sec=61895
+TOTAL_avg_us=249.87 TOTAL_p50_us=113.56 TOTAL_p90_us=138.31 TOTAL_p99_us=5526.55 TOTAL_p999_us=5629.71 TOTAL_p9999_us=5687.07 TOTAL_max_us=5734.93
+WRITE_avg_us=217.03 WRITE_p50_us=81.13 WRITE_p90_us=108.10 WRITE_p99_us=5504.90 WRITE_p999_us=5607.14 WRITE_p9999_us=5669.42 WRITE_max_us=5709.39
+FSYNC_avg_us=32.84 FSYNC_p50_us=36.27 FSYNC_p90_us=45.73 FSYNC_p99_us=58.30 FSYNC_p999_us=75.07 FSYNC_p9999_us=106.81 FSYNC_max_us=148.33
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_single ac=0 conc=64 trial=3 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=7 elapsed_s=3.002 commits=744090 throughput_ops=247878.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.0 steal_pct=0.00 total_us_op=2.70 proc_us_op=2.70 main_us_op=1.87 iowq_us_op=0.83 other_sys_us_op=0.00 iowq_cpu_pct=30.6 iowq_proc_pct=30.6 ctxt_per_op=0.27 ctxt_per_sec=66760
+TOTAL_avg_us=257.70 TOTAL_p50_us=117.11 TOTAL_p90_us=141.91 TOTAL_p99_us=5393.32 TOTAL_p999_us=5793.26 TOTAL_p9999_us=5862.15 TOTAL_max_us=6260.73
+WRITE_avg_us=221.13 WRITE_p50_us=79.00 WRITE_p90_us=107.72 WRITE_p99_us=5370.06 WRITE_p999_us=5772.12 WRITE_p9999_us=5844.81 WRITE_max_us=6244.03
+FSYNC_avg_us=36.56 FSYNC_p50_us=39.18 FSYNC_p90_us=49.56 FSYNC_p99_us=62.93 FSYNC_p999_us=78.94 FSYNC_p9999_us=108.49 FSYNC_max_us=164.87
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_single ac=0 conc=64 trial=4 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=8 elapsed_s=3.000 commits=735925 throughput_ops=245282.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.9 steal_pct=0.00 total_us_op=2.76 proc_us_op=2.76 main_us_op=1.87 iowq_us_op=0.89 other_sys_us_op=0.00 iowq_cpu_pct=32.4 iowq_proc_pct=32.4 ctxt_per_op=0.27 ctxt_per_sec=65991
+TOTAL_avg_us=260.56 TOTAL_p50_us=117.83 TOTAL_p90_us=140.27 TOTAL_p99_us=5383.09 TOTAL_p999_us=5796.25 TOTAL_p9999_us=5838.60 TOTAL_max_us=5909.06
+WRITE_avg_us=225.59 WRITE_p50_us=81.80 WRITE_p90_us=108.55 WRITE_p99_us=5357.70 WRITE_p999_us=5771.51 WRITE_p9999_us=5819.57 WRITE_max_us=5902.10
+FSYNC_avg_us=34.96 FSYNC_p50_us=38.15 FSYNC_p90_us=49.83 FSYNC_p99_us=62.33 FSYNC_p999_us=74.92 FSYNC_p9999_us=94.69 FSYNC_max_us=188.38
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_single ac=0 conc=64 trial=5 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=8 elapsed_s=3.001 commits=636030 throughput_ops=211910.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.3 steal_pct=0.00 total_us_op=2.61 proc_us_op=2.61 main_us_op=1.82 iowq_us_op=0.79 other_sys_us_op=0.00 iowq_cpu_pct=30.2 iowq_proc_pct=30.2 ctxt_per_op=0.28 ctxt_per_sec=59669
+TOTAL_avg_us=301.55 TOTAL_p50_us=114.47 TOTAL_p90_us=140.85 TOTAL_p99_us=5871.44 TOTAL_p999_us=5910.60 TOTAL_p9999_us=5960.26 TOTAL_max_us=6366.81
+WRITE_avg_us=267.49 WRITE_p50_us=78.84 WRITE_p90_us=110.33 WRITE_p99_us=5851.81 WRITE_p999_us=5891.56 WRITE_p9999_us=5949.14 WRITE_max_us=6355.63
+FSYNC_avg_us=34.05 FSYNC_p50_us=37.34 FSYNC_p90_us=46.99 FSYNC_p99_us=57.97 FSYNC_p999_us=68.69 FSYNC_p9999_us=141.60 FSYNC_max_us=188.08
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_single ac=15 conc=64 trial=1 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.000 commits=614389 throughput_ops=204794.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=1.6 steal_pct=0.00 total_us_op=1.52 proc_us_op=1.52 main_us_op=1.51 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.5 iowq_proc_pct=0.5 ctxt_per_op=0.03 ctxt_per_sec=5955
+TOTAL_avg_us=311.40 TOTAL_p50_us=96.67 TOTAL_p90_us=143.30 TOTAL_p99_us=6358.27 TOTAL_p999_us=6415.66 TOTAL_p9999_us=6462.32 TOTAL_max_us=6727.45
+WRITE_avg_us=302.08 WRITE_p50_us=90.70 WRITE_p90_us=136.40 WRITE_p99_us=6351.36 WRITE_p999_us=6408.94 WRITE_p9999_us=6461.09 WRITE_max_us=6726.83
+FSYNC_avg_us=9.32 FSYNC_p50_us=0.00 FSYNC_p90_us=25.21 FSYNC_p99_us=33.76 FSYNC_p999_us=44.99 FSYNC_p9999_us=81.86 FSYNC_max_us=300.69
+AC_STATS fast_done=821814 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_single ac=15 conc=64 trial=2 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.002 commits=761338 throughput_ops=253633.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=1.9 steal_pct=0.00 total_us_op=1.51 proc_us_op=1.51 main_us_op=1.50 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.5 iowq_proc_pct=0.5 ctxt_per_op=0.02 ctxt_per_sec=4343
+TOTAL_avg_us=251.19 TOTAL_p50_us=96.14 TOTAL_p90_us=111.49 TOTAL_p99_us=6256.70 TOTAL_p999_us=6295.89 TOTAL_p9999_us=6332.81 TOTAL_max_us=6427.39
+WRITE_avg_us=241.49 WRITE_p50_us=88.20 WRITE_p90_us=105.09 WRITE_p99_us=6249.31 WRITE_p999_us=6290.77 WRITE_p9999_us=6331.38 WRITE_max_us=6427.37
+FSYNC_avg_us=9.70 FSYNC_p50_us=0.00 FSYNC_p90_us=25.67 FSYNC_p99_us=32.66 FSYNC_p999_us=39.85 FSYNC_p9999_us=51.14 FSYNC_max_us=312.06
+AC_STATS fast_done=1017909 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_single ac=15 conc=64 trial=3 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.001 commits=749067 throughput_ops=249585.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.5 steal_pct=0.00 total_us_op=1.59 proc_us_op=1.53 main_us_op=1.52 iowq_us_op=0.01 other_sys_us_op=0.06 iowq_cpu_pct=0.5 iowq_proc_pct=0.5 ctxt_per_op=0.02 ctxt_per_sec=4384
+TOTAL_avg_us=255.35 TOTAL_p50_us=98.69 TOTAL_p90_us=113.42 TOTAL_p99_us=6224.29 TOTAL_p999_us=6376.06 TOTAL_p9999_us=6588.28 TOTAL_max_us=6819.96
+WRITE_avg_us=245.39 WRITE_p50_us=84.58 WRITE_p90_us=107.58 WRITE_p99_us=6218.55 WRITE_p999_us=6365.25 WRITE_p9999_us=6588.28 WRITE_max_us=6812.24
+FSYNC_avg_us=9.96 FSYNC_p50_us=0.00 FSYNC_p90_us=27.65 FSYNC_p99_us=33.51 FSYNC_p999_us=39.73 FSYNC_p9999_us=51.59 FSYNC_max_us=129.58
+AC_STATS fast_done=1005637 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_single ac=15 conc=64 trial=4 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.010 commits=760184 throughput_ops=252551.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.3 steal_pct=0.00 total_us_op=1.55 proc_us_op=1.55 main_us_op=1.54 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.5 iowq_proc_pct=0.5 ctxt_per_op=0.02 ctxt_per_sec=4261
+TOTAL_avg_us=252.11 TOTAL_p50_us=100.90 TOTAL_p90_us=115.24 TOTAL_p99_us=6173.46 TOTAL_p999_us=6410.17 TOTAL_p9999_us=6583.09 TOTAL_max_us=6945.04
+WRITE_avg_us=241.88 WRITE_p50_us=85.05 WRITE_p90_us=109.25 WRITE_p99_us=6167.89 WRITE_p999_us=6405.75 WRITE_p9999_us=6578.24 WRITE_max_us=6944.98
+FSYNC_avg_us=10.23 FSYNC_p50_us=0.00 FSYNC_p90_us=28.42 FSYNC_p99_us=34.92 FSYNC_p999_us=41.05 FSYNC_p9999_us=53.88 FSYNC_max_us=120.97
+AC_STATS fast_done=1016395 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_single ac=15 conc=64 trial=5 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.001 commits=764248 throughput_ops=254696.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.3 steal_pct=0.00 total_us_op=1.57 proc_us_op=1.57 main_us_op=1.56 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.5 iowq_proc_pct=0.5 ctxt_per_op=0.02 ctxt_per_sec=4184
+TOTAL_avg_us=250.77 TOTAL_p50_us=103.04 TOTAL_p90_us=116.85 TOTAL_p99_us=6120.56 TOTAL_p999_us=6169.42 TOTAL_p9999_us=6375.10 TOTAL_max_us=8284.61
+WRITE_avg_us=239.81 WRITE_p50_us=85.46 WRITE_p90_us=110.28 WRITE_p99_us=6112.47 WRITE_p999_us=6165.73 WRITE_p9999_us=6361.47 WRITE_max_us=8257.92
+FSYNC_avg_us=10.96 FSYNC_p50_us=0.00 FSYNC_p90_us=29.40 FSYNC_p99_us=35.89 FSYNC_p999_us=42.34 FSYNC_p9999_us=50.44 FSYNC_max_us=183.09
+AC_STATS fast_done=1020423 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_multi ac=0 conc=64 trial=1 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=59 elapsed_s=3.001 commits=723899 throughput_ops=241192.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.5 steal_pct=0.00 total_us_op=4.64 proc_us_op=4.64 main_us_op=1.93 iowq_us_op=2.72 other_sys_us_op=0.00 iowq_cpu_pct=58.5 iowq_proc_pct=58.5 ctxt_per_op=0.32 ctxt_per_sec=76018
+TOTAL_avg_us=264.84 TOTAL_p50_us=124.00 TOTAL_p90_us=150.41 TOTAL_p99_us=5324.62 TOTAL_p999_us=5672.33 TOTAL_p9999_us=5773.12 TOTAL_max_us=5821.83
+WRITE_avg_us=228.97 WRITE_p50_us=87.66 WRITE_p90_us=116.81 WRITE_p99_us=5307.00 WRITE_p999_us=5654.43 WRITE_p9999_us=5753.21 WRITE_max_us=5787.17
+FSYNC_avg_us=35.87 FSYNC_p50_us=38.41 FSYNC_p90_us=52.57 FSYNC_p99_us=66.01 FSYNC_p999_us=79.33 FSYNC_p9999_us=94.25 FSYNC_max_us=142.51
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_multi ac=0 conc=64 trial=2 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=59 elapsed_s=3.001 commits=648665 throughput_ops=216177.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.3 steal_pct=0.00 total_us_op=4.70 proc_us_op=4.70 main_us_op=1.96 iowq_us_op=2.74 other_sys_us_op=0.00 iowq_cpu_pct=58.3 iowq_proc_pct=58.3 ctxt_per_op=0.33 ctxt_per_sec=72391
+TOTAL_avg_us=295.60 TOTAL_p50_us=126.44 TOTAL_p90_us=156.41 TOTAL_p99_us=5574.33 TOTAL_p999_us=5713.03 TOTAL_p9999_us=6155.86 TOTAL_max_us=7099.94
+WRITE_avg_us=259.14 WRITE_p50_us=88.41 WRITE_p90_us=122.81 WRITE_p99_us=5555.99 WRITE_p999_us=5694.89 WRITE_p9999_us=6130.35 WRITE_max_us=7093.29
+FSYNC_avg_us=36.46 FSYNC_p50_us=39.09 FSYNC_p90_us=53.71 FSYNC_p99_us=67.47 FSYNC_p999_us=80.69 FSYNC_p9999_us=101.43 FSYNC_max_us=520.40
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_multi ac=0 conc=64 trial=3 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=50 elapsed_s=3.001 commits=750004 throughput_ops=249943.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.3 steal_pct=0.00 total_us_op=4.36 proc_us_op=4.36 main_us_op=1.95 iowq_us_op=2.41 other_sys_us_op=0.00 iowq_cpu_pct=55.3 iowq_proc_pct=55.3 ctxt_per_op=0.31 ctxt_per_sec=76632
+TOTAL_avg_us=255.61 TOTAL_p50_us=125.05 TOTAL_p90_us=149.67 TOTAL_p99_us=5252.88 TOTAL_p999_us=5386.29 TOTAL_p9999_us=5442.21 TOTAL_max_us=5469.79
+WRITE_avg_us=218.55 WRITE_p50_us=87.02 WRITE_p90_us=115.80 WRITE_p99_us=5231.91 WRITE_p999_us=5366.32 WRITE_p9999_us=5413.88 WRITE_max_us=5425.37
+FSYNC_avg_us=37.05 FSYNC_p50_us=39.38 FSYNC_p90_us=53.58 FSYNC_p99_us=67.03 FSYNC_p999_us=79.94 FSYNC_p9999_us=110.87 FSYNC_max_us=358.56
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_multi ac=0 conc=64 trial=4 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=57 elapsed_s=3.001 commits=656612 throughput_ops=218822.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.1 steal_pct=0.00 total_us_op=4.43 proc_us_op=4.43 main_us_op=1.96 iowq_us_op=2.47 other_sys_us_op=0.00 iowq_cpu_pct=55.8 iowq_proc_pct=55.8 ctxt_per_op=0.32 ctxt_per_sec=70860
+TOTAL_avg_us=292.02 TOTAL_p50_us=126.03 TOTAL_p90_us=155.74 TOTAL_p99_us=5565.34 TOTAL_p999_us=5690.32 TOTAL_p9999_us=5742.14 TOTAL_max_us=5796.75
+WRITE_avg_us=255.89 WRITE_p50_us=88.53 WRITE_p90_us=122.56 WRITE_p99_us=5547.28 WRITE_p999_us=5671.90 WRITE_p9999_us=5726.83 WRITE_max_us=5785.44
+FSYNC_avg_us=36.13 FSYNC_p50_us=38.85 FSYNC_p90_us=53.26 FSYNC_p99_us=66.41 FSYNC_p999_us=80.79 FSYNC_p9999_us=120.62 FSYNC_max_us=162.18
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_multi ac=0 conc=64 trial=5 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=55 elapsed_s=3.002 commits=641200 throughput_ops=213608.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.7 steal_pct=0.00 total_us_op=4.50 proc_us_op=4.50 main_us_op=1.94 iowq_us_op=2.56 other_sys_us_op=0.00 iowq_cpu_pct=57.0 iowq_proc_pct=57.0 ctxt_per_op=0.33 ctxt_per_sec=69930
+TOTAL_avg_us=299.06 TOTAL_p50_us=125.58 TOTAL_p90_us=160.97 TOTAL_p99_us=5562.63 TOTAL_p999_us=5663.74 TOTAL_p9999_us=5744.72 TOTAL_max_us=5779.46
+WRITE_avg_us=263.72 WRITE_p50_us=89.01 WRITE_p90_us=129.77 WRITE_p99_us=5545.16 WRITE_p999_us=5646.83 WRITE_p9999_us=5730.10 WRITE_max_us=5765.79
+FSYNC_avg_us=35.33 FSYNC_p50_us=37.97 FSYNC_p90_us=52.57 FSYNC_p99_us=65.81 FSYNC_p999_us=78.90 FSYNC_p9999_us=96.65 FSYNC_max_us=113.80
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_multi ac=15 conc=64 trial=1 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.000 commits=614381 throughput_ops=204788.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.4 steal_pct=0.00 total_us_op=1.89 proc_us_op=1.75 main_us_op=1.74 iowq_us_op=0.01 other_sys_us_op=0.14 iowq_cpu_pct=0.4 iowq_proc_pct=0.5 ctxt_per_op=0.03 ctxt_per_sec=5772
+TOTAL_avg_us=312.04 TOTAL_p50_us=109.92 TOTAL_p90_us=162.60 TOTAL_p99_us=5977.63 TOTAL_p999_us=6023.73 TOTAL_p9999_us=6050.61 TOTAL_max_us=6094.79
+WRITE_avg_us=302.02 WRITE_p50_us=97.67 WRITE_p90_us=157.52 WRITE_p99_us=5971.04 WRITE_p999_us=6014.96 WRITE_p9999_us=6046.28 WRITE_max_us=6093.56
+FSYNC_avg_us=10.02 FSYNC_p50_us=0.00 FSYNC_p90_us=30.45 FSYNC_p99_us=41.86 FSYNC_p999_us=52.77 FSYNC_p9999_us=59.47 FSYNC_max_us=111.56
+AC_STATS fast_done=803466 async_flush=0 flush_coalesced=0 fc_leader=66 fc_coalesced=18039 fc_epochs=875 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_multi ac=15 conc=64 trial=2 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.010 commits=750276 throughput_ops=249267.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.2 steal_pct=0.00 total_us_op=1.70 proc_us_op=1.70 main_us_op=1.69 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4192
+TOTAL_avg_us=255.40 TOTAL_p50_us=106.69 TOTAL_p90_us=136.06 TOTAL_p99_us=5864.10 TOTAL_p999_us=6117.68 TOTAL_p9999_us=6161.72 TOTAL_max_us=6198.73
+WRITE_avg_us=246.00 WRITE_p50_us=95.29 WRITE_p90_us=129.31 WRITE_p99_us=5855.41 WRITE_p999_us=6108.52 WRITE_p9999_us=6142.78 WRITE_max_us=6179.78
+FSYNC_avg_us=9.39 FSYNC_p50_us=0.00 FSYNC_p90_us=28.17 FSYNC_p99_us=41.31 FSYNC_p999_us=51.47 FSYNC_p9999_us=60.55 FSYNC_max_us=92.19
+AC_STATS fast_done=981873 async_flush=0 flush_coalesced=0 fc_leader=88 fc_coalesced=17883 fc_epochs=866 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_multi ac=15 conc=64 trial=3 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.010 commits=697282 throughput_ops=231658.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.0 steal_pct=0.00 total_us_op=1.70 proc_us_op=1.70 main_us_op=1.69 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4663
+TOTAL_avg_us=274.88 TOTAL_p50_us=106.93 TOTAL_p90_us=137.27 TOTAL_p99_us=6052.17 TOTAL_p999_us=6154.26 TOTAL_p9999_us=6190.49 TOTAL_max_us=6225.64
+WRITE_avg_us=265.07 WRITE_p50_us=94.20 WRITE_p90_us=130.32 WRITE_p99_us=6040.27 WRITE_p999_us=6147.18 WRITE_p9999_us=6186.80 WRITE_max_us=6219.74
+FSYNC_avg_us=9.81 FSYNC_p50_us=0.00 FSYNC_p90_us=30.07 FSYNC_p99_us=41.24 FSYNC_p999_us=51.64 FSYNC_p9999_us=57.30 FSYNC_max_us=73.84
+AC_STATS fast_done=928842 async_flush=0 flush_coalesced=0 fc_leader=98 fc_coalesced=18129 fc_epochs=873 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_multi ac=15 conc=64 trial=4 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.000 commits=742926 throughput_ops=247639.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.7 steal_pct=0.00 total_us_op=1.71 proc_us_op=1.71 main_us_op=1.70 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4218
+TOTAL_avg_us=257.92 TOTAL_p50_us=106.23 TOTAL_p90_us=136.17 TOTAL_p99_us=5874.45 TOTAL_p999_us=6168.75 TOTAL_p9999_us=6296.53 TOTAL_max_us=6366.04
+WRITE_avg_us=248.48 WRITE_p50_us=95.17 WRITE_p90_us=130.08 WRITE_p99_us=5864.13 WRITE_p999_us=6156.71 WRITE_p9999_us=6282.89 WRITE_max_us=6354.08
+FSYNC_avg_us=9.45 FSYNC_p50_us=0.00 FSYNC_p90_us=28.30 FSYNC_p99_us=41.28 FSYNC_p999_us=53.26 FSYNC_p9999_us=66.36 FSYNC_max_us=117.75
+AC_STATS fast_done=974418 async_flush=0 flush_coalesced=0 fc_leader=116 fc_coalesced=18082 fc_epochs=860 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=overwrite_multi ac=15 conc=64 trial=5 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.010 commits=750275 throughput_ops=249259.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.5 steal_pct=0.00 total_us_op=1.74 proc_us_op=1.74 main_us_op=1.74 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4170
+TOTAL_avg_us=255.39 TOTAL_p50_us=108.86 TOTAL_p90_us=139.80 TOTAL_p99_us=5796.84 TOTAL_p999_us=5853.21 TOTAL_p9999_us=5885.06 TOTAL_max_us=5913.09
+WRITE_avg_us=245.09 WRITE_p50_us=96.77 WRITE_p90_us=132.22 WRITE_p99_us=5786.59 WRITE_p999_us=5839.17 WRITE_p9999_us=5872.42 WRITE_max_us=5895.49
+FSYNC_avg_us=10.30 FSYNC_p50_us=2.92 FSYNC_p90_us=30.17 FSYNC_p99_us=42.35 FSYNC_p999_us=54.30 FSYNC_p9999_us=61.80 FSYNC_max_us=101.68
+AC_STATS fast_done=981705 async_flush=0 flush_coalesced=0 fc_leader=93 fc_coalesced=18279 fc_epochs=875 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_single ac=0 conc=64 trial=1 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.001 commits=90794 throughput_ops=30252.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.4 steal_pct=0.00 total_us_op=28.20 proc_us_op=19.03 main_us_op=2.10 iowq_us_op=16.93 other_sys_us_op=9.16 iowq_cpu_pct=60.0 iowq_proc_pct=89.0 ctxt_per_op=9.17 ctxt_per_sec=277331
+TOTAL_avg_us=2112.90 TOTAL_p50_us=81.31 TOTAL_p90_us=4479.33 TOTAL_p99_us=4629.99 TOTAL_p999_us=5354.45 TOTAL_p9999_us=5536.55 TOTAL_max_us=5558.28
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_single ac=0 conc=64 trial=2 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.001 commits=99473 throughput_ops=33149.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.5 steal_pct=0.00 total_us_op=26.24 proc_us_op=18.44 main_us_op=2.11 iowq_us_op=16.33 other_sys_us_op=7.80 iowq_cpu_pct=62.2 iowq_proc_pct=88.6 ctxt_per_op=9.13 ctxt_per_sec=302567
+TOTAL_avg_us=1928.99 TOTAL_p50_us=72.28 TOTAL_p90_us=3896.46 TOTAL_p99_us=4035.11 TOTAL_p999_us=4439.93 TOTAL_p9999_us=4871.41 TOTAL_max_us=4878.84
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_single ac=0 conc=64 trial=3 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.001 commits=99203 throughput_ops=33059.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=6.0 steal_pct=0.00 total_us_op=28.53 proc_us_op=18.64 main_us_op=2.12 iowq_us_op=16.53 other_sys_us_op=9.88 iowq_cpu_pct=57.9 iowq_proc_pct=88.7 ctxt_per_op=9.14 ctxt_per_sec=302065
+TOTAL_avg_us=1934.18 TOTAL_p50_us=73.67 TOTAL_p90_us=3911.53 TOTAL_p99_us=4045.50 TOTAL_p999_us=4159.26 TOTAL_p9999_us=4286.69 TOTAL_max_us=4298.63
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_single ac=0 conc=64 trial=4 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.001 commits=94519 throughput_ops=31493.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.5 steal_pct=0.00 total_us_op=27.51 proc_us_op=19.23 main_us_op=2.12 iowq_us_op=17.11 other_sys_us_op=8.28 iowq_cpu_pct=62.2 iowq_proc_pct=89.0 ctxt_per_op=9.15 ctxt_per_sec=288053
+TOTAL_avg_us=2029.86 TOTAL_p50_us=75.51 TOTAL_p90_us=4432.04 TOTAL_p99_us=4571.28 TOTAL_p999_us=5200.79 TOTAL_p9999_us=6010.60 TOTAL_max_us=6014.05
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_single ac=0 conc=64 trial=5 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.001 commits=90778 throughput_ops=30251.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.4 steal_pct=0.00 total_us_op=28.31 proc_us_op=19.39 main_us_op=2.12 iowq_us_op=17.27 other_sys_us_op=8.92 iowq_cpu_pct=61.0 iowq_proc_pct=89.1 ctxt_per_op=9.17 ctxt_per_sec=277417
+TOTAL_avg_us=2113.35 TOTAL_p50_us=82.85 TOTAL_p90_us=4495.01 TOTAL_p99_us=4616.99 TOTAL_p999_us=4765.72 TOTAL_p9999_us=5300.80 TOTAL_max_us=5311.40
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_single ac=15 conc=64 trial=1 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=11 elapsed_s=3.000 commits=657876 throughput_ops=219290.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.3 steal_pct=0.00 total_us_op=8.22 proc_us_op=1.91 main_us_op=1.88 iowq_us_op=0.03 other_sys_us_op=6.31 iowq_cpu_pct=0.4 iowq_proc_pct=1.5 ctxt_per_op=1.42 ctxt_per_sec=311679
+TOTAL_avg_us=290.95 TOTAL_p50_us=142.05 TOTAL_p90_us=547.81 TOTAL_p99_us=2277.03 TOTAL_p999_us=3216.27 TOTAL_p9999_us=32969.36 TOTAL_max_us=35295.47
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=164 fc_coalesced=880223 fc_epochs=115631 fallbacks=0 dsync_async=880387 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_single ac=15 conc=64 trial=2 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=11 elapsed_s=3.001 commits=603056 throughput_ops=200920.0 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.9 steal_pct=0.00 total_us_op=7.81 proc_us_op=1.87 main_us_op=1.84 iowq_us_op=0.03 other_sys_us_op=5.94 iowq_cpu_pct=0.4 iowq_proc_pct=1.5 ctxt_per_op=1.40 ctxt_per_sec=280591
+TOTAL_avg_us=318.21 TOTAL_p50_us=162.57 TOTAL_p90_us=698.27 TOTAL_p99_us=2260.82 TOTAL_p999_us=3646.83 TOTAL_p9999_us=36492.71 TOTAL_max_us=40674.29
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=282 fc_coalesced=826575 fc_epochs=108443 fallbacks=0 dsync_async=826857 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_single ac=15 conc=64 trial=3 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=11 elapsed_s=3.000 commits=537736 throughput_ops=179232.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.5 steal_pct=0.00 total_us_op=8.46 proc_us_op=2.05 main_us_op=2.03 iowq_us_op=0.03 other_sys_us_op=6.41 iowq_cpu_pct=0.3 iowq_proc_pct=1.4 ctxt_per_op=1.43 ctxt_per_sec=257153
+TOTAL_avg_us=356.86 TOTAL_p50_us=161.10 TOTAL_p90_us=903.99 TOTAL_p99_us=2842.76 TOTAL_p999_us=4587.69 TOTAL_p9999_us=41631.76 TOTAL_max_us=50336.30
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=200 fc_coalesced=757706 fc_epochs=98187 fallbacks=0 dsync_async=757906 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_single ac=15 conc=64 trial=4 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=17 elapsed_s=3.000 commits=505448 throughput_ops=168474.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.1 steal_pct=0.00 total_us_op=8.59 proc_us_op=2.17 main_us_op=2.14 iowq_us_op=0.03 other_sys_us_op=6.41 iowq_cpu_pct=0.3 iowq_proc_pct=1.3 ctxt_per_op=1.41 ctxt_per_sec=237265
+TOTAL_avg_us=379.64 TOTAL_p50_us=168.88 TOTAL_p90_us=952.89 TOTAL_p99_us=3097.70 TOTAL_p999_us=4706.98 TOTAL_p9999_us=45504.73 TOTAL_max_us=50116.82
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=305 fc_coalesced=657201 fc_epochs=72030 fallbacks=0 dsync_async=657506 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_single ac=15 conc=64 trial=5 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=10 elapsed_s=3.000 commits=497418 throughput_ops=165796.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=8.8 steal_pct=0.00 total_us_op=8.42 proc_us_op=1.89 main_us_op=1.86 iowq_us_op=0.03 other_sys_us_op=6.53 iowq_cpu_pct=0.4 iowq_proc_pct=1.6 ctxt_per_op=1.44 ctxt_per_sec=238160
+TOTAL_avg_us=385.80 TOTAL_p50_us=157.97 TOTAL_p90_us=934.41 TOTAL_p99_us=3184.60 TOTAL_p999_us=5449.48 TOTAL_p9999_us=44437.82 TOTAL_max_us=47783.04
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=213 fc_coalesced=720288 fc_epochs=94849 fallbacks=0 dsync_async=720501 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_multi ac=0 conc=64 trial=1 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.010 commits=438707 throughput_ops=145752.0 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=73.2 steal_pct=0.00 total_us_op=80.28 proc_us_op=76.37 main_us_op=1.47 iowq_us_op=74.90 other_sys_us_op=3.92 iowq_cpu_pct=93.3 iowq_proc_pct=98.1 ctxt_per_op=5.23 ctxt_per_sec=761836
+TOTAL_avg_us=436.99 TOTAL_p50_us=396.43 TOTAL_p90_us=658.83 TOTAL_p99_us=1196.65 TOTAL_p999_us=1376.11 TOTAL_p9999_us=1559.24 TOTAL_max_us=1929.57
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_multi ac=0 conc=64 trial=2 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.000 commits=454542 throughput_ops=151491.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=74.0 steal_pct=0.00 total_us_op=78.10 proc_us_op=75.84 main_us_op=1.50 iowq_us_op=74.34 other_sys_us_op=2.26 iowq_cpu_pct=95.2 iowq_proc_pct=98.0 ctxt_per_op=5.14 ctxt_per_sec=778237
+TOTAL_avg_us=421.69 TOTAL_p50_us=390.10 TOTAL_p90_us=635.39 TOTAL_p99_us=1093.91 TOTAL_p999_us=1333.83 TOTAL_p9999_us=1499.93 TOTAL_max_us=2019.52
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_multi ac=0 conc=64 trial=3 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.001 commits=467327 throughput_ops=155709.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=72.1 steal_pct=0.00 total_us_op=74.06 proc_us_op=73.09 main_us_op=1.44 iowq_us_op=71.65 other_sys_us_op=0.97 iowq_cpu_pct=96.7 iowq_proc_pct=98.0 ctxt_per_op=5.19 ctxt_per_sec=808350
+TOTAL_avg_us=410.20 TOTAL_p50_us=378.31 TOTAL_p90_us=614.27 TOTAL_p99_us=1061.70 TOTAL_p999_us=1353.37 TOTAL_p9999_us=9582.28 TOTAL_max_us=10267.50
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_multi ac=0 conc=64 trial=4 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.000 commits=470022 throughput_ops=156672.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=74.0 steal_pct=0.00 total_us_op=75.59 proc_us_op=74.94 main_us_op=1.45 iowq_us_op=73.49 other_sys_us_op=0.65 iowq_cpu_pct=97.2 iowq_proc_pct=98.1 ctxt_per_op=5.12 ctxt_per_sec=802456
+TOTAL_avg_us=407.80 TOTAL_p50_us=384.45 TOTAL_p90_us=614.57 TOTAL_p99_us=919.68 TOTAL_p999_us=1283.60 TOTAL_p9999_us=1548.53 TOTAL_max_us=1822.04
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_multi ac=0 conc=64 trial=5 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.000 commits=477083 throughput_ops=159027.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=73.0 steal_pct=0.00 total_us_op=74.82 proc_us_op=74.82 main_us_op=1.42 iowq_us_op=73.40 other_sys_us_op=0.00 iowq_cpu_pct=98.1 iowq_proc_pct=98.1 ctxt_per_op=5.11 ctxt_per_sec=813323
+TOTAL_avg_us=401.82 TOTAL_p50_us=384.10 TOTAL_p90_us=608.47 TOTAL_p99_us=773.35 TOTAL_p999_us=986.98 TOTAL_p9999_us=1166.98 TOTAL_max_us=1594.83
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_multi ac=15 conc=64 trial=1 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=26 elapsed_s=3.000 commits=504766 throughput_ops=168236.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.8 steal_pct=0.00 total_us_op=10.24 proc_us_op=2.63 main_us_op=2.61 iowq_us_op=0.02 other_sys_us_op=7.62 iowq_cpu_pct=0.2 iowq_proc_pct=0.7 ctxt_per_op=1.69 ctxt_per_sec=284015
+TOTAL_avg_us=380.11 TOTAL_p50_us=150.10 TOTAL_p90_us=1187.29 TOTAL_p99_us=3199.04 TOTAL_p999_us=4650.92 TOTAL_p9999_us=30533.66 TOTAL_max_us=34590.21
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=169 fc_coalesced=677373 fc_epochs=104226 fallbacks=0 dsync_async=677542 prealloc_trim=64 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_multi ac=15 conc=64 trial=2 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=16 elapsed_s=3.010 commits=456010 throughput_ops=151500.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.1 steal_pct=0.00 total_us_op=11.67 proc_us_op=3.41 main_us_op=3.39 iowq_us_op=0.02 other_sys_us_op=8.26 iowq_cpu_pct=0.1 iowq_proc_pct=0.5 ctxt_per_op=1.75 ctxt_per_sec=265071
+TOTAL_avg_us=420.75 TOTAL_p50_us=146.81 TOTAL_p90_us=1479.67 TOTAL_p99_us=3295.96 TOTAL_p999_us=4874.52 TOTAL_p9999_us=6741.37 TOTAL_max_us=15325.93
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=146 fc_coalesced=605592 fc_epochs=114595 fallbacks=0 dsync_async=605738 prealloc_trim=64 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_multi ac=15 conc=64 trial=3 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=20 elapsed_s=3.010 commits=481464 throughput_ops=159954.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.5 steal_pct=0.00 total_us_op=10.49 proc_us_op=2.58 main_us_op=2.56 iowq_us_op=0.02 other_sys_us_op=7.91 iowq_cpu_pct=0.2 iowq_proc_pct=0.7 ctxt_per_op=1.71 ctxt_per_sec=274025
+TOTAL_avg_us=398.62 TOTAL_p50_us=158.10 TOTAL_p90_us=1170.14 TOTAL_p99_us=3440.68 TOTAL_p999_us=5615.73 TOTAL_p9999_us=9500.58 TOTAL_max_us=36210.35
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=163 fc_coalesced=649155 fc_epochs=110486 fallbacks=0 dsync_async=649318 prealloc_trim=64 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_multi ac=15 conc=64 trial=4 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=31 elapsed_s=3.000 commits=545046 throughput_ops=181662.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=11.0 steal_pct=0.00 total_us_op=9.63 proc_us_op=2.58 main_us_op=2.57 iowq_us_op=0.02 other_sys_us_op=7.05 iowq_cpu_pct=0.2 iowq_proc_pct=0.6 ctxt_per_op=1.66 ctxt_per_sec=301626
+TOTAL_avg_us=352.00 TOTAL_p50_us=146.43 TOTAL_p90_us=1116.55 TOTAL_p99_us=3034.50 TOTAL_p999_us=4236.71 TOTAL_p9999_us=5603.87 TOTAL_max_us=7134.64
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=152 fc_coalesced=722573 fc_epochs=111928 fallbacks=0 dsync_async=722725 prealloc_trim=64 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=dsync_multi ac=15 conc=64 trial=5 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=18 elapsed_s=3.000 commits=522157 throughput_ops=174043.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.8 steal_pct=0.00 total_us_op=9.90 proc_us_op=2.58 main_us_op=2.56 iowq_us_op=0.02 other_sys_us_op=7.32 iowq_cpu_pct=0.2 iowq_proc_pct=0.7 ctxt_per_op=1.67 ctxt_per_sec=291345
+TOTAL_avg_us=367.50 TOTAL_p50_us=151.62 TOTAL_p90_us=1120.72 TOTAL_p99_us=3077.02 TOTAL_p999_us=4463.51 TOTAL_p9999_us=10787.92 TOTAL_max_us=13475.29
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=183 fc_coalesced=699180 fc_epochs=107467 fallbacks=0 dsync_async=699363 prealloc_trim=64 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=group_commit_uring ac=0 conc=64 trial=1 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=6 elapsed_s=2.195 commits=526720 throughput_ops=239975.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.5 steal_pct=0.00 total_us_op=1.71 proc_us_op=1.71 main_us_op=0.30 iowq_us_op=1.41 other_sys_us_op=0.00 iowq_cpu_pct=82.2 iowq_proc_pct=82.2 ctxt_per_op=0.90 ctxt_per_sec=215305
+TOTAL_avg_us=265.55 TOTAL_p50_us=223.83 TOTAL_p90_us=231.59 TOTAL_p99_us=1814.02 TOTAL_p999_us=1936.46 TOTAL_p9999_us=1970.42 TOTAL_max_us=1978.66
+WRITE_avg_us=226.04 WRITE_p50_us=195.14 WRITE_p90_us=202.25 WRITE_p99_us=1770.72 WRITE_p999_us=1906.00 WRITE_p9999_us=1936.25 WRITE_max_us=1950.23
+FSYNC_avg_us=39.52 FSYNC_p50_us=28.43 FSYNC_p90_us=30.45 FSYNC_p99_us=56.75 FSYNC_p999_us=1645.15 FSYNC_p9999_us=1712.56 FSYNC_max_us=1731.54
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=group_commit_uring ac=0 conc=64 trial=2 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=6 elapsed_s=2.487 commits=526720 throughput_ops=211787.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.2 steal_pct=0.00 total_us_op=1.70 proc_us_op=1.70 main_us_op=0.30 iowq_us_op=1.40 other_sys_us_op=0.00 iowq_cpu_pct=82.2 iowq_proc_pct=82.2 ctxt_per_op=0.90 ctxt_per_sec=190986
+TOTAL_avg_us=301.66 TOTAL_p50_us=223.75 TOTAL_p90_us=231.74 TOTAL_p99_us=3448.81 TOTAL_p999_us=3886.32 TOTAL_p9999_us=3952.07 TOTAL_max_us=3972.47
+WRITE_avg_us=252.86 WRITE_p50_us=195.26 WRITE_p90_us=202.27 WRITE_p99_us=2951.40 WRITE_p999_us=3806.22 WRITE_p9999_us=3899.25 WRITE_max_us=3911.68
+FSYNC_avg_us=48.80 FSYNC_p50_us=28.31 FSYNC_p90_us=30.53 FSYNC_p99_us=617.65 FSYNC_p999_us=3482.99 FSYNC_p9999_us=3755.93 FSYNC_max_us=3772.18
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=group_commit_uring ac=0 conc=64 trial=3 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=6 elapsed_s=2.386 commits=561504 throughput_ops=235342.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.4 steal_pct=0.00 total_us_op=1.71 proc_us_op=1.71 main_us_op=0.30 iowq_us_op=1.41 other_sys_us_op=0.00 iowq_cpu_pct=82.5 iowq_proc_pct=82.5 ctxt_per_op=0.90 ctxt_per_sec=211440
+TOTAL_avg_us=271.36 TOTAL_p50_us=224.26 TOTAL_p90_us=231.96 TOTAL_p99_us=1831.69 TOTAL_p999_us=2921.09 TOTAL_p9999_us=3022.27 TOTAL_max_us=3096.57
+WRITE_avg_us=230.57 WRITE_p50_us=195.41 WRITE_p90_us=202.22 WRITE_p99_us=1780.58 WRITE_p999_us=2875.41 WRITE_p9999_us=2992.74 WRITE_max_us=3066.15
+FSYNC_avg_us=40.79 FSYNC_p50_us=28.63 FSYNC_p90_us=30.75 FSYNC_p99_us=57.27 FSYNC_p999_us=1675.75 FSYNC_p9999_us=2743.40 FSYNC_max_us=2852.94
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=group_commit_uring ac=0 conc=64 trial=4 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=6 elapsed_s=2.789 commits=535584 throughput_ops=192066.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.0 steal_pct=0.00 total_us_op=1.74 proc_us_op=1.74 main_us_op=0.31 iowq_us_op=1.43 other_sys_us_op=0.00 iowq_cpu_pct=82.2 iowq_proc_pct=82.2 ctxt_per_op=0.91 ctxt_per_sec=174447
+TOTAL_avg_us=332.11 TOTAL_p50_us=225.52 TOTAL_p90_us=234.42 TOTAL_p99_us=3455.44 TOTAL_p999_us=3571.53 TOTAL_p9999_us=3625.81 TOTAL_max_us=3690.14
+WRITE_avg_us=276.17 WRITE_p50_us=196.55 WRITE_p90_us=204.19 WRITE_p99_us=3383.53 WRITE_p999_us=3514.72 WRITE_p9999_us=3562.37 WRITE_max_us=3616.97
+FSYNC_avg_us=55.94 FSYNC_p50_us=28.62 FSYNC_p90_us=32.05 FSYNC_p99_us=620.58 FSYNC_p999_us=3180.36 FSYNC_p9999_us=3263.58 FSYNC_max_us=3296.60
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=group_commit_uring ac=0 conc=64 trial=5 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=6 elapsed_s=2.346 commits=526784 throughput_ops=224582.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.8 steal_pct=0.00 total_us_op=1.96 proc_us_op=1.73 main_us_op=0.30 iowq_us_op=1.43 other_sys_us_op=0.22 iowq_cpu_pct=73.3 iowq_proc_pct=82.8 ctxt_per_op=0.90 ctxt_per_sec=202131
+TOTAL_avg_us=284.47 TOTAL_p50_us=227.64 TOTAL_p90_us=236.02 TOTAL_p99_us=1838.99 TOTAL_p999_us=3437.04 TOTAL_p9999_us=3486.27 TOTAL_max_us=3516.92
+WRITE_avg_us=241.14 WRITE_p50_us=198.84 WRITE_p90_us=206.16 WRITE_p99_us=1693.10 WRITE_p999_us=3376.43 WRITE_p9999_us=3434.16 WRITE_max_us=3458.71
+FSYNC_avg_us=43.34 FSYNC_p50_us=28.58 FSYNC_p90_us=30.93 FSYNC_p99_us=57.28 FSYNC_p999_us=3227.52 FSYNC_p9999_us=3258.32 FSYNC_max_us=3322.84
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=group_commit_uring ac=15 conc=64 trial=1 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.185 commits=525488 throughput_ops=240497.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=1.8 steal_pct=0.00 total_us_op=1.20 proc_us_op=0.47 main_us_op=0.45 iowq_us_op=0.02 other_sys_us_op=0.73 iowq_cpu_pct=1.6 iowq_proc_pct=4.0 ctxt_per_op=0.49 ctxt_per_sec=118437
+TOTAL_avg_us=265.29 TOTAL_p50_us=116.59 TOTAL_p90_us=124.15 TOTAL_p99_us=5752.38 TOTAL_p999_us=5828.30 TOTAL_p9999_us=5862.38 TOTAL_max_us=5912.09
+WRITE_avg_us=102.62 WRITE_p50_us=62.40 WRITE_p90_us=69.52 WRITE_p99_us=105.19 WRITE_p999_us=5771.11 WRITE_p9999_us=5807.95 WRITE_max_us=5858.32
+FSYNC_avg_us=162.67 FSYNC_p50_us=53.43 FSYNC_p90_us=59.60 FSYNC_p99_us=5662.63 FSYNC_p999_us=5733.13 FSYNC_p9999_us=5762.44 FSYNC_max_us=5775.93
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=3149 fc_coalesced=44843 fc_epochs=45929 fallbacks=4 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=group_commit_uring ac=15 conc=64 trial=2 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.275 commits=547936 throughput_ops=240831.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=1.8 steal_pct=0.00 total_us_op=1.19 proc_us_op=0.45 main_us_op=0.43 iowq_us_op=0.02 other_sys_us_op=0.74 iowq_cpu_pct=1.5 iowq_proc_pct=4.0 ctxt_per_op=0.49 ctxt_per_sec=118475
+TOTAL_avg_us=265.07 TOTAL_p50_us=115.59 TOTAL_p90_us=123.76 TOTAL_p99_us=5784.81 TOTAL_p999_us=5855.75 TOTAL_p9999_us=5889.30 TOTAL_max_us=6591.25
+WRITE_avg_us=103.59 WRITE_p50_us=61.80 WRITE_p90_us=69.29 WRITE_p99_us=108.44 WRITE_p999_us=5796.02 WRITE_p9999_us=5834.42 WRITE_max_us=6539.83
+FSYNC_avg_us=161.47 FSYNC_p50_us=53.18 FSYNC_p90_us=59.48 FSYNC_p99_us=5695.98 FSYNC_p999_us=5754.07 FSYNC_p9999_us=5794.73 FSYNC_max_us=5809.70
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=2648 fc_coalesced=45346 fc_epochs=43203 fallbacks=5 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=group_commit_uring ac=15 conc=64 trial=3 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.185 commits=525152 throughput_ops=240370.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=1.8 steal_pct=0.00 total_us_op=1.22 proc_us_op=0.46 main_us_op=0.44 iowq_us_op=0.02 other_sys_us_op=0.76 iowq_cpu_pct=1.5 iowq_proc_pct=4.0 ctxt_per_op=0.50 ctxt_per_sec=119542
+TOTAL_avg_us=265.41 TOTAL_p50_us=116.23 TOTAL_p90_us=124.12 TOTAL_p99_us=5758.45 TOTAL_p999_us=5822.99 TOTAL_p9999_us=5868.00 TOTAL_max_us=5896.02
+WRITE_avg_us=101.61 WRITE_p50_us=62.19 WRITE_p90_us=69.44 WRITE_p99_us=104.57 WRITE_p999_us=5763.24 WRITE_p9999_us=5810.85 WRITE_max_us=5840.40
+FSYNC_avg_us=163.80 FSYNC_p50_us=53.31 FSYNC_p90_us=59.52 FSYNC_p99_us=5676.07 FSYNC_p999_us=5725.05 FSYNC_p9999_us=5774.91 FSYNC_max_us=5801.93
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=3289 fc_coalesced=44703 fc_epochs=45887 fallbacks=3 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=group_commit_uring ac=15 conc=64 trial=4 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.356 commits=548208 throughput_ops=232690.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=1.9 steal_pct=0.00 total_us_op=1.30 proc_us_op=0.46 main_us_op=0.44 iowq_us_op=0.02 other_sys_us_op=0.83 iowq_cpu_pct=1.3 iowq_proc_pct=3.6 ctxt_per_op=0.49 ctxt_per_sec=114330
+TOTAL_avg_us=274.24 TOTAL_p50_us=116.16 TOTAL_p90_us=124.31 TOTAL_p99_us=5791.75 TOTAL_p999_us=6402.27 TOTAL_p9999_us=6482.42 TOTAL_max_us=6533.95
+WRITE_avg_us=105.39 WRITE_p50_us=62.15 WRITE_p90_us=69.57 WRITE_p99_us=108.92 WRITE_p999_us=5986.95 WRITE_p9999_us=6404.90 WRITE_max_us=6459.64
+FSYNC_avg_us=168.85 FSYNC_p50_us=53.21 FSYNC_p90_us=59.63 FSYNC_p99_us=5695.21 FSYNC_p999_us=5992.68 FSYNC_p9999_us=6415.95 FSYNC_max_us=6473.46
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=2560 fc_coalesced=45433 fc_epochs=43316 fallbacks=5 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=ext4_fc mode=group_commit_uring ac=15 conc=64 trial=5 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.175 commits=525344 throughput_ops=241558.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=1.7 steal_pct=0.00 total_us_op=1.10 proc_us_op=0.46 main_us_op=0.44 iowq_us_op=0.02 other_sys_us_op=0.65 iowq_cpu_pct=1.5 iowq_proc_pct=3.5 ctxt_per_op=0.49 ctxt_per_sec=118535
+TOTAL_avg_us=264.61 TOTAL_p50_us=115.92 TOTAL_p90_us=123.44 TOTAL_p99_us=5782.48 TOTAL_p999_us=5861.53 TOTAL_p9999_us=5890.79 TOTAL_max_us=5971.31
+WRITE_avg_us=103.48 WRITE_p50_us=62.05 WRITE_p90_us=69.02 WRITE_p99_us=105.54 WRITE_p999_us=5803.01 WRITE_p9999_us=5836.62 WRITE_max_us=5908.31
+FSYNC_avg_us=161.13 FSYNC_p50_us=53.17 FSYNC_p90_us=59.48 FSYNC_p99_us=5690.59 FSYNC_p999_us=5760.14 FSYNC_p9999_us=5801.64 FSYNC_max_us=5818.68
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=3863 fc_coalesced=44134 fc_epochs=45621 fallbacks=2 dsync_async=0 prealloc_trim=1 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=append_single ac=0 conc=64 trial=1 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=60339 throughput_ops=20092.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.0 steal_pct=0.00 total_us_op=77.73 proc_us_op=63.91 main_us_op=5.59 iowq_us_op=58.32 other_sys_us_op=13.82 iowq_cpu_pct=75.0 iowq_proc_pct=91.3 ctxt_per_op=24.23 ctxt_per_sec=486900
+TOTAL_avg_us=3181.90 TOTAL_p50_us=3229.23 TOTAL_p90_us=4202.03 TOTAL_p99_us=5947.16 TOTAL_p999_us=7403.34 TOTAL_p9999_us=8603.92 TOTAL_max_us=9738.89
+WRITE_avg_us=3089.94 WRITE_p50_us=3137.90 WRITE_p90_us=4105.17 WRITE_p99_us=5858.59 WRITE_p999_us=7307.86 WRITE_p9999_us=8526.05 WRITE_max_us=9683.49
+FSYNC_avg_us=91.97 FSYNC_p50_us=63.89 FSYNC_p90_us=112.10 FSYNC_p99_us=821.22 FSYNC_p999_us=2152.91 FSYNC_p9999_us=2311.33 FSYNC_max_us=2405.15
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=append_single ac=0 conc=64 trial=2 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=58886 throughput_ops=19608.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.4 steal_pct=0.00 total_us_op=75.06 proc_us_op=64.26 main_us_op=5.59 iowq_us_op=58.67 other_sys_us_op=10.80 iowq_cpu_pct=78.2 iowq_proc_pct=91.3 ctxt_per_op=24.31 ctxt_per_sec=476739
+TOTAL_avg_us=3259.66 TOTAL_p50_us=3348.10 TOTAL_p90_us=4271.12 TOTAL_p99_us=5927.78 TOTAL_p999_us=7282.90 TOTAL_p9999_us=8538.24 TOTAL_max_us=9603.12
+WRITE_avg_us=3186.44 WRITE_p50_us=3278.63 WRITE_p90_us=4206.43 WRITE_p99_us=5859.37 WRITE_p999_us=7224.27 WRITE_p9999_us=8450.96 WRITE_max_us=9535.08
+FSYNC_avg_us=73.27 FSYNC_p50_us=62.54 FSYNC_p90_us=105.75 FSYNC_p99_us=158.84 FSYNC_p999_us=324.72 FSYNC_p9999_us=523.61 FSYNC_max_us=657.89
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=append_single ac=0 conc=64 trial=3 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=57924 throughput_ops=19287.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.2 steal_pct=0.00 total_us_op=74.93 proc_us_op=63.32 main_us_op=5.58 iowq_us_op=57.74 other_sys_us_op=11.61 iowq_cpu_pct=77.1 iowq_proc_pct=91.2 ctxt_per_op=24.30 ctxt_per_sec=468603
+TOTAL_avg_us=3314.89 TOTAL_p50_us=3400.97 TOTAL_p90_us=4252.85 TOTAL_p99_us=6030.22 TOTAL_p999_us=7278.35 TOTAL_p9999_us=8519.77 TOTAL_max_us=10727.11
+WRITE_avg_us=3243.78 WRITE_p50_us=3334.54 WRITE_p90_us=4188.51 WRITE_p99_us=5965.86 WRITE_p999_us=7198.05 WRITE_p9999_us=8458.31 WRITE_max_us=10662.50
+FSYNC_avg_us=71.10 FSYNC_p50_us=61.47 FSYNC_p90_us=102.30 FSYNC_p99_us=151.38 FSYNC_p999_us=308.48 FSYNC_p9999_us=552.36 FSYNC_max_us=946.41
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=append_single ac=0 conc=64 trial=4 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=59456 throughput_ops=19798.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.7 steal_pct=0.00 total_us_op=76.70 proc_us_op=63.63 main_us_op=5.59 iowq_us_op=58.04 other_sys_us_op=13.07 iowq_cpu_pct=75.7 iowq_proc_pct=91.2 ctxt_per_op=24.21 ctxt_per_sec=479361
+TOTAL_avg_us=3229.10 TOTAL_p50_us=3316.99 TOTAL_p90_us=4259.31 TOTAL_p99_us=5908.89 TOTAL_p999_us=7511.65 TOTAL_p9999_us=9067.12 TOTAL_max_us=10289.43
+WRITE_avg_us=3155.91 WRITE_p50_us=3248.57 WRITE_p90_us=4191.98 WRITE_p99_us=5846.05 WRITE_p999_us=7457.23 WRITE_p9999_us=9013.28 WRITE_max_us=10184.87
+FSYNC_avg_us=73.14 FSYNC_p50_us=62.32 FSYNC_p90_us=105.45 FSYNC_p99_us=165.86 FSYNC_p999_us=347.25 FSYNC_p9999_us=537.19 FSYNC_max_us=653.38
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=append_single ac=0 conc=64 trial=5 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=58812 throughput_ops=19582.0 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.9 steal_pct=0.00 total_us_op=79.58 proc_us_op=64.07 main_us_op=5.56 iowq_us_op=58.51 other_sys_us_op=15.51 iowq_cpu_pct=73.5 iowq_proc_pct=91.3 ctxt_per_op=24.40 ctxt_per_sec=477826
+TOTAL_avg_us=3264.51 TOTAL_p50_us=3327.97 TOTAL_p90_us=4194.71 TOTAL_p99_us=6011.02 TOTAL_p999_us=7620.60 TOTAL_p9999_us=9404.51 TOTAL_max_us=11685.50
+WRITE_avg_us=3190.90 WRITE_p50_us=3256.66 WRITE_p90_us=4129.59 WRITE_p99_us=5940.48 WRITE_p999_us=7524.08 WRITE_p9999_us=9350.78 WRITE_max_us=11645.04
+FSYNC_avg_us=73.62 FSYNC_p50_us=62.82 FSYNC_p90_us=106.18 FSYNC_p99_us=156.93 FSYNC_p999_us=310.20 FSYNC_p9999_us=516.01 FSYNC_max_us=807.57
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=append_single ac=15 conc=64 trial=1 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=56920 throughput_ops=18955.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=7.4 steal_pct=0.00 total_us_op=60.96 proc_us_op=48.81 main_us_op=5.45 iowq_us_op=43.36 other_sys_us_op=12.15 iowq_cpu_pct=71.1 iowq_proc_pct=88.8 ctxt_per_op=21.73 ctxt_per_sec=411872
+TOTAL_avg_us=3372.30 TOTAL_p50_us=3475.76 TOTAL_p90_us=4035.63 TOTAL_p99_us=5680.63 TOTAL_p999_us=6376.02 TOTAL_p9999_us=7501.02 TOTAL_max_us=8304.78
+WRITE_avg_us=3310.13 WRITE_p50_us=3417.99 WRITE_p90_us=3975.77 WRITE_p99_us=5623.41 WRITE_p999_us=6317.34 WRITE_p9999_us=7435.99 WRITE_max_us=8235.78
+FSYNC_avg_us=62.19 FSYNC_p50_us=57.64 FSYNC_p90_us=78.58 FSYNC_p99_us=128.50 FSYNC_p999_us=268.91 FSYNC_p9999_us=454.06 FSYNC_max_us=726.03
+AC_STATS fast_done=3 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=20508 xfs_coalesced=59536 
+=== NVME_CORE fs=xfs mode=append_single ac=15 conc=64 trial=2 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=56790 throughput_ops=18917.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=7.5 steal_pct=0.00 total_us_op=61.98 proc_us_op=49.11 main_us_op=5.50 iowq_us_op=43.61 other_sys_us_op=12.87 iowq_cpu_pct=70.4 iowq_proc_pct=88.8 ctxt_per_op=21.73 ctxt_per_sec=410973
+TOTAL_avg_us=3380.38 TOTAL_p50_us=3487.88 TOTAL_p90_us=3998.71 TOTAL_p99_us=5783.76 TOTAL_p999_us=6313.14 TOTAL_p9999_us=7399.88 TOTAL_max_us=8044.43
+WRITE_avg_us=3318.19 WRITE_p50_us=3429.53 WRITE_p90_us=3940.59 WRITE_p99_us=5720.98 WRITE_p999_us=6247.36 WRITE_p9999_us=7343.74 WRITE_max_us=7966.25
+FSYNC_avg_us=62.21 FSYNC_p50_us=57.57 FSYNC_p90_us=79.73 FSYNC_p99_us=131.18 FSYNC_p999_us=275.79 FSYNC_p9999_us=416.58 FSYNC_max_us=553.03
+AC_STATS fast_done=1 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=22163 xfs_coalesced=57574 
+=== NVME_CORE fs=xfs mode=append_single ac=15 conc=64 trial=3 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=57895 throughput_ops=19283.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=7.2 steal_pct=0.00 total_us_op=58.55 proc_us_op=47.08 main_us_op=5.39 iowq_us_op=41.69 other_sys_us_op=11.48 iowq_cpu_pct=71.2 iowq_proc_pct=88.5 ctxt_per_op=21.61 ctxt_per_sec=416727
+TOTAL_avg_us=3316.52 TOTAL_p50_us=3447.58 TOTAL_p90_us=3951.16 TOTAL_p99_us=5756.33 TOTAL_p999_us=6254.39 TOTAL_p9999_us=7533.89 TOTAL_max_us=8268.75
+WRITE_avg_us=3254.26 WRITE_p50_us=3389.69 WRITE_p90_us=3891.63 WRITE_p99_us=5696.90 WRITE_p999_us=6195.23 WRITE_p9999_us=7475.27 WRITE_max_us=8185.45
+FSYNC_avg_us=62.27 FSYNC_p50_us=57.79 FSYNC_p90_us=79.88 FSYNC_p99_us=124.47 FSYNC_p999_us=248.49 FSYNC_p9999_us=382.21 FSYNC_max_us=516.30
+AC_STATS fast_done=3 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=19877 xfs_coalesced=60954 
+=== NVME_CORE fs=xfs mode=append_single ac=15 conc=64 trial=4 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=57971 throughput_ops=19305.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=7.5 steal_pct=0.00 total_us_op=60.72 proc_us_op=48.66 main_us_op=5.40 iowq_us_op=43.26 other_sys_us_op=12.06 iowq_cpu_pct=71.2 iowq_proc_pct=88.9 ctxt_per_op=21.52 ctxt_per_sec=415496
+TOTAL_avg_us=3311.65 TOTAL_p50_us=3452.33 TOTAL_p90_us=3999.94 TOTAL_p99_us=5694.14 TOTAL_p999_us=6277.77 TOTAL_p9999_us=7759.28 TOTAL_max_us=8701.45
+WRITE_avg_us=3248.96 WRITE_p50_us=3393.71 WRITE_p90_us=3940.38 WRITE_p99_us=5634.59 WRITE_p999_us=6190.79 WRITE_p9999_us=7666.22 WRITE_max_us=8632.18
+FSYNC_avg_us=62.70 FSYNC_p50_us=57.75 FSYNC_p90_us=82.40 FSYNC_p99_us=129.59 FSYNC_p999_us=244.37 FSYNC_p9999_us=410.65 FSYNC_max_us=536.77
+AC_STATS fast_done=1 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=20197 xfs_coalesced=60799 
+=== NVME_CORE fs=xfs mode=append_single ac=15 conc=64 trial=5 ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=58079 throughput_ops=19346.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=7.7 steal_pct=0.00 total_us_op=62.33 proc_us_op=48.33 main_us_op=5.41 iowq_us_op=42.92 other_sys_us_op=14.00 iowq_cpu_pct=68.9 iowq_proc_pct=88.8 ctxt_per_op=21.53 ctxt_per_sec=416528
+TOTAL_avg_us=3305.91 TOTAL_p50_us=3463.57 TOTAL_p90_us=4002.82 TOTAL_p99_us=5812.31 TOTAL_p999_us=6483.17 TOTAL_p9999_us=7513.47 TOTAL_max_us=8728.50
+WRITE_avg_us=3242.53 WRITE_p50_us=3405.32 WRITE_p90_us=3943.69 WRITE_p99_us=5749.32 WRITE_p999_us=6424.95 WRITE_p9999_us=7462.04 WRITE_max_us=8664.36
+FSYNC_avg_us=63.39 FSYNC_p50_us=58.20 FSYNC_p90_us=85.31 FSYNC_p99_us=127.03 FSYNC_p999_us=249.39 FSYNC_p9999_us=379.94 FSYNC_max_us=452.08
+AC_STATS fast_done=1 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=20042 xfs_coalesced=60821 
+=== NVME_CORE fs=xfs mode=append_multi ac=0 conc=64 trial=1 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=64 elapsed_s=3.003 commits=162814 throughput_ops=54212.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=20.7 steal_pct=0.00 total_us_op=60.01 proc_us_op=49.05 main_us_op=5.06 iowq_us_op=43.99 other_sys_us_op=10.95 iowq_cpu_pct=73.3 iowq_proc_pct=89.7 ctxt_per_op=14.82 ctxt_per_sec=803690
+TOTAL_avg_us=1178.96 TOTAL_p50_us=1157.14 TOTAL_p90_us=1530.05 TOTAL_p99_us=1906.18 TOTAL_p999_us=2257.84 TOTAL_p9999_us=2688.52 TOTAL_max_us=3694.57
+WRITE_avg_us=1088.32 WRITE_p50_us=1065.72 WRITE_p90_us=1469.79 WRITE_p99_us=1860.59 WRITE_p999_us=2209.02 WRITE_p9999_us=2603.66 WRITE_max_us=3570.23
+FSYNC_avg_us=90.64 FSYNC_p50_us=61.02 FSYNC_p90_us=219.50 FSYNC_p99_us=314.21 FSYNC_p999_us=439.61 FSYNC_p9999_us=824.68 FSYNC_max_us=1034.78
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=append_multi ac=0 conc=64 trial=2 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=64 elapsed_s=3.004 commits=162049 throughput_ops=53937.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=20.8 steal_pct=0.00 total_us_op=60.66 proc_us_op=50.13 main_us_op=5.14 iowq_us_op=45.00 other_sys_us_op=10.53 iowq_cpu_pct=74.2 iowq_proc_pct=89.7 ctxt_per_op=14.78 ctxt_per_sec=797009
+TOTAL_avg_us=1184.61 TOTAL_p50_us=1164.10 TOTAL_p90_us=1520.65 TOTAL_p99_us=1922.87 TOTAL_p999_us=2418.01 TOTAL_p9999_us=2894.35 TOTAL_max_us=3345.67
+WRITE_avg_us=1094.57 WRITE_p50_us=1073.27 WRITE_p90_us=1459.85 WRITE_p99_us=1874.22 WRITE_p999_us=2358.09 WRITE_p9999_us=2836.91 WRITE_max_us=3336.00
+FSYNC_avg_us=90.03 FSYNC_p50_us=60.28 FSYNC_p90_us=219.24 FSYNC_p99_us=313.67 FSYNC_p999_us=404.68 FSYNC_p9999_us=585.84 FSYNC_max_us=919.52
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=append_multi ac=0 conc=64 trial=3 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=63 elapsed_s=3.004 commits=160560 throughput_ops=53451.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=21.9 steal_pct=0.00 total_us_op=64.46 proc_us_op=50.29 main_us_op=5.20 iowq_us_op=45.09 other_sys_us_op=14.17 iowq_cpu_pct=70.0 iowq_proc_pct=89.7 ctxt_per_op=14.96 ctxt_per_sec=799521
+TOTAL_avg_us=1195.56 TOTAL_p50_us=1174.17 TOTAL_p90_us=1543.52 TOTAL_p99_us=1956.19 TOTAL_p999_us=2340.74 TOTAL_p9999_us=2620.78 TOTAL_max_us=2761.49
+WRITE_avg_us=1107.07 WRITE_p50_us=1083.77 WRITE_p90_us=1485.54 WRITE_p99_us=1913.81 WRITE_p999_us=2311.48 WRITE_p9999_us=2570.87 WRITE_max_us=2713.06
+FSYNC_avg_us=88.50 FSYNC_p50_us=58.45 FSYNC_p90_us=216.28 FSYNC_p99_us=305.25 FSYNC_p999_us=388.87 FSYNC_p9999_us=689.23 FSYNC_max_us=862.45
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=append_multi ac=0 conc=64 trial=4 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=62 elapsed_s=3.004 commits=162476 throughput_ops=54087.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=21.5 steal_pct=0.00 total_us_op=62.41 proc_us_op=49.34 main_us_op=5.08 iowq_us_op=44.26 other_sys_us_op=13.07 iowq_cpu_pct=70.9 iowq_proc_pct=89.7 ctxt_per_op=14.80 ctxt_per_sec=800265
+TOTAL_avg_us=1181.42 TOTAL_p50_us=1153.76 TOTAL_p90_us=1528.57 TOTAL_p99_us=1965.88 TOTAL_p999_us=2345.47 TOTAL_p9999_us=3039.09 TOTAL_max_us=4009.92
+WRITE_avg_us=1089.87 WRITE_p50_us=1059.70 WRITE_p90_us=1468.09 WRITE_p99_us=1921.48 WRITE_p999_us=2315.07 WRITE_p9999_us=3012.35 WRITE_max_us=3837.42
+FSYNC_avg_us=91.55 FSYNC_p50_us=62.41 FSYNC_p90_us=220.48 FSYNC_p99_us=315.97 FSYNC_p999_us=417.52 FSYNC_p9999_us=759.84 FSYNC_max_us=1230.24
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=append_multi ac=0 conc=64 trial=5 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=63 elapsed_s=3.004 commits=162082 throughput_ops=53963.0 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=21.5 steal_pct=0.00 total_us_op=62.62 proc_us_op=49.44 main_us_op=5.13 iowq_us_op=44.31 other_sys_us_op=13.19 iowq_cpu_pct=70.8 iowq_proc_pct=89.6 ctxt_per_op=14.87 ctxt_per_sec=802231
+TOTAL_avg_us=1184.41 TOTAL_p50_us=1164.29 TOTAL_p90_us=1526.32 TOTAL_p99_us=1903.62 TOTAL_p999_us=2264.92 TOTAL_p9999_us=2965.69 TOTAL_max_us=3807.86
+WRITE_avg_us=1095.10 WRITE_p50_us=1074.09 WRITE_p90_us=1466.82 WRITE_p99_us=1865.35 WRITE_p999_us=2227.05 WRITE_p9999_us=2939.53 WRITE_max_us=3785.90
+FSYNC_avg_us=89.30 FSYNC_p50_us=60.07 FSYNC_p90_us=216.62 FSYNC_p99_us=308.57 FSYNC_p999_us=403.63 FSYNC_p9999_us=757.26 FSYNC_max_us=1030.21
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=append_multi ac=15 conc=64 trial=1 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=62 elapsed_s=3.003 commits=173000 throughput_ops=57603.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=18.2 steal_pct=0.00 total_us_op=49.36 proc_us_op=36.85 main_us_op=5.12 iowq_us_op=31.72 other_sys_us_op=12.52 iowq_cpu_pct=64.3 iowq_proc_pct=86.1 ctxt_per_op=10.59 ctxt_per_sec=610167
+TOTAL_avg_us=1109.57 TOTAL_p50_us=1081.57 TOTAL_p90_us=1443.15 TOTAL_p99_us=1942.07 TOTAL_p999_us=3380.46 TOTAL_p9999_us=10970.73 TOTAL_max_us=11136.11
+WRITE_avg_us=971.52 WRITE_p50_us=958.44 WRITE_p90_us=1330.59 WRITE_p99_us=1728.82 WRITE_p999_us=2105.13 WRITE_p9999_us=9902.59 WRITE_max_us=10105.60
+FSYNC_avg_us=138.05 FSYNC_p50_us=84.77 FSYNC_p90_us=329.58 FSYNC_p99_us=541.63 FSYNC_p999_us=2351.29 FSYNC_p9999_us=10073.74 FSYNC_max_us=10210.57
+AC_STATS fast_done=102890 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=10310 xfs_coalesced=115867 
+=== NVME_CORE fs=xfs mode=append_multi ac=15 conc=64 trial=2 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=59 elapsed_s=3.003 commits=179257 throughput_ops=59684.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=18.8 steal_pct=0.00 total_us_op=49.31 proc_us_op=37.26 main_us_op=4.88 iowq_us_op=32.38 other_sys_us_op=12.05 iowq_cpu_pct=65.7 iowq_proc_pct=86.9 ctxt_per_op=10.60 ctxt_per_sec=632386
+TOTAL_avg_us=1070.76 TOTAL_p50_us=1060.06 TOTAL_p90_us=1365.94 TOTAL_p99_us=1688.45 TOTAL_p999_us=1962.66 TOTAL_p9999_us=2184.06 TOTAL_max_us=2400.68
+WRITE_avg_us=940.10 WRITE_p50_us=935.83 WRITE_p90_us=1247.36 WRITE_p99_us=1560.34 WRITE_p999_us=1853.59 WRITE_p9999_us=2112.63 WRITE_max_us=2336.99
+FSYNC_avg_us=130.67 FSYNC_p50_us=95.67 FSYNC_p90_us=329.27 FSYNC_p99_us=479.17 FSYNC_p999_us=686.90 FSYNC_p9999_us=1185.46 FSYNC_max_us=1364.77
+AC_STATS fast_done=96379 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=10394 xfs_coalesced=136231 
+=== NVME_CORE fs=xfs mode=append_multi ac=15 conc=64 trial=3 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=60 elapsed_s=3.003 commits=176990 throughput_ops=58934.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=18.4 steal_pct=0.00 total_us_op=48.53 proc_us_op=37.20 main_us_op=4.83 iowq_us_op=32.38 other_sys_us_op=11.33 iowq_cpu_pct=66.7 iowq_proc_pct=87.0 ctxt_per_op=10.63 ctxt_per_sec=626755
+TOTAL_avg_us=1084.46 TOTAL_p50_us=1062.56 TOTAL_p90_us=1396.28 TOTAL_p99_us=1864.34 TOTAL_p999_us=3235.79 TOTAL_p9999_us=3606.22 TOTAL_max_us=4008.28
+WRITE_avg_us=936.98 WRITE_p50_us=930.95 WRITE_p90_us=1275.21 WRITE_p99_us=1627.16 WRITE_p999_us=1898.75 WRITE_p9999_us=2166.11 WRITE_max_us=2408.92
+FSYNC_avg_us=147.47 FSYNC_p50_us=101.32 FSYNC_p90_us=338.45 FSYNC_p99_us=538.82 FSYNC_p999_us=2363.80 FSYNC_p9999_us=2542.30 FSYNC_max_us=2593.70
+AC_STATS fast_done=96307 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=10052 xfs_coalesced=132317 
+=== NVME_CORE fs=xfs mode=append_multi ac=15 conc=64 trial=4 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=60 elapsed_s=3.004 commits=179949 throughput_ops=59900.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=18.8 steal_pct=0.00 total_us_op=48.96 proc_us_op=36.99 main_us_op=4.83 iowq_us_op=32.15 other_sys_us_op=11.97 iowq_cpu_pct=65.7 iowq_proc_pct=86.9 ctxt_per_op=10.60 ctxt_per_sec=634753
+TOTAL_avg_us=1066.73 TOTAL_p50_us=1056.78 TOTAL_p90_us=1361.58 TOTAL_p99_us=1670.57 TOTAL_p999_us=1965.21 TOTAL_p9999_us=6202.35 TOTAL_max_us=6341.96
+WRITE_avg_us=930.05 WRITE_p50_us=927.86 WRITE_p90_us=1240.27 WRITE_p99_us=1541.39 WRITE_p999_us=1784.35 WRITE_p9999_us=5224.91 WRITE_max_us=5784.64
+FSYNC_avg_us=136.68 FSYNC_p50_us=100.90 FSYNC_p90_us=338.25 FSYNC_p99_us=485.94 FSYNC_p999_us=796.65 FSYNC_p9999_us=5426.99 FSYNC_max_us=5576.24
+AC_STATS fast_done=95463 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=10031 xfs_coalesced=138560 
+=== NVME_CORE fs=xfs mode=append_multi ac=15 conc=64 trial=5 ===
+RESULT mode=append_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=59 elapsed_s=3.003 commits=179095 throughput_ops=59633.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=18.5 steal_pct=0.00 total_us_op=48.41 proc_us_op=37.21 main_us_op=4.84 iowq_us_op=32.38 other_sys_us_op=11.20 iowq_cpu_pct=66.9 iowq_proc_pct=87.0 ctxt_per_op=10.59 ctxt_per_sec=631230
+TOTAL_avg_us=1071.78 TOTAL_p50_us=1062.68 TOTAL_p90_us=1360.93 TOTAL_p99_us=1669.39 TOTAL_p999_us=1979.83 TOTAL_p9999_us=8220.53 TOTAL_max_us=8766.76
+WRITE_avg_us=938.12 WRITE_p50_us=933.92 WRITE_p90_us=1243.97 WRITE_p99_us=1544.03 WRITE_p999_us=1853.51 WRITE_p9999_us=7568.27 WRITE_max_us=7818.14
+FSYNC_avg_us=133.66 FSYNC_p50_us=101.05 FSYNC_p90_us=332.57 FSYNC_p99_us=472.88 FSYNC_p999_us=649.98 FSYNC_p9999_us=1044.69 FSYNC_max_us=7692.48
+AC_STATS fast_done=95900 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=10117 xfs_coalesced=137426 
+=== NVME_CORE fs=xfs mode=falloc_keep_single ac=0 conc=64 trial=1 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=113982 throughput_ops=37956.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=13.3 steal_pct=0.00 total_us_op=55.45 proc_us_op=45.02 main_us_op=5.30 iowq_us_op=39.72 other_sys_us_op=10.43 iowq_cpu_pct=71.6 iowq_proc_pct=88.2 ctxt_per_op=20.03 ctxt_per_sec=760381
+TOTAL_avg_us=1684.00 TOTAL_p50_us=1435.27 TOTAL_p90_us=3154.02 TOTAL_p99_us=4754.49 TOTAL_p999_us=6083.53 TOTAL_p9999_us=7263.09 TOTAL_max_us=9276.01
+WRITE_avg_us=1587.91 WRITE_p50_us=1351.44 WRITE_p90_us=3083.17 WRITE_p99_us=4692.19 WRITE_p999_us=6007.56 WRITE_p9999_us=7160.18 WRITE_max_us=9195.51
+FSYNC_avg_us=96.10 FSYNC_p50_us=69.31 FSYNC_p90_us=204.01 FSYNC_p99_us=334.40 FSYNC_p999_us=435.39 FSYNC_p9999_us=527.41 FSYNC_max_us=566.92
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=falloc_keep_single ac=0 conc=64 trial=2 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=112741 throughput_ops=37540.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=13.2 steal_pct=0.00 total_us_op=55.79 proc_us_op=45.35 main_us_op=5.28 iowq_us_op=40.08 other_sys_us_op=10.44 iowq_cpu_pct=71.8 iowq_proc_pct=88.4 ctxt_per_op=20.02 ctxt_per_sec=751569
+TOTAL_avg_us=1702.63 TOTAL_p50_us=1455.92 TOTAL_p90_us=3223.48 TOTAL_p99_us=4662.26 TOTAL_p999_us=5990.08 TOTAL_p9999_us=6979.31 TOTAL_max_us=8138.41
+WRITE_avg_us=1606.03 WRITE_p50_us=1372.27 WRITE_p90_us=3155.90 WRITE_p99_us=4598.23 WRITE_p999_us=5899.67 WRITE_p9999_us=6918.32 WRITE_max_us=8039.14
+FSYNC_avg_us=96.61 FSYNC_p50_us=69.04 FSYNC_p90_us=209.35 FSYNC_p99_us=335.84 FSYNC_p999_us=447.25 FSYNC_p9999_us=522.39 FSYNC_max_us=600.61
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=falloc_keep_single ac=0 conc=64 trial=3 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=115650 throughput_ops=38509.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=13.7 steal_pct=0.00 total_us_op=56.46 proc_us_op=45.54 main_us_op=5.21 iowq_us_op=40.34 other_sys_us_op=10.92 iowq_cpu_pct=71.4 iowq_proc_pct=88.6 ctxt_per_op=19.68 ctxt_per_sec=757770
+TOTAL_avg_us=1659.52 TOTAL_p50_us=1369.36 TOTAL_p90_us=3151.47 TOTAL_p99_us=4597.32 TOTAL_p999_us=5894.98 TOTAL_p9999_us=7111.70 TOTAL_max_us=8056.08
+WRITE_avg_us=1558.50 WRITE_p50_us=1276.01 WRITE_p90_us=3081.10 WRITE_p99_us=4533.45 WRITE_p999_us=5800.91 WRITE_p9999_us=7030.13 WRITE_max_us=7993.40
+FSYNC_avg_us=101.04 FSYNC_p50_us=72.52 FSYNC_p90_us=223.00 FSYNC_p99_us=338.06 FSYNC_p999_us=429.68 FSYNC_p9999_us=533.44 FSYNC_max_us=654.38
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=falloc_keep_single ac=0 conc=64 trial=4 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=115329 throughput_ops=38402.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=13.6 steal_pct=0.00 total_us_op=55.84 proc_us_op=45.14 main_us_op=5.23 iowq_us_op=39.90 other_sys_us_op=10.70 iowq_cpu_pct=71.5 iowq_proc_pct=88.4 ctxt_per_op=19.64 ctxt_per_sec=754190
+TOTAL_avg_us=1664.11 TOTAL_p50_us=1334.44 TOTAL_p90_us=3199.60 TOTAL_p99_us=4653.61 TOTAL_p999_us=5906.16 TOTAL_p9999_us=7352.86 TOTAL_max_us=7813.14
+WRITE_avg_us=1562.51 WRITE_p50_us=1236.21 WRITE_p90_us=3131.44 WRITE_p99_us=4590.96 WRITE_p999_us=5806.05 WRITE_p9999_us=7282.61 WRITE_max_us=7754.49
+FSYNC_avg_us=101.64 FSYNC_p50_us=72.08 FSYNC_p90_us=224.63 FSYNC_p99_us=347.38 FSYNC_p999_us=454.08 FSYNC_p9999_us=580.10 FSYNC_max_us=646.68
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=falloc_keep_single ac=0 conc=64 trial=5 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=114450 throughput_ops=38105.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=13.2 steal_pct=0.00 total_us_op=54.78 proc_us_op=45.92 main_us_op=5.33 iowq_us_op=40.59 other_sys_us_op=8.86 iowq_cpu_pct=74.1 iowq_proc_pct=88.4 ctxt_per_op=19.79 ctxt_per_sec=754119
+TOTAL_avg_us=1676.93 TOTAL_p50_us=1398.39 TOTAL_p90_us=3173.47 TOTAL_p99_us=4644.53 TOTAL_p999_us=5975.57 TOTAL_p9999_us=7109.78 TOTAL_max_us=9389.03
+WRITE_avg_us=1578.46 WRITE_p50_us=1310.81 WRITE_p90_us=3102.57 WRITE_p99_us=4577.80 WRITE_p999_us=5910.93 WRITE_p9999_us=7048.13 WRITE_max_us=9277.17
+FSYNC_avg_us=98.48 FSYNC_p50_us=70.78 FSYNC_p90_us=211.71 FSYNC_p99_us=341.83 FSYNC_p999_us=446.80 FSYNC_p9999_us=525.39 FSYNC_max_us=651.13
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=falloc_keep_single ac=15 conc=64 trial=1 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=102690 throughput_ops=34202.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=10.0 steal_pct=0.00 total_us_op=45.57 proc_us_op=33.91 main_us_op=4.57 iowq_us_op=29.35 other_sys_us_op=11.66 iowq_cpu_pct=64.4 iowq_proc_pct=86.5 ctxt_per_op=15.25 ctxt_per_sec=521516
+TOTAL_avg_us=1868.87 TOTAL_p50_us=1160.26 TOTAL_p90_us=3578.44 TOTAL_p99_us=4941.21 TOTAL_p999_us=5890.85 TOTAL_p9999_us=7156.55 TOTAL_max_us=8467.22
+WRITE_avg_us=1763.76 WRITE_p50_us=1016.43 WRITE_p90_us=3520.43 WRITE_p99_us=4880.25 WRITE_p999_us=5816.45 WRITE_p9999_us=7082.08 WRITE_max_us=8408.50
+FSYNC_avg_us=105.13 FSYNC_p50_us=68.34 FSYNC_p90_us=227.39 FSYNC_p99_us=315.01 FSYNC_p999_us=431.91 FSYNC_p9999_us=489.78 FSYNC_max_us=620.02
+AC_STATS fast_done=63 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=13743 xfs_coalesced=167489 
+=== NVME_CORE fs=xfs mode=falloc_keep_single ac=15 conc=64 trial=2 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=103184 throughput_ops=34363.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.8 steal_pct=0.00 total_us_op=44.29 proc_us_op=33.81 main_us_op=4.55 iowq_us_op=29.26 other_sys_us_op=10.48 iowq_cpu_pct=66.1 iowq_proc_pct=86.5 ctxt_per_op=15.24 ctxt_per_sec=523663
+TOTAL_avg_us=1860.25 TOTAL_p50_us=1153.24 TOTAL_p90_us=3560.25 TOTAL_p99_us=4884.12 TOTAL_p999_us=5908.71 TOTAL_p9999_us=7043.52 TOTAL_max_us=7665.90
+WRITE_avg_us=1754.32 WRITE_p50_us=1003.64 WRITE_p90_us=3501.51 WRITE_p99_us=4819.37 WRITE_p999_us=5844.20 WRITE_p9999_us=6981.15 WRITE_max_us=7562.72
+FSYNC_avg_us=105.95 FSYNC_p50_us=69.89 FSYNC_p90_us=228.77 FSYNC_p99_us=318.46 FSYNC_p999_us=448.42 FSYNC_p9999_us=674.60 FSYNC_max_us=774.67
+AC_STATS fast_done=63 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=13126 xfs_coalesced=168808 
+=== NVME_CORE fs=xfs mode=falloc_keep_single ac=15 conc=64 trial=3 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=104180 throughput_ops=34696.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.7 steal_pct=0.00 total_us_op=43.48 proc_us_op=33.45 main_us_op=4.57 iowq_us_op=28.88 other_sys_us_op=10.03 iowq_cpu_pct=66.4 iowq_proc_pct=86.3 ctxt_per_op=15.20 ctxt_per_sec=527359
+TOTAL_avg_us=1842.43 TOTAL_p50_us=1162.62 TOTAL_p90_us=3539.53 TOTAL_p99_us=4826.88 TOTAL_p999_us=5849.18 TOTAL_p9999_us=7000.97 TOTAL_max_us=7730.70
+WRITE_avg_us=1736.04 WRITE_p50_us=1030.28 WRITE_p90_us=3479.69 WRITE_p99_us=4767.44 WRITE_p999_us=5778.10 WRITE_p9999_us=6929.05 WRITE_max_us=7661.63
+FSYNC_avg_us=106.41 FSYNC_p50_us=69.62 FSYNC_p90_us=230.71 FSYNC_p99_us=330.69 FSYNC_p999_us=439.68 FSYNC_p9999_us=529.12 FSYNC_max_us=596.53
+AC_STATS fast_done=79 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=12501 xfs_coalesced=169092 
+=== NVME_CORE fs=xfs mode=falloc_keep_single ac=15 conc=64 trial=4 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=102666 throughput_ops=34183.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.4 steal_pct=0.00 total_us_op=42.86 proc_us_op=34.02 main_us_op=4.56 iowq_us_op=29.46 other_sys_us_op=8.84 iowq_cpu_pct=68.7 iowq_proc_pct=86.6 ctxt_per_op=15.26 ctxt_per_sec=521535
+TOTAL_avg_us=1869.36 TOTAL_p50_us=1142.27 TOTAL_p90_us=3642.51 TOTAL_p99_us=4952.24 TOTAL_p999_us=6097.47 TOTAL_p9999_us=7447.60 TOTAL_max_us=9871.49
+WRITE_avg_us=1763.54 WRITE_p50_us=1007.31 WRITE_p90_us=3584.14 WRITE_p99_us=4891.56 WRITE_p999_us=6025.95 WRITE_p9999_us=7360.46 WRITE_max_us=9772.57
+FSYNC_avg_us=105.83 FSYNC_p50_us=69.25 FSYNC_p90_us=228.67 FSYNC_p99_us=316.45 FSYNC_p999_us=435.65 FSYNC_p9999_us=541.94 FSYNC_max_us=581.85
+AC_STATS fast_done=57 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=14557 xfs_coalesced=166365 
+=== NVME_CORE fs=xfs mode=falloc_keep_single ac=15 conc=64 trial=5 ===
+RESULT mode=falloc_keep_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=103104 throughput_ops=34337.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.7 steal_pct=0.00 total_us_op=44.13 proc_us_op=33.88 main_us_op=4.62 iowq_us_op=29.26 other_sys_us_op=10.25 iowq_cpu_pct=66.3 iowq_proc_pct=86.4 ctxt_per_op=15.22 ctxt_per_sec=522738
+TOTAL_avg_us=1861.74 TOTAL_p50_us=1153.87 TOTAL_p90_us=3587.20 TOTAL_p99_us=4974.77 TOTAL_p999_us=5911.43 TOTAL_p9999_us=7053.91 TOTAL_max_us=9058.80
+WRITE_avg_us=1750.78 WRITE_p50_us=1014.35 WRITE_p90_us=3519.90 WRITE_p99_us=4865.24 WRITE_p999_us=5804.42 WRITE_p9999_us=6961.21 WRITE_max_us=9004.88
+FSYNC_avg_us=110.98 FSYNC_p50_us=70.58 FSYNC_p90_us=232.41 FSYNC_p99_us=365.05 FSYNC_p999_us=1662.67 FSYNC_p9999_us=2168.47 FSYNC_max_us=2232.95
+AC_STATS fast_done=75 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=13959 xfs_coalesced=167361 
+=== NVME_CORE fs=xfs mode=falloc_unwrit_single ac=0 conc=64 trial=1 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.000 commits=767961 throughput_ops=255948.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.1 steal_pct=0.00 total_us_op=2.70 proc_us_op=2.70 main_us_op=1.94 iowq_us_op=0.76 other_sys_us_op=0.00 iowq_cpu_pct=28.1 iowq_proc_pct=28.1 ctxt_per_op=0.26 ctxt_per_sec=67166
+TOTAL_avg_us=249.62 TOTAL_p50_us=122.06 TOTAL_p90_us=145.32 TOTAL_p99_us=5257.99 TOTAL_p999_us=5330.11 TOTAL_p9999_us=5364.18 TOTAL_max_us=5439.09
+WRITE_avg_us=211.06 WRITE_p50_us=81.34 WRITE_p90_us=110.34 WRITE_p99_us=5230.51 WRITE_p999_us=5306.66 WRITE_p9999_us=5338.92 WRITE_max_us=5403.79
+FSYNC_avg_us=38.56 FSYNC_p50_us=41.44 FSYNC_p90_us=52.94 FSYNC_p99_us=64.66 FSYNC_p999_us=76.46 FSYNC_p9999_us=88.25 FSYNC_max_us=123.60
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=falloc_unwrit_single ac=0 conc=64 trial=2 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.001 commits=767937 throughput_ops=255935.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.2 steal_pct=0.00 total_us_op=2.66 proc_us_op=2.66 main_us_op=1.93 iowq_us_op=0.73 other_sys_us_op=0.00 iowq_cpu_pct=27.3 iowq_proc_pct=27.3 ctxt_per_op=0.27 ctxt_per_sec=68217
+TOTAL_avg_us=249.56 TOTAL_p50_us=121.88 TOTAL_p90_us=144.20 TOTAL_p99_us=5260.67 TOTAL_p999_us=5341.62 TOTAL_p9999_us=5377.16 TOTAL_max_us=5475.45
+WRITE_avg_us=212.01 WRITE_p50_us=83.29 WRITE_p90_us=109.69 WRITE_p99_us=5233.65 WRITE_p999_us=5318.41 WRITE_p9999_us=5355.08 WRITE_max_us=5414.25
+FSYNC_avg_us=37.55 FSYNC_p50_us=40.48 FSYNC_p90_us=50.34 FSYNC_p99_us=62.15 FSYNC_p999_us=73.38 FSYNC_p9999_us=93.69 FSYNC_max_us=132.91
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=falloc_unwrit_single ac=0 conc=64 trial=3 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.000 commits=767928 throughput_ops=255961.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.3 steal_pct=0.00 total_us_op=3.10 proc_us_op=3.10 main_us_op=2.00 iowq_us_op=1.11 other_sys_us_op=0.00 iowq_cpu_pct=35.7 iowq_proc_pct=35.7 ctxt_per_op=0.26 ctxt_per_sec=66560
+TOTAL_avg_us=249.65 TOTAL_p50_us=125.53 TOTAL_p90_us=151.01 TOTAL_p99_us=5138.97 TOTAL_p999_us=5227.81 TOTAL_p9999_us=5259.94 TOTAL_max_us=6252.71
+WRITE_avg_us=210.29 WRITE_p50_us=84.91 WRITE_p90_us=113.96 WRITE_p99_us=5110.42 WRITE_p999_us=5201.23 WRITE_p9999_us=5234.10 WRITE_max_us=6213.56
+FSYNC_avg_us=39.36 FSYNC_p50_us=41.77 FSYNC_p90_us=52.48 FSYNC_p99_us=66.16 FSYNC_p999_us=78.27 FSYNC_p9999_us=91.62 FSYNC_max_us=215.88
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=falloc_unwrit_single ac=0 conc=64 trial=4 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.010 commits=767999 throughput_ops=255153.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.0 steal_pct=0.00 total_us_op=2.75 proc_us_op=2.75 main_us_op=1.97 iowq_us_op=0.78 other_sys_us_op=0.00 iowq_cpu_pct=28.5 iowq_proc_pct=28.5 ctxt_per_op=0.26 ctxt_per_sec=67419
+TOTAL_avg_us=249.23 TOTAL_p50_us=124.02 TOTAL_p90_us=147.89 TOTAL_p99_us=5182.56 TOTAL_p999_us=5250.77 TOTAL_p9999_us=5300.91 TOTAL_max_us=5349.88
+WRITE_avg_us=209.20 WRITE_p50_us=81.01 WRITE_p90_us=111.66 WRITE_p99_us=5155.20 WRITE_p999_us=5227.29 WRITE_p9999_us=5261.41 WRITE_max_us=5310.59
+FSYNC_avg_us=40.02 FSYNC_p50_us=42.80 FSYNC_p90_us=53.82 FSYNC_p99_us=65.82 FSYNC_p999_us=79.12 FSYNC_p9999_us=132.10 FSYNC_max_us=180.81
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=falloc_unwrit_single ac=0 conc=64 trial=5 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.000 commits=768000 throughput_ops=255990.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.7 steal_pct=0.00 total_us_op=2.72 proc_us_op=2.72 main_us_op=1.94 iowq_us_op=0.78 other_sys_us_op=0.00 iowq_cpu_pct=28.7 iowq_proc_pct=28.7 ctxt_per_op=0.24 ctxt_per_sec=61789
+TOTAL_avg_us=249.59 TOTAL_p50_us=122.66 TOTAL_p90_us=149.82 TOTAL_p99_us=5166.57 TOTAL_p999_us=5263.48 TOTAL_p9999_us=5336.67 TOTAL_max_us=5422.78
+WRITE_avg_us=213.49 WRITE_p50_us=84.73 WRITE_p90_us=117.78 WRITE_p99_us=5142.64 WRITE_p999_us=5241.09 WRITE_p9999_us=5314.67 WRITE_max_us=5414.27
+FSYNC_avg_us=36.11 FSYNC_p50_us=39.11 FSYNC_p90_us=50.96 FSYNC_p99_us=64.32 FSYNC_p999_us=78.64 FSYNC_p9999_us=97.51 FSYNC_max_us=157.11
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=falloc_unwrit_single ac=15 conc=64 trial=1 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=59 elapsed_s=3.002 commits=768005 throughput_ops=255860.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.5 steal_pct=0.00 total_us_op=1.64 proc_us_op=1.64 main_us_op=1.64 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.5 iowq_proc_pct=0.5 ctxt_per_op=0.02 ctxt_per_sec=4307
+TOTAL_avg_us=249.02 TOTAL_p50_us=97.70 TOTAL_p90_us=126.53 TOTAL_p99_us=5937.04 TOTAL_p999_us=5973.18 TOTAL_p9999_us=5985.52 TOTAL_max_us=6006.08
+WRITE_avg_us=241.38 WRITE_p50_us=93.80 WRITE_p90_us=122.42 WRITE_p99_us=5931.31 WRITE_p999_us=5965.10 WRITE_p9999_us=5981.84 WRITE_max_us=5997.66
+FSYNC_avg_us=7.65 FSYNC_p50_us=0.00 FSYNC_p90_us=30.86 FSYNC_p99_us=36.82 FSYNC_p999_us=43.25 FSYNC_p9999_us=52.27 FSYNC_max_us=79.48
+AC_STATS fast_done=911161 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=464 xfs_coalesced=33225 
+=== NVME_CORE fs=xfs mode=falloc_unwrit_single ac=15 conc=64 trial=2 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=46 elapsed_s=3.010 commits=767995 throughput_ops=255143.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.2 steal_pct=0.00 total_us_op=1.57 proc_us_op=1.57 main_us_op=1.56 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.5 iowq_proc_pct=0.5 ctxt_per_op=0.02 ctxt_per_sec=4292
+TOTAL_avg_us=249.08 TOTAL_p50_us=98.59 TOTAL_p90_us=116.98 TOTAL_p99_us=6139.91 TOTAL_p999_us=6174.26 TOTAL_p9999_us=6191.96 TOTAL_max_us=6243.85
+WRITE_avg_us=239.23 WRITE_p50_us=89.72 WRITE_p90_us=109.20 WRITE_p99_us=6133.25 WRITE_p999_us=6168.87 WRITE_p9999_us=6188.58 WRITE_max_us=6219.12
+FSYNC_avg_us=9.86 FSYNC_p50_us=0.00 FSYNC_p90_us=27.32 FSYNC_p99_us=33.85 FSYNC_p999_us=41.15 FSYNC_p9999_us=49.64 FSYNC_max_us=164.48
+AC_STATS fast_done=936890 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=478 xfs_coalesced=33096 
+=== NVME_CORE fs=xfs mode=falloc_unwrit_single ac=15 conc=64 trial=3 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=58 elapsed_s=3.010 commits=767986 throughput_ops=255152.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.2 steal_pct=0.00 total_us_op=1.64 proc_us_op=1.64 main_us_op=1.63 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4449
+TOTAL_avg_us=249.04 TOTAL_p50_us=99.62 TOTAL_p90_us=125.96 TOTAL_p99_us=5946.84 TOTAL_p999_us=5985.59 TOTAL_p9999_us=6012.67 TOTAL_max_us=6049.30
+WRITE_avg_us=240.54 WRITE_p50_us=93.62 WRITE_p90_us=121.63 WRITE_p99_us=5941.99 WRITE_p999_us=5981.53 WRITE_p9999_us=6006.52 WRITE_max_us=6045.68
+FSYNC_avg_us=8.50 FSYNC_p50_us=0.00 FSYNC_p90_us=30.74 FSYNC_p99_us=39.11 FSYNC_p999_us=46.71 FSYNC_p9999_us=55.29 FSYNC_max_us=180.63
+AC_STATS fast_done=925984 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=501 xfs_coalesced=33138 
+=== NVME_CORE fs=xfs mode=falloc_unwrit_single ac=15 conc=64 trial=4 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=61 elapsed_s=3.010 commits=768012 throughput_ops=255155.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.2 steal_pct=0.00 total_us_op=1.61 proc_us_op=1.61 main_us_op=1.61 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4350
+TOTAL_avg_us=248.95 TOTAL_p50_us=99.55 TOTAL_p90_us=126.44 TOTAL_p99_us=6061.80 TOTAL_p999_us=6112.05 TOTAL_p9999_us=6138.01 TOTAL_max_us=6152.58
+WRITE_avg_us=242.47 WRITE_p50_us=94.71 WRITE_p90_us=122.73 WRITE_p99_us=6056.69 WRITE_p999_us=6107.30 WRITE_p9999_us=6134.81 WRITE_max_us=6147.78
+FSYNC_avg_us=6.47 FSYNC_p50_us=0.00 FSYNC_p90_us=17.67 FSYNC_p99_us=34.93 FSYNC_p999_us=44.34 FSYNC_p9999_us=68.40 FSYNC_max_us=129.66
+AC_STATS fast_done=929650 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=488 xfs_coalesced=33434 
+=== NVME_CORE fs=xfs mode=falloc_unwrit_single ac=15 conc=64 trial=5 ===
+RESULT mode=falloc_unwrit_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=60 elapsed_s=3.010 commits=762156 throughput_ops=253216.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.5 steal_pct=0.00 total_us_op=1.63 proc_us_op=1.63 main_us_op=1.62 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4228
+TOTAL_avg_us=250.89 TOTAL_p50_us=102.95 TOTAL_p90_us=127.27 TOTAL_p99_us=6062.18 TOTAL_p999_us=6134.33 TOTAL_p9999_us=6154.43 TOTAL_max_us=6170.95
+WRITE_avg_us=243.62 WRITE_p50_us=94.96 WRITE_p90_us=122.47 WRITE_p99_us=6055.73 WRITE_p999_us=6129.64 WRITE_p9999_us=6151.47 WRITE_max_us=6170.95
+FSYNC_avg_us=7.27 FSYNC_p50_us=0.00 FSYNC_p90_us=22.13 FSYNC_p99_us=35.60 FSYNC_p999_us=42.95 FSYNC_p9999_us=73.58 FSYNC_max_us=112.34
+AC_STATS fast_done=912778 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=473 xfs_coalesced=33263 
+=== NVME_CORE fs=xfs mode=overwrite_single ac=0 conc=64 trial=1 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=8 elapsed_s=3.000 commits=767928 throughput_ops=255976.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.7 steal_pct=0.00 total_us_op=2.65 proc_us_op=2.65 main_us_op=1.90 iowq_us_op=0.75 other_sys_us_op=0.00 iowq_cpu_pct=28.2 iowq_proc_pct=28.2 ctxt_per_op=0.23 ctxt_per_sec=58420
+TOTAL_avg_us=249.60 TOTAL_p50_us=119.69 TOTAL_p90_us=149.28 TOTAL_p99_us=5258.30 TOTAL_p999_us=5342.71 TOTAL_p9999_us=5392.46 TOTAL_max_us=5494.20
+WRITE_avg_us=216.48 WRITE_p50_us=87.28 WRITE_p90_us=121.84 WRITE_p99_us=5231.26 WRITE_p999_us=5315.96 WRITE_p9999_us=5362.61 WRITE_max_us=5471.96
+FSYNC_avg_us=33.12 FSYNC_p50_us=36.87 FSYNC_p90_us=48.66 FSYNC_p99_us=60.47 FSYNC_p999_us=75.66 FSYNC_p9999_us=90.52 FSYNC_max_us=238.57
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_single ac=0 conc=64 trial=2 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=8 elapsed_s=3.002 commits=767951 throughput_ops=255788.0 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.2 steal_pct=0.00 total_us_op=2.65 proc_us_op=2.65 main_us_op=1.90 iowq_us_op=0.76 other_sys_us_op=0.00 iowq_cpu_pct=28.5 iowq_proc_pct=28.5 ctxt_per_op=0.27 ctxt_per_sec=68234
+TOTAL_avg_us=249.68 TOTAL_p50_us=119.02 TOTAL_p90_us=142.12 TOTAL_p99_us=5286.75 TOTAL_p999_us=5345.08 TOTAL_p9999_us=5375.01 TOTAL_max_us=5469.56
+WRITE_avg_us=213.25 WRITE_p50_us=80.59 WRITE_p90_us=108.70 WRITE_p99_us=5261.74 WRITE_p999_us=5320.45 WRITE_p9999_us=5346.92 WRITE_max_us=5436.66
+FSYNC_avg_us=36.43 FSYNC_p50_us=39.66 FSYNC_p90_us=49.55 FSYNC_p99_us=61.63 FSYNC_p999_us=73.77 FSYNC_p9999_us=216.77 FSYNC_max_us=317.15
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_single ac=0 conc=64 trial=3 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=7 elapsed_s=3.010 commits=767835 throughput_ops=255108.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.6 steal_pct=0.00 total_us_op=2.65 proc_us_op=2.65 main_us_op=1.92 iowq_us_op=0.74 other_sys_us_op=0.00 iowq_cpu_pct=27.8 iowq_proc_pct=27.8 ctxt_per_op=0.23 ctxt_per_sec=58368
+TOTAL_avg_us=249.65 TOTAL_p50_us=121.64 TOTAL_p90_us=148.93 TOTAL_p99_us=5230.57 TOTAL_p999_us=5305.13 TOTAL_p9999_us=5345.77 TOTAL_max_us=5415.95
+WRITE_avg_us=216.62 WRITE_p50_us=89.58 WRITE_p90_us=121.26 WRITE_p99_us=5202.28 WRITE_p999_us=5275.29 WRITE_p9999_us=5319.41 WRITE_max_us=5401.38
+FSYNC_avg_us=33.02 FSYNC_p50_us=37.02 FSYNC_p90_us=48.87 FSYNC_p99_us=60.36 FSYNC_p999_us=73.68 FSYNC_p9999_us=93.08 FSYNC_max_us=129.91
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_single ac=0 conc=64 trial=4 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=8 elapsed_s=3.000 commits=767938 throughput_ops=255953.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.8 steal_pct=0.00 total_us_op=2.74 proc_us_op=2.74 main_us_op=1.94 iowq_us_op=0.79 other_sys_us_op=0.00 iowq_cpu_pct=28.9 iowq_proc_pct=28.9 ctxt_per_op=0.27 ctxt_per_sec=68195
+TOTAL_avg_us=249.69 TOTAL_p50_us=121.78 TOTAL_p90_us=145.79 TOTAL_p99_us=5171.18 TOTAL_p999_us=5228.30 TOTAL_p9999_us=5261.30 TOTAL_max_us=5342.20
+WRITE_avg_us=211.82 WRITE_p50_us=81.67 WRITE_p90_us=110.69 WRITE_p99_us=5143.17 WRITE_p999_us=5198.72 WRITE_p9999_us=5232.70 WRITE_max_us=5321.27
+FSYNC_avg_us=37.86 FSYNC_p50_us=40.95 FSYNC_p90_us=50.91 FSYNC_p99_us=63.42 FSYNC_p999_us=74.96 FSYNC_p9999_us=86.42 FSYNC_max_us=164.77
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_single ac=0 conc=64 trial=5 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=8 elapsed_s=3.000 commits=767929 throughput_ops=255973.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.0 steal_pct=0.00 total_us_op=2.62 proc_us_op=2.62 main_us_op=1.88 iowq_us_op=0.74 other_sys_us_op=0.00 iowq_cpu_pct=28.2 iowq_proc_pct=28.2 ctxt_per_op=0.27 ctxt_per_sec=67854
+TOTAL_avg_us=249.68 TOTAL_p50_us=118.11 TOTAL_p90_us=140.51 TOTAL_p99_us=5328.80 TOTAL_p999_us=5378.45 TOTAL_p9999_us=5415.12 TOTAL_max_us=5463.17
+WRITE_avg_us=213.77 WRITE_p50_us=80.58 WRITE_p90_us=107.51 WRITE_p99_us=5305.22 WRITE_p999_us=5355.29 WRITE_p9999_us=5387.36 WRITE_max_us=5433.58
+FSYNC_avg_us=35.91 FSYNC_p50_us=39.04 FSYNC_p90_us=49.31 FSYNC_p99_us=61.13 FSYNC_p999_us=72.59 FSYNC_p9999_us=82.59 FSYNC_max_us=156.25
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_single ac=15 conc=64 trial=1 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.000 commits=767992 throughput_ops=255981.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.0 steal_pct=0.00 total_us_op=1.48 proc_us_op=1.48 main_us_op=1.47 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4253
+TOTAL_avg_us=249.20 TOTAL_p50_us=93.42 TOTAL_p90_us=109.31 TOTAL_p99_us=6340.68 TOTAL_p999_us=6371.72 TOTAL_p9999_us=6387.60 TOTAL_max_us=6401.22
+WRITE_avg_us=237.94 WRITE_p50_us=83.64 WRITE_p90_us=103.04 WRITE_p99_us=6329.06 WRITE_p999_us=6362.40 WRITE_p9999_us=6381.76 WRITE_max_us=6393.77
+FSYNC_avg_us=11.25 FSYNC_p50_us=15.90 FSYNC_p90_us=25.33 FSYNC_p99_us=33.45 FSYNC_p999_us=40.48 FSYNC_p9999_us=56.14 FSYNC_max_us=180.01
+AC_STATS fast_done=1024559 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_single ac=15 conc=64 trial=2 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.010 commits=768045 throughput_ops=255172.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.2 steal_pct=0.00 total_us_op=1.53 proc_us_op=1.53 main_us_op=1.53 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4244
+TOTAL_avg_us=249.51 TOTAL_p50_us=98.84 TOTAL_p90_us=114.32 TOTAL_p99_us=6270.61 TOTAL_p999_us=6331.07 TOTAL_p9999_us=6353.85 TOTAL_max_us=6366.43
+WRITE_avg_us=238.61 WRITE_p50_us=84.65 WRITE_p90_us=108.10 WRITE_p99_us=6259.45 WRITE_p999_us=6325.42 WRITE_p9999_us=6348.75 WRITE_max_us=6366.43
+FSYNC_avg_us=10.90 FSYNC_p50_us=0.00 FSYNC_p90_us=28.42 FSYNC_p99_us=34.26 FSYNC_p999_us=42.36 FSYNC_p9999_us=57.38 FSYNC_max_us=188.20
+AC_STATS fast_done=1024166 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_single ac=15 conc=64 trial=3 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.000 commits=767995 throughput_ops=255989.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.2 steal_pct=0.00 total_us_op=1.50 proc_us_op=1.50 main_us_op=1.49 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4306
+TOTAL_avg_us=248.97 TOTAL_p50_us=98.35 TOTAL_p90_us=111.05 TOTAL_p99_us=6287.28 TOTAL_p999_us=6316.59 TOTAL_p9999_us=6332.11 TOTAL_max_us=6353.51
+WRITE_avg_us=237.31 WRITE_p50_us=82.51 WRITE_p90_us=103.00 WRITE_p99_us=6278.69 WRITE_p999_us=6310.89 WRITE_p9999_us=6325.48 WRITE_max_us=6337.83
+FSYNC_avg_us=11.65 FSYNC_p50_us=0.00 FSYNC_p90_us=28.34 FSYNC_p99_us=34.23 FSYNC_p999_us=41.80 FSYNC_p9999_us=54.12 FSYNC_max_us=149.80
+AC_STATS fast_done=1024580 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_single ac=15 conc=64 trial=4 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.000 commits=767973 throughput_ops=255980.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.3 steal_pct=0.00 total_us_op=1.55 proc_us_op=1.55 main_us_op=1.54 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4216
+TOTAL_avg_us=249.23 TOTAL_p50_us=97.97 TOTAL_p90_us=115.23 TOTAL_p99_us=6163.91 TOTAL_p999_us=6196.21 TOTAL_p9999_us=6218.92 TOTAL_max_us=6250.30
+WRITE_avg_us=239.43 WRITE_p50_us=88.65 WRITE_p90_us=107.01 WRITE_p99_us=6157.31 WRITE_p999_us=6190.82 WRITE_p9999_us=6212.78 WRITE_max_us=6247.39
+FSYNC_avg_us=9.80 FSYNC_p50_us=0.00 FSYNC_p90_us=27.28 FSYNC_p99_us=33.27 FSYNC_p999_us=40.66 FSYNC_p9999_us=49.62 FSYNC_max_us=60.93
+AC_STATS fast_done=1024536 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_single ac=15 conc=64 trial=5 ===
+RESULT mode=overwrite_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.010 commits=767906 throughput_ops=255133.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.2 steal_pct=0.00 total_us_op=1.59 proc_us_op=1.59 main_us_op=1.59 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4224
+TOTAL_avg_us=249.58 TOTAL_p50_us=102.54 TOTAL_p90_us=118.14 TOTAL_p99_us=6058.55 TOTAL_p999_us=6096.50 TOTAL_p9999_us=6121.86 TOTAL_max_us=6157.99
+WRITE_avg_us=239.34 WRITE_p50_us=87.94 WRITE_p90_us=111.71 WRITE_p99_us=6053.01 WRITE_p999_us=6091.81 WRITE_p9999_us=6119.08 WRITE_max_us=6157.94
+FSYNC_avg_us=10.25 FSYNC_p50_us=0.00 FSYNC_p90_us=29.13 FSYNC_p99_us=34.28 FSYNC_p999_us=39.90 FSYNC_p9999_us=48.78 FSYNC_max_us=122.11
+AC_STATS fast_done=1024403 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_multi ac=0 conc=64 trial=1 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=17 elapsed_s=3.001 commits=749999 throughput_ops=249934.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.5 steal_pct=0.00 total_us_op=4.56 proc_us_op=4.56 main_us_op=2.05 iowq_us_op=2.51 other_sys_us_op=0.00 iowq_cpu_pct=55.0 iowq_proc_pct=55.0 ctxt_per_op=0.31 ctxt_per_sec=77997
+TOTAL_avg_us=255.60 TOTAL_p50_us=132.45 TOTAL_p90_us=157.76 TOTAL_p99_us=4981.53 TOTAL_p999_us=5083.11 TOTAL_p9999_us=5113.26 TOTAL_max_us=5133.00
+WRITE_avg_us=217.23 WRITE_p50_us=90.80 WRITE_p90_us=123.61 WRITE_p99_us=4962.76 WRITE_p999_us=5064.33 WRITE_p9999_us=5096.99 WRITE_max_us=5116.52
+FSYNC_avg_us=38.37 FSYNC_p50_us=41.40 FSYNC_p90_us=56.27 FSYNC_p99_us=70.06 FSYNC_p999_us=82.93 FSYNC_p9999_us=95.90 FSYNC_max_us=113.68
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_multi ac=0 conc=64 trial=2 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=17 elapsed_s=3.001 commits=750051 throughput_ops=249955.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.8 steal_pct=0.00 total_us_op=4.68 proc_us_op=4.68 main_us_op=2.06 iowq_us_op=2.62 other_sys_us_op=0.00 iowq_cpu_pct=56.0 iowq_proc_pct=56.0 ctxt_per_op=0.31 ctxt_per_sec=78632
+TOTAL_avg_us=255.58 TOTAL_p50_us=132.76 TOTAL_p90_us=158.15 TOTAL_p99_us=4966.34 TOTAL_p999_us=5093.33 TOTAL_p9999_us=5134.36 TOTAL_max_us=5170.81
+WRITE_avg_us=216.67 WRITE_p50_us=90.82 WRITE_p90_us=123.47 WRITE_p99_us=4947.65 WRITE_p999_us=5074.51 WRITE_p9999_us=5113.24 WRITE_max_us=5134.17
+FSYNC_avg_us=38.90 FSYNC_p50_us=41.68 FSYNC_p90_us=56.59 FSYNC_p99_us=71.10 FSYNC_p999_us=85.67 FSYNC_p9999_us=105.13 FSYNC_max_us=133.89
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_multi ac=0 conc=64 trial=3 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=17 elapsed_s=3.002 commits=749978 throughput_ops=249856.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.3 steal_pct=0.00 total_us_op=4.60 proc_us_op=4.60 main_us_op=2.06 iowq_us_op=2.54 other_sys_us_op=0.00 iowq_cpu_pct=55.2 iowq_proc_pct=55.2 ctxt_per_op=0.31 ctxt_per_sec=77843
+TOTAL_avg_us=255.60 TOTAL_p50_us=133.04 TOTAL_p90_us=158.47 TOTAL_p99_us=4960.30 TOTAL_p999_us=5046.22 TOTAL_p9999_us=5090.76 TOTAL_max_us=5152.39
+WRITE_avg_us=217.22 WRITE_p50_us=91.39 WRITE_p90_us=124.26 WRITE_p99_us=4940.00 WRITE_p999_us=5025.41 WRITE_p9999_us=5072.81 WRITE_max_us=5095.00
+FSYNC_avg_us=38.38 FSYNC_p50_us=41.51 FSYNC_p90_us=56.25 FSYNC_p99_us=69.72 FSYNC_p999_us=83.65 FSYNC_p9999_us=95.27 FSYNC_max_us=123.03
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_multi ac=0 conc=64 trial=4 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=17 elapsed_s=3.001 commits=749961 throughput_ops=249930.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.0 steal_pct=0.00 total_us_op=4.54 proc_us_op=4.54 main_us_op=2.08 iowq_us_op=2.46 other_sys_us_op=0.00 iowq_cpu_pct=54.2 iowq_proc_pct=54.2 ctxt_per_op=0.31 ctxt_per_sec=77990
+TOTAL_avg_us=255.61 TOTAL_p50_us=133.90 TOTAL_p90_us=159.29 TOTAL_p99_us=4917.61 TOTAL_p999_us=5064.76 TOTAL_p9999_us=5128.44 TOTAL_max_us=5210.55
+WRITE_avg_us=216.42 WRITE_p50_us=91.34 WRITE_p90_us=124.71 WRITE_p99_us=4897.78 WRITE_p999_us=5043.78 WRITE_p9999_us=5104.26 WRITE_max_us=5197.28
+FSYNC_avg_us=39.19 FSYNC_p50_us=42.12 FSYNC_p90_us=57.19 FSYNC_p99_us=71.21 FSYNC_p999_us=84.39 FSYNC_p9999_us=98.19 FSYNC_max_us=166.23
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_multi ac=0 conc=64 trial=5 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=17 elapsed_s=3.000 commits=750046 throughput_ops=249983.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=3.9 steal_pct=0.00 total_us_op=4.07 proc_us_op=4.07 main_us_op=2.13 iowq_us_op=1.94 other_sys_us_op=0.00 iowq_cpu_pct=47.6 iowq_proc_pct=47.6 ctxt_per_op=0.28 ctxt_per_sec=71228
+TOTAL_avg_us=255.42 TOTAL_p50_us=134.74 TOTAL_p90_us=171.76 TOTAL_p99_us=4813.58 TOTAL_p999_us=4970.29 TOTAL_p9999_us=5027.12 TOTAL_max_us=5060.79
+WRITE_avg_us=218.38 WRITE_p50_us=97.65 WRITE_p90_us=134.02 WRITE_p99_us=4780.21 WRITE_p999_us=4943.20 WRITE_p9999_us=5004.12 WRITE_max_us=5013.84
+FSYNC_avg_us=37.05 FSYNC_p50_us=39.05 FSYNC_p90_us=59.91 FSYNC_p99_us=79.84 FSYNC_p999_us=100.51 FSYNC_p9999_us=157.84 FSYNC_max_us=338.98
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_multi ac=15 conc=64 trial=1 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.010 commits=749992 throughput_ops=249177.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.3 steal_pct=0.00 total_us_op=1.70 proc_us_op=1.70 main_us_op=1.69 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4201
+TOTAL_avg_us=255.47 TOTAL_p50_us=106.39 TOTAL_p90_us=133.25 TOTAL_p99_us=5966.07 TOTAL_p999_us=6035.61 TOTAL_p9999_us=6076.39 TOTAL_max_us=6094.82
+WRITE_avg_us=247.04 WRITE_p50_us=97.03 WRITE_p90_us=125.64 WRITE_p99_us=5955.06 WRITE_p999_us=6025.34 WRITE_p9999_us=6063.34 WRITE_max_us=6086.54
+FSYNC_avg_us=8.43 FSYNC_p50_us=9.39 FSYNC_p90_us=21.75 FSYNC_p99_us=38.12 FSYNC_p999_us=50.91 FSYNC_p9999_us=60.47 FSYNC_max_us=138.92
+AC_STATS fast_done=1000202 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_multi ac=15 conc=64 trial=2 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.010 commits=749915 throughput_ops=249141.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.4 steal_pct=0.00 total_us_op=1.78 proc_us_op=1.78 main_us_op=1.78 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4208
+TOTAL_avg_us=255.54 TOTAL_p50_us=112.07 TOTAL_p90_us=141.19 TOTAL_p99_us=5704.02 TOTAL_p999_us=5748.70 TOTAL_p9999_us=5770.02 TOTAL_max_us=5793.55
+WRITE_avg_us=244.34 WRITE_p50_us=99.30 WRITE_p90_us=134.35 WRITE_p99_us=5693.60 WRITE_p999_us=5735.38 WRITE_p9999_us=5756.82 WRITE_max_us=5782.62
+FSYNC_avg_us=11.21 FSYNC_p50_us=10.60 FSYNC_p90_us=32.00 FSYNC_p99_us=41.99 FSYNC_p999_us=52.96 FSYNC_p9999_us=65.12 FSYNC_max_us=134.08
+AC_STATS fast_done=1000393 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_multi ac=15 conc=64 trial=3 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.010 commits=749986 throughput_ops=249160.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.7 steal_pct=0.00 total_us_op=1.76 proc_us_op=1.76 main_us_op=1.75 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4197
+TOTAL_avg_us=255.04 TOTAL_p50_us=110.25 TOTAL_p90_us=138.37 TOTAL_p99_us=5774.22 TOTAL_p999_us=5818.72 TOTAL_p9999_us=5855.17 TOTAL_max_us=5871.97
+WRITE_avg_us=243.96 WRITE_p50_us=97.20 WRITE_p90_us=131.99 WRITE_p99_us=5765.96 WRITE_p999_us=5807.24 WRITE_p9999_us=5839.64 WRITE_max_us=5871.94
+FSYNC_avg_us=11.08 FSYNC_p50_us=6.26 FSYNC_p90_us=32.03 FSYNC_p99_us=41.57 FSYNC_p999_us=51.63 FSYNC_p9999_us=59.77 FSYNC_max_us=144.51
+AC_STATS fast_done=1000523 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_multi ac=15 conc=64 trial=4 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.010 commits=750027 throughput_ops=249181.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.6 steal_pct=0.00 total_us_op=1.76 proc_us_op=1.76 main_us_op=1.75 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.4 iowq_proc_pct=0.4 ctxt_per_op=0.02 ctxt_per_sec=4186
+TOTAL_avg_us=255.49 TOTAL_p50_us=110.22 TOTAL_p90_us=140.54 TOTAL_p99_us=5728.18 TOTAL_p999_us=5998.51 TOTAL_p9999_us=6050.18 TOTAL_max_us=6086.68
+WRITE_avg_us=245.04 WRITE_p50_us=98.23 WRITE_p90_us=133.09 WRITE_p99_us=5717.91 WRITE_p999_us=5986.16 WRITE_p9999_us=6045.54 WRITE_max_us=6086.68
+FSYNC_avg_us=10.45 FSYNC_p50_us=9.52 FSYNC_p90_us=30.03 FSYNC_p99_us=41.92 FSYNC_p999_us=52.47 FSYNC_p9999_us=60.61 FSYNC_max_us=80.58
+AC_STATS fast_done=1000125 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=overwrite_multi ac=15 conc=64 trial=5 ===
+RESULT mode=overwrite_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=1 elapsed_s=3.000 commits=749942 throughput_ops=249971.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=2.6 steal_pct=0.00 total_us_op=1.80 proc_us_op=1.80 main_us_op=1.79 iowq_us_op=0.01 other_sys_us_op=0.00 iowq_cpu_pct=0.3 iowq_proc_pct=0.3 ctxt_per_op=0.02 ctxt_per_sec=4262
+TOTAL_avg_us=255.54 TOTAL_p50_us=112.32 TOTAL_p90_us=143.34 TOTAL_p99_us=5671.78 TOTAL_p999_us=5716.18 TOTAL_p9999_us=5752.90 TOTAL_max_us=5789.71
+WRITE_avg_us=244.40 WRITE_p50_us=100.18 WRITE_p90_us=135.97 WRITE_p99_us=5659.95 WRITE_p999_us=5706.27 WRITE_p9999_us=5747.30 WRITE_max_us=5782.16
+FSYNC_avg_us=11.13 FSYNC_p50_us=10.71 FSYNC_p90_us=31.67 FSYNC_p99_us=42.93 FSYNC_p999_us=54.53 FSYNC_p9999_us=68.77 FSYNC_max_us=120.63
+AC_STATS fast_done=1000406 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=dsync_single ac=0 conc=64 trial=1 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=59561 throughput_ops=19831.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=8.0 steal_pct=0.00 total_us_op=62.46 proc_us_op=47.71 main_us_op=3.01 iowq_us_op=44.70 other_sys_us_op=14.75 iowq_cpu_pct=71.6 iowq_proc_pct=93.7 ctxt_per_op=18.31 ctxt_per_sec=363159
+TOTAL_avg_us=3223.14 TOTAL_p50_us=3416.28 TOTAL_p90_us=4011.37 TOTAL_p99_us=5279.05 TOTAL_p999_us=6243.99 TOTAL_p9999_us=7102.95 TOTAL_max_us=7563.88
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=dsync_single ac=0 conc=64 trial=2 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=59416 throughput_ops=19787.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=8.1 steal_pct=0.00 total_us_op=63.28 proc_us_op=49.80 main_us_op=3.00 iowq_us_op=46.80 other_sys_us_op=13.48 iowq_cpu_pct=74.0 iowq_proc_pct=94.0 ctxt_per_op=18.13 ctxt_per_sec=358812
+TOTAL_avg_us=3231.00 TOTAL_p50_us=3436.52 TOTAL_p90_us=4140.91 TOTAL_p99_us=5444.51 TOTAL_p999_us=6428.10 TOTAL_p9999_us=7427.94 TOTAL_max_us=8719.72
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=dsync_single ac=0 conc=64 trial=3 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=60423 throughput_ops=20123.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=8.2 steal_pct=0.00 total_us_op=63.22 proc_us_op=49.10 main_us_op=3.03 iowq_us_op=46.08 other_sys_us_op=14.12 iowq_cpu_pct=72.9 iowq_proc_pct=93.8 ctxt_per_op=18.12 ctxt_per_sec=364709
+TOTAL_avg_us=3177.79 TOTAL_p50_us=3373.47 TOTAL_p90_us=4034.76 TOTAL_p99_us=5316.47 TOTAL_p999_us=6357.49 TOTAL_p9999_us=7383.39 TOTAL_max_us=9560.39
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=dsync_single ac=0 conc=64 trial=4 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=61521 throughput_ops=20487.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=8.1 steal_pct=0.00 total_us_op=61.28 proc_us_op=49.15 main_us_op=3.02 iowq_us_op=46.12 other_sys_us_op=12.13 iowq_cpu_pct=75.3 iowq_proc_pct=93.9 ctxt_per_op=18.04 ctxt_per_sec=369494
+TOTAL_avg_us=3119.58 TOTAL_p50_us=3346.12 TOTAL_p90_us=4068.86 TOTAL_p99_us=5252.81 TOTAL_p999_us=6313.78 TOTAL_p9999_us=7410.50 TOTAL_max_us=7856.07
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=dsync_single ac=0 conc=64 trial=5 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.002 commits=58839 throughput_ops=19598.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=8.0 steal_pct=0.00 total_us_op=63.39 proc_us_op=51.93 main_us_op=2.93 iowq_us_op=49.00 other_sys_us_op=11.46 iowq_cpu_pct=77.3 iowq_proc_pct=94.3 ctxt_per_op=18.16 ctxt_per_sec=355842
+TOTAL_avg_us=3262.62 TOTAL_p50_us=3437.40 TOTAL_p90_us=4175.71 TOTAL_p99_us=5575.33 TOTAL_p999_us=6607.14 TOTAL_p9999_us=7609.81 TOTAL_max_us=9344.51
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=dsync_single ac=15 conc=64 trial=1 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=57372 throughput_ops=19107.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=7.1 steal_pct=0.00 total_us_op=57.52 proc_us_op=45.22 main_us_op=3.07 iowq_us_op=42.15 other_sys_us_op=12.30 iowq_cpu_pct=73.3 iowq_proc_pct=93.2 ctxt_per_op=20.01 ctxt_per_sec=382310
+TOTAL_avg_us=3346.42 TOTAL_p50_us=3450.38 TOTAL_p90_us=3947.19 TOTAL_p99_us=5627.85 TOTAL_p999_us=6263.89 TOTAL_p9999_us=7295.41 TOTAL_max_us=7593.25
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=79925 prealloc_trim=0 xfs_leader=22631 xfs_coalesced=57294 
+=== NVME_CORE fs=xfs mode=dsync_single ac=15 conc=64 trial=2 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=59164 throughput_ops=19701.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=7.3 steal_pct=0.00 total_us_op=57.64 proc_us_op=43.99 main_us_op=3.14 iowq_us_op=40.85 other_sys_us_op=13.65 iowq_cpu_pct=70.9 iowq_proc_pct=92.9 ctxt_per_op=19.75 ctxt_per_sec=389106
+TOTAL_avg_us=3244.86 TOTAL_p50_us=3376.57 TOTAL_p90_us=3870.20 TOTAL_p99_us=5453.10 TOTAL_p999_us=6175.91 TOTAL_p9999_us=7553.14 TOTAL_max_us=8343.31
+AC_STATS fast_done=1 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=81334 prealloc_trim=0 xfs_leader=26391 xfs_coalesced=54942 
+=== NVME_CORE fs=xfs mode=dsync_single ac=15 conc=64 trial=3 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=57291 throughput_ops=19079.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=7.1 steal_pct=0.00 total_us_op=58.12 proc_us_op=44.93 main_us_op=3.06 iowq_us_op=41.87 other_sys_us_op=13.19 iowq_cpu_pct=72.0 iowq_proc_pct=93.2 ctxt_per_op=20.01 ctxt_per_sec=381717
+TOTAL_avg_us=3351.06 TOTAL_p50_us=3457.33 TOTAL_p90_us=3955.78 TOTAL_p99_us=5687.70 TOTAL_p999_us=6261.26 TOTAL_p9999_us=7218.49 TOTAL_max_us=8832.99
+AC_STATS fast_done=2 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=80248 prealloc_trim=0 xfs_leader=23200 xfs_coalesced=57046 
+=== NVME_CORE fs=xfs mode=dsync_single ac=15 conc=64 trial=4 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=57980 throughput_ops=19306.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=7.3 steal_pct=0.00 total_us_op=58.81 proc_us_op=45.43 main_us_op=3.11 iowq_us_op=42.32 other_sys_us_op=13.38 iowq_cpu_pct=72.0 iowq_proc_pct=93.2 ctxt_per_op=19.81 ctxt_per_sec=382494
+TOTAL_avg_us=3311.05 TOTAL_p50_us=3422.68 TOTAL_p90_us=3966.05 TOTAL_p99_us=5637.18 TOTAL_p999_us=6362.09 TOTAL_p9999_us=7613.14 TOTAL_max_us=7899.10
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=80844 prealloc_trim=0 xfs_leader=22912 xfs_coalesced=57932 
+=== NVME_CORE fs=xfs mode=dsync_single ac=15 conc=64 trial=5 ===
+RESULT mode=dsync_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=65 elapsed_s=3.003 commits=57641 throughput_ops=19195.6 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=7.1 steal_pct=0.00 total_us_op=57.60 proc_us_op=45.23 main_us_op=3.11 iowq_us_op=42.12 other_sys_us_op=12.37 iowq_cpu_pct=73.1 iowq_proc_pct=93.1 ctxt_per_op=19.94 ctxt_per_sec=382703
+TOTAL_avg_us=3330.73 TOTAL_p50_us=3439.80 TOTAL_p90_us=3960.33 TOTAL_p99_us=5568.34 TOTAL_p999_us=6289.56 TOTAL_p9999_us=7005.20 TOTAL_max_us=7263.14
+AC_STATS fast_done=1 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=80078 prealloc_trim=0 xfs_leader=20538 xfs_coalesced=59539 
+=== NVME_CORE fs=xfs mode=dsync_multi ac=0 conc=64 trial=1 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=62 elapsed_s=3.003 commits=157281 throughput_ops=52369.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=16.6 steal_pct=0.00 total_us_op=49.47 proc_us_op=36.56 main_us_op=3.18 iowq_us_op=33.38 other_sys_us_op=12.90 iowq_cpu_pct=67.5 iowq_proc_pct=91.3 ctxt_per_op=11.85 ctxt_per_sec=620747
+TOTAL_avg_us=1220.64 TOTAL_p50_us=1200.87 TOTAL_p90_us=1615.58 TOTAL_p99_us=2025.82 TOTAL_p999_us=2376.19 TOTAL_p9999_us=2712.75 TOTAL_max_us=3091.78
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=dsync_multi ac=0 conc=64 trial=2 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=61 elapsed_s=3.003 commits=158962 throughput_ops=52934.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=16.8 steal_pct=0.00 total_us_op=49.45 proc_us_op=36.71 main_us_op=3.07 iowq_us_op=33.64 other_sys_us_op=12.74 iowq_cpu_pct=68.0 iowq_proc_pct=91.6 ctxt_per_op=11.88 ctxt_per_sec=628976
+TOTAL_avg_us=1207.79 TOTAL_p50_us=1187.93 TOTAL_p90_us=1588.73 TOTAL_p99_us=1987.15 TOTAL_p999_us=2785.84 TOTAL_p9999_us=3561.18 TOTAL_max_us=4195.73
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=dsync_multi ac=0 conc=64 trial=3 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=61 elapsed_s=3.003 commits=157295 throughput_ops=52378.7 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=16.5 steal_pct=0.00 total_us_op=49.14 proc_us_op=36.65 main_us_op=3.10 iowq_us_op=33.55 other_sys_us_op=12.50 iowq_cpu_pct=68.3 iowq_proc_pct=91.5 ctxt_per_op=11.83 ctxt_per_sec=619657
+TOTAL_avg_us=1220.52 TOTAL_p50_us=1196.46 TOTAL_p90_us=1614.42 TOTAL_p99_us=2014.03 TOTAL_p999_us=2421.74 TOTAL_p9999_us=9689.43 TOTAL_max_us=10072.67
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=dsync_multi ac=0 conc=64 trial=4 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=62 elapsed_s=3.003 commits=157060 throughput_ops=52299.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=17.0 steal_pct=0.00 total_us_op=50.68 proc_us_op=36.93 main_us_op=3.15 iowq_us_op=33.78 other_sys_us_op=13.75 iowq_cpu_pct=66.7 iowq_proc_pct=91.5 ctxt_per_op=11.95 ctxt_per_sec=624779
+TOTAL_avg_us=1222.35 TOTAL_p50_us=1202.08 TOTAL_p90_us=1619.41 TOTAL_p99_us=2020.72 TOTAL_p999_us=2332.92 TOTAL_p9999_us=2729.37 TOTAL_max_us=3237.33
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=dsync_multi ac=0 conc=64 trial=5 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=61 elapsed_s=3.003 commits=154512 throughput_ops=51448.2 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=15.8 steal_pct=0.00 total_us_op=47.57 proc_us_op=37.03 main_us_op=3.07 iowq_us_op=33.96 other_sys_us_op=10.54 iowq_cpu_pct=71.4 iowq_proc_pct=91.7 ctxt_per_op=11.90 ctxt_per_sec=612270
+TOTAL_avg_us=1242.44 TOTAL_p50_us=1199.43 TOTAL_p90_us=1618.74 TOTAL_p99_us=2291.58 TOTAL_p999_us=3523.53 TOTAL_p9999_us=32458.20 TOTAL_max_us=33066.75
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=dsync_multi ac=15 conc=64 trial=1 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=58 elapsed_s=3.004 commits=177544 throughput_ops=59111.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=18.8 steal_pct=0.00 total_us_op=49.73 proc_us_op=36.26 main_us_op=3.79 iowq_us_op=32.47 other_sys_us_op=13.48 iowq_cpu_pct=65.3 iowq_proc_pct=89.5 ctxt_per_op=10.34 ctxt_per_sec=611426
+TOTAL_avg_us=1081.30 TOTAL_p50_us=1069.30 TOTAL_p90_us=1375.80 TOTAL_p99_us=1673.63 TOTAL_p999_us=1942.11 TOTAL_p9999_us=10035.37 TOTAL_max_us=10229.21
+AC_STATS fast_done=101543 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=241382 prealloc_trim=0 xfs_leader=11598 xfs_coalesced=128241 
+=== NVME_CORE fs=xfs mode=dsync_multi ac=15 conc=64 trial=2 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=59 elapsed_s=3.003 commits=176560 throughput_ops=58791.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=18.5 steal_pct=0.00 total_us_op=48.99 proc_us_op=36.17 main_us_op=3.82 iowq_us_op=32.35 other_sys_us_op=12.82 iowq_cpu_pct=66.0 iowq_proc_pct=89.4 ctxt_per_op=10.35 ctxt_per_sec=608720
+TOTAL_avg_us=1087.18 TOTAL_p50_us=1073.48 TOTAL_p90_us=1378.97 TOTAL_p99_us=1691.62 TOTAL_p999_us=2002.58 TOTAL_p9999_us=8874.88 TOTAL_max_us=9268.10
+AC_STATS fast_done=103231 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=239791 prealloc_trim=0 xfs_leader=11708 xfs_coalesced=124852 
+=== NVME_CORE fs=xfs mode=dsync_multi ac=15 conc=64 trial=3 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=58 elapsed_s=3.003 commits=177080 throughput_ops=58963.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=18.5 steal_pct=0.00 total_us_op=48.85 proc_us_op=36.23 main_us_op=3.80 iowq_us_op=32.44 other_sys_us_op=12.62 iowq_cpu_pct=66.4 iowq_proc_pct=89.5 ctxt_per_op=10.25 ctxt_per_sec=604104
+TOTAL_avg_us=1083.95 TOTAL_p50_us=1067.86 TOTAL_p90_us=1365.26 TOTAL_p99_us=1688.96 TOTAL_p999_us=2094.61 TOTAL_p9999_us=11211.85 TOTAL_max_us=11750.30
+AC_STATS fast_done=100583 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=240610 prealloc_trim=0 xfs_leader=11482 xfs_coalesced=128545 
+=== NVME_CORE fs=xfs mode=dsync_multi ac=15 conc=64 trial=4 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=60 elapsed_s=3.004 commits=176657 throughput_ops=58815.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=18.3 steal_pct=0.00 total_us_op=48.46 proc_us_op=36.13 main_us_op=3.82 iowq_us_op=32.31 other_sys_us_op=12.33 iowq_cpu_pct=66.7 iowq_proc_pct=89.4 ctxt_per_op=10.29 ctxt_per_sec=605447
+TOTAL_avg_us=1086.57 TOTAL_p50_us=1073.54 TOTAL_p90_us=1392.92 TOTAL_p99_us=1718.38 TOTAL_p999_us=2033.97 TOTAL_p9999_us=2244.35 TOTAL_max_us=2690.82
+AC_STATS fast_done=102968 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=240636 prealloc_trim=0 xfs_leader=11611 xfs_coalesced=126057 
+=== NVME_CORE fs=xfs mode=dsync_multi ac=15 conc=64 trial=5 ===
+RESULT mode=dsync_multi jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=61 elapsed_s=3.005 commits=172998 throughput_ops=57571.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=18.4 steal_pct=0.00 total_us_op=50.06 proc_us_op=36.19 main_us_op=4.06 iowq_us_op=32.13 other_sys_us_op=13.87 iowq_cpu_pct=64.2 iowq_proc_pct=88.8 ctxt_per_op=10.36 ctxt_per_sec=596226
+TOTAL_avg_us=1109.51 TOTAL_p50_us=1095.36 TOTAL_p90_us=1431.22 TOTAL_p99_us=1768.72 TOTAL_p999_us=2046.54 TOTAL_p9999_us=2231.85 TOTAL_max_us=2563.46
+AC_STATS fast_done=102253 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=236865 prealloc_trim=0 xfs_leader=11294 xfs_coalesced=123318 
+=== NVME_CORE fs=xfs mode=group_commit_uring ac=0 conc=64 trial=1 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.196 commits=526880 throughput_ops=239956.5 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.6 steal_pct=0.00 total_us_op=3.70 proc_us_op=2.69 main_us_op=0.29 iowq_us_op=2.40 other_sys_us_op=1.01 iowq_cpu_pct=64.9 iowq_proc_pct=89.2 ctxt_per_op=1.53 ctxt_per_sec=367691
+TOTAL_avg_us=265.49 TOTAL_p50_us=258.58 TOTAL_p90_us=288.96 TOTAL_p99_us=924.86 TOTAL_p999_us=1146.13 TOTAL_p9999_us=1256.36 TOTAL_max_us=1363.25
+WRITE_avg_us=216.51 WRITE_p50_us=218.87 WRITE_p90_us=239.89 WRITE_p99_us=809.61 WRITE_p999_us=1065.72 WRITE_p9999_us=1208.37 WRITE_max_us=1322.19
+FSYNC_avg_us=48.98 FSYNC_p50_us=39.78 FSYNC_p90_us=62.96 FSYNC_p99_us=404.11 FSYNC_p999_us=833.78 FSYNC_p9999_us=1004.63 FSYNC_max_us=1069.06
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=group_commit_uring ac=0 conc=64 trial=2 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=6 elapsed_s=2.195 commits=526896 throughput_ops=240013.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.0 steal_pct=0.00 total_us_op=3.34 proc_us_op=2.71 main_us_op=0.30 iowq_us_op=2.42 other_sys_us_op=0.63 iowq_cpu_pct=72.3 iowq_proc_pct=89.1 ctxt_per_op=1.53 ctxt_per_sec=367518
+TOTAL_avg_us=265.57 TOTAL_p50_us=259.58 TOTAL_p90_us=286.14 TOTAL_p99_us=868.55 TOTAL_p999_us=1102.48 TOTAL_p9999_us=1251.63 TOTAL_max_us=1321.81
+WRITE_avg_us=217.85 WRITE_p50_us=219.89 WRITE_p90_us=238.13 WRITE_p99_us=739.79 WRITE_p999_us=1026.30 WRITE_p9999_us=1170.93 WRITE_max_us=1281.56
+FSYNC_avg_us=47.72 FSYNC_p50_us=39.58 FSYNC_p90_us=62.79 FSYNC_p99_us=78.21 FSYNC_p999_us=809.69 FSYNC_p9999_us=1007.48 FSYNC_max_us=1122.23
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=group_commit_uring ac=0 conc=64 trial=3 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=6 elapsed_s=2.195 commits=526896 throughput_ops=240077.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.9 steal_pct=0.00 total_us_op=3.26 proc_us_op=2.80 main_us_op=0.29 iowq_us_op=2.51 other_sys_us_op=0.46 iowq_cpu_pct=76.9 iowq_proc_pct=89.6 ctxt_per_op=1.54 ctxt_per_sec=369377
+TOTAL_avg_us=265.52 TOTAL_p50_us=262.37 TOTAL_p90_us=288.59 TOTAL_p99_us=845.12 TOTAL_p999_us=1129.04 TOTAL_p9999_us=1247.43 TOTAL_max_us=1315.97
+WRITE_avg_us=217.04 WRITE_p50_us=222.15 WRITE_p90_us=241.07 WRITE_p99_us=647.66 WRITE_p999_us=1042.40 WRITE_p9999_us=1182.90 WRITE_max_us=1272.28
+FSYNC_avg_us=48.49 FSYNC_p50_us=40.44 FSYNC_p90_us=64.39 FSYNC_p99_us=89.25 FSYNC_p999_us=807.70 FSYNC_p9999_us=1022.53 FSYNC_max_us=1064.81
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=group_commit_uring ac=0 conc=64 trial=4 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.206 commits=526880 throughput_ops=238892.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.0 steal_pct=0.00 total_us_op=3.34 proc_us_op=2.79 main_us_op=0.29 iowq_us_op=2.50 other_sys_us_op=0.55 iowq_cpu_pct=74.7 iowq_proc_pct=89.6 ctxt_per_op=1.54 ctxt_per_sec=368453
+TOTAL_avg_us=266.89 TOTAL_p50_us=261.74 TOTAL_p90_us=287.17 TOTAL_p99_us=834.59 TOTAL_p999_us=1137.06 TOTAL_p9999_us=1349.90 TOTAL_max_us=10316.15
+WRITE_avg_us=218.97 WRITE_p50_us=221.53 WRITE_p90_us=241.66 WRITE_p99_us=647.08 WRITE_p999_us=1075.91 WRITE_p9999_us=1267.14 WRITE_max_us=10275.27
+FSYNC_avg_us=47.93 FSYNC_p50_us=39.96 FSYNC_p90_us=62.93 FSYNC_p99_us=77.44 FSYNC_p999_us=849.75 FSYNC_p9999_us=967.16 FSYNC_max_us=10064.74
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=group_commit_uring ac=0 conc=64 trial=5 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.185 commits=526752 throughput_ops=241109.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.1 steal_pct=0.00 total_us_op=3.34 proc_us_op=2.72 main_us_op=0.33 iowq_us_op=2.39 other_sys_us_op=0.62 iowq_cpu_pct=71.5 iowq_proc_pct=87.9 ctxt_per_op=1.52 ctxt_per_sec=365379
+TOTAL_avg_us=265.27 TOTAL_p50_us=255.41 TOTAL_p90_us=287.80 TOTAL_p99_us=1040.41 TOTAL_p999_us=1267.71 TOTAL_p9999_us=1392.08 TOTAL_max_us=1422.70
+WRITE_avg_us=215.00 WRITE_p50_us=215.47 WRITE_p90_us=238.17 WRITE_p99_us=875.14 WRITE_p999_us=1210.07 WRITE_p9999_us=1345.62 WRITE_max_us=1364.47
+FSYNC_avg_us=50.27 FSYNC_p50_us=39.57 FSYNC_p90_us=63.46 FSYNC_p99_us=413.40 FSYNC_p999_us=976.77 FSYNC_p9999_us=1165.86 FSYNC_max_us=1233.95
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=0 xfs_coalesced=0 
+=== NVME_CORE fs=xfs mode=group_commit_uring ac=15 conc=64 trial=1 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.195 commits=526880 throughput_ops=240057.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.0 steal_pct=0.00 total_us_op=3.30 proc_us_op=2.10 main_us_op=0.33 iowq_us_op=1.77 other_sys_us_op=1.20 iowq_cpu_pct=53.6 iowq_proc_pct=84.2 ctxt_per_op=1.46 ctxt_per_sec=349989
+TOTAL_avg_us=265.59 TOTAL_p50_us=224.68 TOTAL_p90_us=282.62 TOTAL_p99_us=1627.70 TOTAL_p999_us=1883.14 TOTAL_p9999_us=1957.16 TOTAL_max_us=1994.37
+WRITE_avg_us=212.52 WRITE_p50_us=180.11 WRITE_p90_us=244.63 WRITE_p99_us=1531.96 WRITE_p999_us=1826.27 WRITE_p9999_us=1892.82 WRITE_max_us=1957.22
+FSYNC_avg_us=53.07 FSYNC_p50_us=37.04 FSYNC_p90_us=63.22 FSYNC_p99_us=71.42 FSYNC_p999_us=1593.24 FSYNC_p9999_us=1707.72 FSYNC_max_us=1753.21
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=40986 xfs_coalesced=7014 
+=== NVME_CORE fs=xfs mode=group_commit_uring ac=15 conc=64 trial=2 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.195 commits=526736 throughput_ops=239922.0 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.1 steal_pct=0.00 total_us_op=3.40 proc_us_op=2.04 main_us_op=0.31 iowq_us_op=1.73 other_sys_us_op=1.36 iowq_cpu_pct=50.9 iowq_proc_pct=84.7 ctxt_per_op=1.46 ctxt_per_sec=350802
+TOTAL_avg_us=265.67 TOTAL_p50_us=235.47 TOTAL_p90_us=279.19 TOTAL_p99_us=1666.43 TOTAL_p999_us=1895.10 TOTAL_p9999_us=1964.99 TOTAL_max_us=1983.43
+WRITE_avg_us=213.23 WRITE_p50_us=179.17 WRITE_p90_us=241.48 WRITE_p99_us=1492.06 WRITE_p999_us=1848.85 WRITE_p9999_us=1926.62 WRITE_max_us=1946.93
+FSYNC_avg_us=52.44 FSYNC_p50_us=37.23 FSYNC_p90_us=62.60 FSYNC_p99_us=70.97 FSYNC_p999_us=1623.90 FSYNC_p9999_us=1702.09 FSYNC_max_us=1717.73
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=40370 xfs_coalesced=7630 
+=== NVME_CORE fs=xfs mode=group_commit_uring ac=15 conc=64 trial=3 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.195 commits=526832 throughput_ops=240006.4 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=4.6 steal_pct=0.00 total_us_op=3.04 proc_us_op=2.02 main_us_op=0.32 iowq_us_op=1.70 other_sys_us_op=1.02 iowq_cpu_pct=56.1 iowq_proc_pct=84.3 ctxt_per_op=1.46 ctxt_per_sec=350821
+TOTAL_avg_us=265.66 TOTAL_p50_us=236.83 TOTAL_p90_us=275.51 TOTAL_p99_us=1664.59 TOTAL_p999_us=1937.39 TOTAL_p9999_us=2026.31 TOTAL_max_us=2083.20
+WRITE_avg_us=213.85 WRITE_p50_us=178.80 WRITE_p90_us=238.05 WRITE_p99_us=1503.55 WRITE_p999_us=1884.73 WRITE_p9999_us=1989.24 WRITE_max_us=2046.35
+FSYNC_avg_us=51.80 FSYNC_p50_us=36.79 FSYNC_p90_us=62.01 FSYNC_p99_us=70.56 FSYNC_p999_us=1649.34 FSYNC_p9999_us=1750.75 FSYNC_max_us=1779.60
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=40797 xfs_coalesced=7203 
+=== NVME_CORE fs=xfs mode=group_commit_uring ac=15 conc=64 trial=4 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.215 commits=529856 throughput_ops=239178.3 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.1 steal_pct=0.00 total_us_op=3.40 proc_us_op=2.12 main_us_op=0.32 iowq_us_op=1.80 other_sys_us_op=1.27 iowq_cpu_pct=53.0 iowq_proc_pct=84.7 ctxt_per_op=1.47 ctxt_per_sec=351094
+TOTAL_avg_us=266.75 TOTAL_p50_us=235.47 TOTAL_p90_us=284.09 TOTAL_p99_us=1576.98 TOTAL_p999_us=1840.47 TOTAL_p9999_us=2423.84 TOTAL_max_us=2521.78
+WRITE_avg_us=214.61 WRITE_p50_us=181.35 WRITE_p90_us=246.15 WRITE_p99_us=1450.76 WRITE_p999_us=1797.81 WRITE_p9999_us=2385.74 WRITE_max_us=2485.36
+FSYNC_avg_us=52.14 FSYNC_p50_us=37.62 FSYNC_p90_us=62.95 FSYNC_p99_us=71.74 FSYNC_p999_us=1462.65 FSYNC_p9999_us=1576.31 FSYNC_max_us=1702.32
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=39807 xfs_coalesced=8193 
+=== NVME_CORE fs=xfs mode=group_commit_uring ac=15 conc=64 trial=5 ===
+RESULT mode=group_commit_uring jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=5 elapsed_s=2.196 commits=526784 throughput_ops=239923.9 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=5.5 steal_pct=0.00 total_us_op=3.61 proc_us_op=2.11 main_us_op=0.30 iowq_us_op=1.81 other_sys_us_op=1.50 iowq_cpu_pct=50.1 iowq_proc_pct=85.6 ctxt_per_op=1.46 ctxt_per_sec=350273
+TOTAL_avg_us=265.64 TOTAL_p50_us=226.44 TOTAL_p90_us=285.90 TOTAL_p99_us=1538.81 TOTAL_p999_us=1764.28 TOTAL_p9999_us=1899.82 TOTAL_max_us=1941.56
+WRITE_avg_us=212.40 WRITE_p50_us=181.46 WRITE_p90_us=247.89 WRITE_p99_us=1447.70 WRITE_p999_us=1707.46 WRITE_p9999_us=1826.30 WRITE_max_us=1865.45
+FSYNC_avg_us=53.24 FSYNC_p50_us=37.93 FSYNC_p90_us=62.78 FSYNC_p99_us=73.23 FSYNC_p999_us=1469.67 FSYNC_p9999_us=1697.09 FSYNC_max_us=1721.03
+AC_STATS fast_done=0 async_flush=0 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=39553 xfs_coalesced=8447 
+=== NVME_PTHREADS_GC fs=ext4_fc conc=64 trial=1 ===
+RESULT engine=pthreads mode=group_commit_single conc=64 direct=1 datasync=1 threads=66 elapsed_s=2.957 commits=568188 throughput_ops=192169.3 avg_batch=32.89 write_err=0 fsync_err=0
+CPU total_cpu_util_pct=22.0 steal_pct=0.00 total_us_op=21.67 proc_us_op=21.67 ctxt_per_op=8.03 ctxt_per_sec=1542770
+TOTAL_avg_us=332.89 TOTAL_p50_us=317.88 TOTAL_p90_us=365.57 TOTAL_p99_us=937.22 TOTAL_p999_us=1702.43 TOTAL_max_us=2466.38
+=== NVME_PTHREADS_GC fs=ext4_fc conc=64 trial=2 ===
+RESULT engine=pthreads mode=group_commit_single conc=64 direct=1 datasync=1 threads=66 elapsed_s=3.007 commits=606864 throughput_ops=201833.5 avg_batch=32.89 write_err=0 fsync_err=0
+CPU total_cpu_util_pct=22.3 steal_pct=0.00 total_us_op=21.50 proc_us_op=21.50 ctxt_per_op=8.06 ctxt_per_sec=1626115
+TOTAL_avg_us=316.98 TOTAL_p50_us=317.51 TOTAL_p90_us=358.53 TOTAL_p99_us=422.07 TOTAL_p999_us=474.16 TOTAL_max_us=680.57
+=== NVME_PTHREADS_GC fs=ext4_fc conc=64 trial=3 ===
+RESULT engine=pthreads mode=group_commit_single conc=64 direct=1 datasync=1 threads=66 elapsed_s=2.886 commits=565082 throughput_ops=195797.5 avg_batch=32.73 write_err=0 fsync_err=0
+CPU total_cpu_util_pct=21.1 steal_pct=0.00 total_us_op=20.61 proc_us_op=20.61 ctxt_per_op=7.95 ctxt_per_sec=1556884
+TOTAL_avg_us=326.76 TOTAL_p50_us=316.17 TOTAL_p90_us=354.04 TOTAL_p99_us=920.99 TOTAL_p999_us=1835.05 TOTAL_max_us=2671.28
+=== NVME_PTHREADS_GC fs=ext4_fc conc=64 trial=4 ===
+RESULT engine=pthreads mode=group_commit_single conc=64 direct=1 datasync=1 threads=66 elapsed_s=2.856 commits=567450 throughput_ops=198694.5 avg_batch=32.95 write_err=0 fsync_err=0
+CPU total_cpu_util_pct=21.7 steal_pct=0.00 total_us_op=21.19 proc_us_op=21.19 ctxt_per_op=8.05 ctxt_per_sec=1599913
+TOTAL_avg_us=321.99 TOTAL_p50_us=316.75 TOTAL_p90_us=359.56 TOTAL_p99_us=461.70 TOTAL_p999_us=1724.08 TOTAL_max_us=2141.39
+=== NVME_PTHREADS_GC fs=ext4_fc conc=64 trial=5 ===
+RESULT engine=pthreads mode=group_commit_single conc=64 direct=1 datasync=1 threads=66 elapsed_s=3.007 commits=564832 throughput_ops=187855.3 avg_batch=32.89 write_err=0 fsync_err=0
+CPU total_cpu_util_pct=21.4 steal_pct=0.00 total_us_op=21.16 proc_us_op=21.16 ctxt_per_op=8.07 ctxt_per_sec=1516211
+TOTAL_avg_us=340.57 TOTAL_p50_us=317.22 TOTAL_p90_us=367.70 TOTAL_p99_us=978.06 TOTAL_p999_us=2080.80 TOTAL_max_us=2263.58
+=== NVME_PTHREADS_GC fs=xfs conc=64 trial=1 ===
+RESULT engine=pthreads mode=group_commit_single conc=64 direct=1 datasync=1 threads=66 elapsed_s=3.007 commits=533412 throughput_ops=177391.0 avg_batch=33.17 write_err=0 fsync_err=0
+CPU total_cpu_util_pct=22.0 steal_pct=0.00 total_us_op=23.25 proc_us_op=23.25 ctxt_per_op=8.23 ctxt_per_sec=1459940
+TOTAL_avg_us=360.69 TOTAL_p50_us=362.07 TOTAL_p90_us=410.51 TOTAL_p99_us=475.37 TOTAL_p999_us=530.39 TOTAL_max_us=1045.15
+=== NVME_PTHREADS_GC fs=xfs conc=64 trial=2 ===
+RESULT engine=pthreads mode=group_commit_single conc=64 direct=1 datasync=1 threads=66 elapsed_s=3.007 commits=540226 throughput_ops=179675.3 avg_batch=33.04 write_err=0 fsync_err=0
+CPU total_cpu_util_pct=21.0 steal_pct=0.00 total_us_op=21.80 proc_us_op=21.80 ctxt_per_op=8.17 ctxt_per_sec=1467301
+TOTAL_avg_us=356.09 TOTAL_p50_us=358.20 TOTAL_p90_us=399.10 TOTAL_p99_us=463.38 TOTAL_p999_us=526.42 TOTAL_max_us=913.34
+=== NVME_PTHREADS_GC fs=xfs conc=64 trial=3 ===
+RESULT engine=pthreads mode=group_commit_single conc=64 direct=1 datasync=1 threads=66 elapsed_s=3.007 commits=544515 throughput_ops=181097.7 avg_batch=32.78 write_err=0 fsync_err=0
+CPU total_cpu_util_pct=19.2 steal_pct=0.00 total_us_op=20.69 proc_us_op=20.69 ctxt_per_op=8.15 ctxt_per_sec=1475122
+TOTAL_avg_us=353.30 TOTAL_p50_us=355.34 TOTAL_p90_us=390.93 TOTAL_p99_us=449.87 TOTAL_p999_us=503.71 TOTAL_max_us=647.79
+=== NVME_PTHREADS_GC fs=xfs conc=64 trial=4 ===
+RESULT engine=pthreads mode=group_commit_single conc=64 direct=1 datasync=1 threads=66 elapsed_s=3.007 commits=536028 throughput_ops=178267.3 avg_batch=33.15 write_err=0 fsync_err=0
+CPU total_cpu_util_pct=22.1 steal_pct=0.00 total_us_op=23.01 proc_us_op=23.01 ctxt_per_op=8.23 ctxt_per_sec=1467776
+TOTAL_avg_us=358.89 TOTAL_p50_us=360.60 TOTAL_p90_us=407.15 TOTAL_p99_us=470.65 TOTAL_p999_us=525.76 TOTAL_max_us=660.54
+=== NVME_PTHREADS_GC fs=xfs conc=64 trial=5 ===
+RESULT engine=pthreads mode=group_commit_single conc=64 direct=1 datasync=1 threads=66 elapsed_s=3.007 commits=540923 throughput_ops=179900.9 avg_batch=33.11 write_err=0 fsync_err=0
+CPU total_cpu_util_pct=20.5 steal_pct=0.00 total_us_op=21.95 proc_us_op=21.95 ctxt_per_op=8.23 ctxt_per_sec=1480027
+TOTAL_avg_us=355.63 TOTAL_p50_us=357.51 TOTAL_p90_us=401.23 TOTAL_p99_us=463.79 TOTAL_p999_us=519.80 TOTAL_max_us=1045.68
+=== STAGE A COMPLETE ===

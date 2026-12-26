@@ -1,0 +1,47 @@
+=== [1/2] test_eio_propagation.py ===
+/dev/nullb0 is apparently in use by the system; will not make a filesystem here!
+=== dm-flakey Mid-Flight -EIO Propagation Test (mode=7) ===
+Traceback (most recent call last):
+  File "$ASYNCCOMMIT_DIR/test_eio_propagation.py", line 90, in <module>
+    main()
+  File "$ASYNCCOMMIT_DIR/test_eio_propagation.py", line 45, in main
+    run("mkfs.ext4 -F -q -b 4096 -O fast_commit /dev/nullb0 65536")
+  File "$ASYNCCOMMIT_DIR/test_eio_propagation.py", line 17, in run
+    return subprocess.run(cmd, shell=True, check=check)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command 'mkfs.ext4 -F -q -b 4096 -O fast_commit /dev/nullb0 65536' returned non-zero exit status 1.
+=== [2/2] XFS 500-SLICE DM-LOG-WRITES ===
+RESULT mode=append_single jobs=1 conc=64 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=65 elapsed_s=0.746 commits=16320 throughput_ops=21887.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=9.0 steal_pct=0.00 total_us_op=64.34 proc_us_op=47.10 main_us_op=5.87 iowq_us_op=41.23 other_sys_us_op=17.24 iowq_cpu_pct=64.1 iowq_proc_pct=87.5 ctxt_per_op=28.61 ctxt_per_sec=626133
+TOTAL_avg_us=2896.10 TOTAL_p50_us=2999.08 TOTAL_p90_us=3534.10 TOTAL_p99_us=5122.93 TOTAL_p999_us=5762.87 TOTAL_p9999_us=6811.23 TOTAL_max_us=8546.47
+WRITE_avg_us=2850.27 WRITE_p50_us=2955.83 WRITE_p90_us=3490.97 WRITE_p99_us=5081.78 WRITE_p999_us=5722.53 WRITE_p9999_us=6766.85 WRITE_max_us=8478.54
+FSYNC_avg_us=45.82 FSYNC_p50_us=42.66 FSYNC_p90_us=59.40 FSYNC_p99_us=83.57 FSYNC_p999_us=104.86 FSYNC_p9999_us=124.79 FSYNC_max_us=181.04
+RESULT mode=dsync_multi jobs=1 conc=32 direct=1 datasync=1 rwf_dsync=1 single_issuer=1 sqpoll=0 threads=21 elapsed_s=0.191 commits=16360 throughput_ops=85485.8 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+CPU total_cpu_util_pct=26.4 steal_pct=0.00 total_us_op=48.90 proc_us_op=32.19 main_us_op=2.15 iowq_us_op=30.04 other_sys_us_op=16.71 iowq_cpu_pct=61.4 iowq_proc_pct=93.3 ctxt_per_op=7.70 ctxt_per_sec=658021
+TOTAL_avg_us=365.38 TOTAL_p50_us=367.65 TOTAL_p90_us=483.45 TOTAL_p99_us=630.19 TOTAL_p999_us=777.46 TOTAL_p9999_us=2493.38 TOTAL_max_us=2493.86
+[INFO] Using bench_uring: $ASYNCCOMMIT_DIR/bench_uring
+
+=== CRASH SUITE: xfs_append_single_c64_mode15 [fs=xfs, mode=15, target=200 slices] ===
+  ac_stats: fast_done=0 async_flush=2 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=12067 xfs_coalesced=4315
+  log entries=46940, fua_or_flush_boundaries=30479
+  progress: 100/200 passed (30.3s)
+  progress: 200/200 passed (57.6s)
+[PASS] xfs_append_single_c64_mode15: 200/200 slices PASSED (FUA=100, MID=100) in 57.6s, bad_dmesg=0
+
+=== CRASH SUITE: xfs_dsync_multi_c32_mode15 [fs=xfs, mode=15, target=200 slices] ===
+  ac_stats: fast_done=0 async_flush=84 flush_coalesced=11 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=16392 prealloc_trim=0 xfs_leader=30 xfs_coalesced=16270
+  log entries=23920, fua_or_flush_boundaries=4359
+  progress: 100/200 passed (27.5s)
+  progress: 200/200 passed (52.7s)
+[PASS] xfs_dsync_multi_c32_mode15: 200/200 slices PASSED (FUA=100, MID=100) in 52.8s, bad_dmesg=0
+
+=== CRASH SUITE: xfs_mixed_meta_rename_unlink_mode15 [fs=xfs, mode=15, target=100 slices] ===
+  [mixed_meta bench] RESULT mode=append_multi jobs=1 conc=16 direct=1 datasync=1 rwf_dsync=0 single_issuer=1 sqpoll=0 threads=15 elapsed_s=0.222 commits=12282 throughput_ops=55416.1 reads=0 read_ops=0.0 write_err=0 fsync_err=0 read_err=0
+  ac_stats: fast_done=0 async_flush=12 flush_coalesced=0 fc_leader=0 fc_coalesced=0 fc_epochs=0 fallbacks=0 dsync_async=0 prealloc_trim=0 xfs_leader=705 xfs_coalesced=11581
+  log entries=21170, fua_or_flush_boundaries=5853
+  progress: 100/100 passed (27.9s)
+[PASS] xfs_mixed_meta_rename_unlink_mode15: 100/100 slices PASSED (FUA=50, MID=50) in 27.9s, bad_dmesg=0
+
+=== ALL 500 REAL POWER-LOSS CRASH SLICES PASSED (0 ERRORS) IN 146.4s ===

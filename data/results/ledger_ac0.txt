@@ -1,0 +1,83 @@
+Attaching 14 probes...
+
+=== FULL KERNEL CPU & GAP LEDGER (wall_ms=5069) ===
+
+
+
+@cpu_ledger_ns[7_softirq_irqd]: 44505
+@cpu_ledger_ns[6_fs_journald]: 18209608
+@cpu_ledger_ns[8_other]: 65918701
+@cpu_ledger_ns[5_system_kworker]: 490006539
+@cpu_ledger_ns[1_user_app]: 1126309916
+@cpu_ledger_ns[2_io_wq]: 4755592102
+@cpu_switches_by_comm[jbd2/vda3-8]: 1
+@cpu_switches_by_comm[ksoftirqd/3]: 1
+@cpu_switches_by_comm[sshd]: 1
+@cpu_switches_by_comm[kworker/2:1H]: 1
+@cpu_switches_by_comm[timeout]: 1
+@cpu_switches_by_comm[sleep]: 1
+@cpu_switches_by_comm[kthreadd]: 1
+@cpu_switches_by_comm[migration/2]: 2
+@cpu_switches_by_comm[migration/1]: 2
+@cpu_switches_by_comm[gmain]: 2
+@cpu_switches_by_comm[ksoftirqd/1]: 2
+@cpu_switches_by_comm[kworker/R-dio/n]: 2
+@cpu_switches_by_comm[systemd-udevd]: 2
+@cpu_switches_by_comm[migration/0]: 2
+@cpu_switches_by_comm[migration/3]: 2
+@cpu_switches_by_comm[bash]: 3
+@cpu_switches_by_comm[tee]: 3
+@cpu_switches_by_comm[(udev-worker)]: 4
+@cpu_switches_by_comm[kworker/0:57]: 4
+@cpu_switches_by_comm[kworker/3:1H]: 6
+@cpu_switches_by_comm[kcompactd0]: 9
+@cpu_switches_by_comm[tuned]: 10
+@cpu_switches_by_comm[multipathd]: 10
+@cpu_switches_by_comm[kworker/1:38]: 11
+@cpu_switches_by_comm[ext4lazyinit]: 13
+@cpu_switches_by_comm[kworker/u16:4]: 20
+@cpu_switches_by_comm[kworker/u16:3]: 21
+@cpu_switches_by_comm[bpftrace]: 51
+@cpu_switches_by_comm[rcu_preempt]: 73
+@cpu_switches_by_comm[AliYunDunUpdate]: 185
+@cpu_switches_by_comm[aliyun-service.]: 228
+@cpu_switches_by_comm[AliYunDun]: 894
+@cpu_switches_by_comm[jbd2/nullb0-8]: 1404
+@cpu_switches_by_comm[AliYunDunMonito]: 1961
+@cpu_switches_by_comm[kworker/2:69]: 3059
+@cpu_switches_by_comm[kworker/3:20]: 7160
+@cpu_switches_by_comm[kworker/3:25]: 10109
+@cpu_switches_by_comm[kworker/2:10]: 15105
+@cpu_switches_by_comm[kworker/1:56]: 17271
+@cpu_switches_by_comm[kworker/0:64]: 17806
+@cpu_switches_by_comm[bench_uring]: 303519
+@cpu_switches_by_comm[iou-wrk-17050]: 457103
+@dev_rq_rwbs[RM]: 2
+@dev_rq_rwbs[WS]: 4
+@dev_rq_rwbs[W]: 36
+@dev_rq_rwbs[WS]: 36
+@dev_rq_rwbs[WSM]: 823
+@dev_rq_rwbs[WSM]: 104447
+@dev_rq_rwbs[WS]: 158654
+
+
+@inline_softirq_ns[4]: 40013
+@inline_softirq_ns[3]: 75725
+@inline_softirq_ns[1]: 660840
+@inline_softirq_ns[9]: 733936
+@inline_softirq_ns[7]: 15408143
+@inline_softirq_total_ns: 16918657
+
+
+@stage_cnt[B_s_dio_done_wq_work]: 62360
+@stage_cnt[D_ext4_fc_perform_commit]: 104856
+@stage_cnt[A_blk_mq_bio_media]: 262230
+@stage_ns[B_s_dio_done_wq_work]: 386024399
+@stage_ns[D_ext4_fc_perform_commit]: 975139144
+@stage_ns[A_blk_mq_bio_media]: 4072578563
+@t_start: 2524158995377
+@target_major: 251
+@uring_punt[FSYNC]: 158451
+@uring_punt[WRITE]: 158658
+@uring_submit[WRITE]: 158658
+@uring_submit[FSYNC]: 158658

@@ -1,0 +1,47 @@
+# C/C++ build artifacts and binaries
+*.o
+*.ko
+*.a
+*.so
+*.so.*
+*.out
+*.exe
+build/
+benchmarks/bench_uring
+benchmarks/bench_pthreads
+benchmarks/bench_multiraft_wal
+benchmarks/bench_prealloc_tradeoff
+benchmarks/real_apps/rocksdb_ycsb_uring
+benchmarks/real_apps/sqlite_wal_uring
+verification/stress_mixed_isize
+verification/stress_cancel_kill
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# TLA+ runtime artifacts
+tla/tla2tools.jar
+tla/states/
+*.st
+
+# Disk images, loop files, and transient logs
+*.img
+*.qcow2
+*.raw
+*.log
+!tla/tlc_official_results.log
+/tmp/
+
+# IDE, OS, and editor clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.bak
